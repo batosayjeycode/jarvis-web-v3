@@ -169,3 +169,33 @@ describe('unpinned: opens on hover or keyboard focus', () => {
     expect(collapsed(wrapper)).toBe(false);
   });
 });
+
+describe('logo', () => {
+  it('sits at the top of the sidebar: wordmark and rail mark, one home link', async () => {
+    const { wrapper } = await open();
+    const brand = aside(wrapper).get('a.jv-shell__side-brand');
+    expect(brand.attributes('href')).toBe('/');
+    expect(brand.attributes('aria-label')).toBe('Sociolla Jarvis home');
+    const imgs = brand.findAll('img');
+    expect(imgs.map((i) => i.attributes('src'))).toEqual([
+      '/img/sociolla-logo-white.png',
+      '/img/sociolla-mark-white.png',
+    ]);
+    // Decorative: the link carries the name. The header copy (phones) is hidden on desktop by CSS.
+    expect(imgs.map((i) => i.attributes('alt'))).toEqual(['', '']);
+    expect(wrapper.get('.jv-shell').classes()).toContain('has-sidebar');
+    expect(wrapper.find('button.jv-shell__drawer-toggle').exists()).toBe(true);
+  });
+
+  it('forced password change: no sidebar, so the header keeps the logo and has no menu button', async () => {
+    const { wrapper } = await start('/', {
+      storedUser: { id: 1, token: 't' },
+      meSession: { ...sessionNamed('admin'), country_code: [{ code: 'id' }] },
+      forceChange: true,
+    });
+    expect(wrapper.find('aside.jv-shell__sidebar').exists()).toBe(false);
+    expect(wrapper.get('.jv-shell').classes()).not.toContain('has-sidebar');
+    expect(wrapper.get('.jv-shell__logo img').attributes('alt')).toBe('Sociolla Jarvis home');
+    expect(wrapper.find('button.jv-shell__drawer-toggle').exists()).toBe(false);
+  });
+});

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-// Application shell (legacy dashboard.vue): dark brand block + page bar on top, dark sidebar on
-// the left, grey content area. Below 992 px the sidebar becomes a toggled drawer.
+// Application shell (legacy dashboard.vue): dark sidebar on the left, page bar on top of the grey content area.
+// From 992 px the sidebar is a full-height column with the logo at its top (wordmark when open, mark on the icon
+// rail). Below 992 px the header carries the menu button and logo, and the sidebar becomes a toggled drawer.
 // From 992 px the sidebar can be pinned (always open, the page beside it) or unpinned (a 64 px icon rail that
 // opens over the page while the pointer or keyboard focus is inside it). The choice is kept on the device.
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
@@ -21,6 +22,7 @@ const pinned = ref(preferenceStorage.getSidebarPinned() ?? true);
 const hovered = ref(false);
 const focused = ref(false);
 const expanded = computed(() => pinned.value || hovered.value || focused.value);
+const showSidebar = computed(() => !session.state.isChangePassword);
 
 // Pin and icon rail exist from laptop width (breakpoints.scss); below it the drawer always shows full labels.
 const DESKTOP_QUERY = '(min-width: 992px)';
@@ -85,37 +87,23 @@ watch(
 </script>
 
 <template>
-  <div class="jv-shell" :class="{ 'is-drawer-open': drawerOpen }">
-    <header class="jv-shell__header">
-      <div class="jv-shell__brand">
-        <button
-          type="button"
-          class="jv-shell__drawer-toggle"
-          :aria-label="drawerOpen ? 'Close menu' : 'Open menu'"
-          :aria-expanded="drawerOpen"
-          @click="drawerOpen = !drawerOpen"
-        >
-          <UiIcon :name="drawerOpen ? 'close' : 'menu'" />
-        </button>
-        <RouterLink to="/" class="jv-shell__logo">
-          <img src="/img/sociolla-logo-white.png" alt="Sociolla Jarvis home" height="25" />
+  <div class="jv-shell" :class="{ 'is-drawer-open': drawerOpen, 'has-sidebar': showSidebar }">
+    <aside
+      v-if="showSidebar"
+      class="jv-shell__sidebar"
+      :class="{ 'is-pinned': pinned, 'is-expanded': expanded }"
+      @mouseenter="onEnter"
+      @mouseleave="onLeave"
+      @pointerdown="onPointerDown"
+      @focusin="onFocusIn"
+      @focusout="onFocusOut"
+    >
+      <div class="jv-shell__panel">
+        <RouterLink to="/" class="jv-shell__side-brand" aria-label="Sociolla Jarvis home">
+          <img class="jv-shell__wordmark" src="/img/sociolla-logo-white.png" alt="" height="25" />
+          <img class="jv-shell__mark" src="/img/sociolla-mark-white.png" alt="" width="26" height="26" />
         </RouterLink>
-      </div>
-      <AppTopBar />
-    </header>
-
-    <div class="jv-shell__body">
-      <aside
-        v-if="!session.state.isChangePassword"
-        class="jv-shell__sidebar"
-        :class="{ 'is-pinned': pinned, 'is-expanded': expanded }"
-        @mouseenter="onEnter"
-        @mouseleave="onLeave"
-        @pointerdown="onPointerDown"
-        @focusin="onFocusIn"
-        @focusout="onFocusOut"
-      >
-        <div class="jv-shell__panel">
+        <div class="jv-shell__nav">
           <AppSidebar
             :items="session.sidebar"
             :collapsed="isDesktop && !expanded"
@@ -125,7 +113,28 @@ watch(
             @toggle-pin="togglePin"
           />
         </div>
-      </aside>
+      </div>
+    </aside>
+
+    <div class="jv-shell__main">
+      <header class="jv-shell__header">
+        <div class="jv-shell__brand">
+          <button
+            v-if="showSidebar"
+            type="button"
+            class="jv-shell__drawer-toggle"
+            :aria-label="drawerOpen ? 'Close menu' : 'Open menu'"
+            :aria-expanded="drawerOpen"
+            @click="drawerOpen = !drawerOpen"
+          >
+            <UiIcon :name="drawerOpen ? 'close' : 'menu'" />
+          </button>
+          <RouterLink to="/" class="jv-shell__logo">
+            <img src="/img/sociolla-logo-white.png" alt="Sociolla Jarvis home" height="25" />
+          </RouterLink>
+        </div>
+        <AppTopBar />
+      </header>
       <main id="main" class="jv-shell__content" tabindex="-1">
         <slot />
       </main>
@@ -139,18 +148,28 @@ watch(
 @use '@/ui/tokens/breakpoints' as bp;
 
 .jv-shell {
-  min-height: 100vh;
+  display: flex;
+  height: 100vh;
+}
+
+.jv-shell__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .jv-shell__header {
   position: relative;
   z-index: var(--jv-z-header);
   display: flex;
+  flex: none;
   height: var(--jv-header-height);
   background: var(--jv-color-bg-surface);
   box-shadow: var(--jv-shadow-sm);
 }
 
+// Header brand: always below laptop width; on desktop only when there is no sidebar (forced password change).
 .jv-shell__brand {
   display: flex;
   gap: var(--jv-space-3);
@@ -158,6 +177,12 @@ watch(
   width: var(--jv-sidebar-width);
   padding: 0 var(--jv-space-4) 0 var(--jv-space-5);
   background: var(--jv-color-nav-brand-bg);
+
+  @include bp.up(laptop) {
+    .has-sidebar & {
+      display: none;
+    }
+  }
 
   @include bp.down(laptop) {
     width: auto;
@@ -179,12 +204,8 @@ watch(
 }
 
 .jv-shell__logo img {
+  display: block;
   height: 25px;
-}
-
-.jv-shell__body {
-  display: flex;
-  height: calc(100vh - var(--jv-header-height));
 }
 
 .jv-shell__sidebar {
@@ -193,8 +214,10 @@ watch(
   width: var(--jv-sidebar-width);
   z-index: var(--jv-z-sidebar);
 
-  // Desktop: unpinned keeps a narrow rail in the layout; the panel inside widens over the page when expanded.
+  // Desktop: unpinned keeps a narrow rail in the layout; the panel inside widens over the page when expanded,
+  // above the page bar too.
   @include bp.up(laptop) {
+    z-index: calc(var(--jv-z-header) + 1);
     transition: width var(--jv-motion-base) ease;
 
     &:not(.is-pinned) {
@@ -217,7 +240,11 @@ watch(
 }
 
 .jv-shell__panel {
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  overflow: hidden;
+  background: var(--jv-color-nav-bg);
 
   @include bp.up(laptop) {
     position: absolute;
@@ -238,16 +265,65 @@ watch(
   }
 }
 
+// Sidebar brand (desktop): the wordmark when open, the mark on the icon rail; they cross-fade.
+.jv-shell__side-brand {
+  position: relative;
+  display: none;
+  flex: none;
+  height: var(--jv-header-height);
+  background: var(--jv-color-nav-brand-bg);
+
+  @include bp.up(laptop) {
+    display: block;
+  }
+
+  img {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: opacity var(--jv-motion-base);
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.jv-shell__wordmark {
+  left: var(--jv-space-5);
+  height: 25px;
+
+  .jv-shell__sidebar:not(.is-expanded) & {
+    opacity: 0;
+  }
+}
+
+.jv-shell__mark {
+  // Centred on the 64 px rail, where the menu icons sit.
+  left: calc((var(--jv-sidebar-width-collapsed) - 26px) / 2);
+  opacity: 0;
+
+  .jv-shell__sidebar:not(.is-expanded) & {
+    opacity: 1;
+  }
+}
+
+.jv-shell__nav {
+  flex: 1;
+  min-height: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .jv-shell__sidebar,
-  .jv-shell__panel {
+  .jv-shell__panel,
+  .jv-shell__side-brand img {
     transition: none;
   }
 }
 
 .jv-shell__content {
   flex: 1;
-  min-width: 0;
+  min-height: 0;
   padding: var(--jv-space-4);
   overflow-y: auto;
   background: var(--jv-color-bg-app);
