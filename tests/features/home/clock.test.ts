@@ -12,7 +12,8 @@ describe('home clock', () => {
     const wrapper = mount(HomeClock);
     expect(wrapper.get('.home-clock__hhmm').text()).toBe('12:00');
     expect(wrapper.get('.home-clock__ss').text()).toBe('30');
-    expect(wrapper.get('.home-clock__date').text()).toBe('Monday, 28 December 2026');
+    // Weekday and date on two lines, so the text stays inside the tick ring.
+    expect(wrapper.findAll('.home-clock__date > span').map((s) => s.text())).toEqual(['Monday', '28 December 2026']);
     expect(wrapper.get('.home-clock__day-value').text()).toBe('50%');
     expect(wrapper.findAll('.home-clock__tick')).toHaveLength(60);
     expect(wrapper.findAll('.home-clock__tick.is-lit')).toHaveLength(31);

@@ -21,6 +21,11 @@ const hhmm = computed(() => time.value.slice(0, 5));
 const ss = computed(() => time.value.slice(6));
 const second = computed(() => now.value.getSeconds());
 const day = computed(() => dayProgress(now.value));
+// "Monday, 28 December 2026" → ["Monday", "28 December 2026"]: two short lines fit inside the ring.
+const dateParts = computed(() => {
+  const [weekday = '', rest = ''] = clockDate(now.value).split(', ');
+  return [weekday, rest] as const;
+});
 
 const R = 92;
 const ticks = Array.from({ length: 60 }, (_, i) => {
@@ -67,7 +72,10 @@ const ticks = Array.from({ length: 60 }, (_, i) => {
           >
           <span class="home-clock__ss">{{ ss }}</span>
         </time>
-        <span class="home-clock__date">{{ clockDate(now) }}</span>
+        <span class="home-clock__date">
+          <span class="home-clock__weekday">{{ dateParts[0] }}</span>
+          <span>{{ dateParts[1] }}</span>
+        </span>
       </div>
     </div>
     <div class="home-clock__day">
@@ -178,7 +186,7 @@ $ink: var(--jv-hero-ink);
   background: linear-gradient(180deg, #{$white} 30%, #{tint($lilac, 35%)});
   background-clip: text;
   color: transparent;
-  font-size: 52px;
+  font-size: 46px;
   font-weight: 300;
   letter-spacing: -0.02em;
 }
@@ -193,15 +201,31 @@ $ink: var(--jv-hero-ink);
 
 .home-clock__ss {
   color: tint($pink, 70%);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
 }
 
 .home-clock__date {
-  margin-top: var(--jv-space-2);
+  // Two short lines (weekday, then date) so the text stays inside the tick ring.
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  max-width: 150px;
+  margin-top: 10px;
   color: fade($white, 72%);
   font-size: var(--jv-font-size-xs);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.home-clock__weekday {
+  color: tint($lilac, 45%);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .home-clock__day {
