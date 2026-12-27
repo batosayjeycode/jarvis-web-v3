@@ -1,0 +1,2871 @@
+{
+  "timezone": "Asia/Ho_Chi_Minh",
+  "source": [
+    "src/appConfig.js:184-295",
+    "node_modules/vue-ctk-date-time-picker (getShortcutByKey, v2.5.0)",
+    "src/util/underscore.js:205-242,833-905"
+  ],
+  "note": "Device timezone = TZ. Legacy computes every preset in the device timezone, not the country timezone.",
+  "instants": [
+    {
+      "now": {
+        "local": "2026-01-01 00:30:00 Thursday",
+        "utc": "2025-12-31T17:30:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2025-12-31 00:30:00.000",
+          "end": "2025-12-31 00:30:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2025-12-25 00:30:00.000",
+          "end": "2026-01-01 00:30:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2025-12-02 00:30:00.000",
+          "end": "2026-01-01 00:30:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2025-12-29 00:00:00.000",
+          "end": "2026-01-04 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2025-12-22 00:00:00.000",
+          "end": "2025-12-28 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-01-01 00:30:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2025-12-01 00:00:00.000",
+          "end": "2025-12-01 00:30:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-01-01 00:30:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-01-31 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2025-12-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2025-10-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-01-01 00:30:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-01-01 00:30:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-01-01 00:30:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2025-12-31",
+          "end_date": "2025-12-31"
+        },
+        "last7Days": {
+          "start_date": "2025-12-25",
+          "end_date": "2026-01-01"
+        },
+        "last30Days": {
+          "start_date": "2025-12-02",
+          "end_date": "2026-01-01"
+        },
+        "thisWeek": {
+          "start_date": "2025-12-29",
+          "end_date": "2026-01-04"
+        },
+        "lastWeek": {
+          "start_date": "2025-12-22",
+          "end_date": "2025-12-28"
+        },
+        "mtd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-01"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-01"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-01-01"
+        },
+        "thisMonth": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-31"
+        },
+        "lastMonth": {
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-31"
+        },
+        "thisQuarter": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31"
+        },
+        "lastQuarter": {
+          "start_date": "2025-10-01",
+          "end_date": "2025-12-31"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-01"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-01-01"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-01-01"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-01-25",
+          "end_date": "2026-01-31"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-01-30",
+          "end_date": "2026-01-31"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-01-01",
+          "2026-01-01",
+          "2026-01-31",
+          "2025-12-01",
+          "2025-12-01",
+          "2025-12-31"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-01-01",
+          "today": "2026-01-01",
+          "endOfCurrentMonth": "2026-01-31",
+          "startOfLastMonth": "2025-12-01",
+          "sameDayLastMonth": "2025-12-01",
+          "endOfLastMonth": "2025-12-31",
+          "yesterday": "2025-12-31"
+        },
+        "compareStartDateMonth": [
+          "2025-12-01",
+          "2025-12-31"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2026-01-15 10:00:00 Thursday",
+        "utc": "2026-01-15T03:00:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2026-01-14 10:00:00.000",
+          "end": "2026-01-14 10:00:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2026-01-08 10:00:00.000",
+          "end": "2026-01-15 10:00:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2025-12-16 10:00:00.000",
+          "end": "2026-01-15 10:00:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2026-01-12 00:00:00.000",
+          "end": "2026-01-18 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2026-01-05 00:00:00.000",
+          "end": "2026-01-11 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-01-15 10:00:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2025-12-01 00:00:00.000",
+          "end": "2025-12-15 10:00:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-01-15 10:00:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-01-31 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2025-12-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2025-10-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-01-15 10:00:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-01-15 10:00:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-01-15 10:00:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2026-01-14",
+          "end_date": "2026-01-14"
+        },
+        "last7Days": {
+          "start_date": "2026-01-08",
+          "end_date": "2026-01-15"
+        },
+        "last30Days": {
+          "start_date": "2025-12-16",
+          "end_date": "2026-01-15"
+        },
+        "thisWeek": {
+          "start_date": "2026-01-12",
+          "end_date": "2026-01-18"
+        },
+        "lastWeek": {
+          "start_date": "2026-01-05",
+          "end_date": "2026-01-11"
+        },
+        "mtd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-15"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-15"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-01-15"
+        },
+        "thisMonth": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-31"
+        },
+        "lastMonth": {
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-31"
+        },
+        "thisQuarter": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31"
+        },
+        "lastQuarter": {
+          "start_date": "2025-10-01",
+          "end_date": "2025-12-31"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-15"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-01-15"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-01-15"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-01-25",
+          "end_date": "2026-01-31"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-01-30",
+          "end_date": "2026-01-31"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-01-01",
+          "2026-01-15",
+          "2026-01-31",
+          "2025-12-01",
+          "2025-12-15",
+          "2025-12-31"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-01-01",
+          "today": "2026-01-15",
+          "endOfCurrentMonth": "2026-01-31",
+          "startOfLastMonth": "2025-12-01",
+          "sameDayLastMonth": "2025-12-15",
+          "endOfLastMonth": "2025-12-31",
+          "yesterday": "2026-01-14"
+        },
+        "compareStartDateMonth": [
+          "2025-12-01",
+          "2025-12-31"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2026-02-28 12:00:00 Saturday",
+        "utc": "2026-02-28T05:00:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2026-02-27 12:00:00.000",
+          "end": "2026-02-27 12:00:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2026-02-21 12:00:00.000",
+          "end": "2026-02-28 12:00:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2026-01-29 12:00:00.000",
+          "end": "2026-02-28 12:00:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2026-02-23 00:00:00.000",
+          "end": "2026-03-01 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2026-02-16 00:00:00.000",
+          "end": "2026-02-22 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-02-01 00:00:00.000",
+          "end": "2026-02-28 12:00:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-01-28 12:00:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-02-01 00:00:00.000",
+          "end": "2025-02-28 12:00:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-02-01 00:00:00.000",
+          "end": "2026-02-28 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-01-31 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2025-10-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-02-28 12:00:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-02-28 12:00:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-02-28 12:00:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2026-02-27",
+          "end_date": "2026-02-27"
+        },
+        "last7Days": {
+          "start_date": "2026-02-21",
+          "end_date": "2026-02-28"
+        },
+        "last30Days": {
+          "start_date": "2026-01-29",
+          "end_date": "2026-02-28"
+        },
+        "thisWeek": {
+          "start_date": "2026-02-23",
+          "end_date": "2026-03-01"
+        },
+        "lastWeek": {
+          "start_date": "2026-02-16",
+          "end_date": "2026-02-22"
+        },
+        "mtd": {
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-28"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-02-01",
+          "end_date": "2025-02-28"
+        },
+        "thisMonth": {
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28"
+        },
+        "lastMonth": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-01-31"
+        },
+        "thisQuarter": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31"
+        },
+        "lastQuarter": {
+          "start_date": "2025-10-01",
+          "end_date": "2025-12-31"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-02-28"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-02-28"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-02-28"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-02-25",
+          "end_date": "2026-02-28"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-02-28",
+          "end_date": "2026-02-28"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-02-01",
+          "2026-02-28",
+          "2026-02-28",
+          "2026-01-01",
+          "2026-01-28",
+          "2026-01-31"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-02-01",
+          "today": "2026-02-28",
+          "endOfCurrentMonth": "2026-02-28",
+          "startOfLastMonth": "2026-01-01",
+          "sameDayLastMonth": "2026-01-28",
+          "endOfLastMonth": "2026-01-31",
+          "yesterday": "2026-02-27"
+        },
+        "compareStartDateMonth": [
+          "2026-01-01",
+          "2026-01-31"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2026-03-30 10:00:00 Monday",
+        "utc": "2026-03-30T03:00:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2026-03-29 10:00:00.000",
+          "end": "2026-03-29 10:00:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2026-03-23 10:00:00.000",
+          "end": "2026-03-30 10:00:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2026-02-28 10:00:00.000",
+          "end": "2026-03-30 10:00:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2026-03-30 00:00:00.000",
+          "end": "2026-04-05 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2026-03-23 00:00:00.000",
+          "end": "2026-03-29 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-03-01 00:00:00.000",
+          "end": "2026-03-30 10:00:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2026-02-01 00:00:00.000",
+          "end": "2026-02-28 10:00:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-03-01 00:00:00.000",
+          "end": "2025-03-30 10:00:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-03-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2026-02-01 00:00:00.000",
+          "end": "2026-02-28 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2025-10-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-03-30 10:00:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-03-30 10:00:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-03-30 10:00:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2026-03-29",
+          "end_date": "2026-03-29"
+        },
+        "last7Days": {
+          "start_date": "2026-03-23",
+          "end_date": "2026-03-30"
+        },
+        "last30Days": {
+          "start_date": "2026-02-28",
+          "end_date": "2026-03-30"
+        },
+        "thisWeek": {
+          "start_date": "2026-03-30",
+          "end_date": "2026-04-05"
+        },
+        "lastWeek": {
+          "start_date": "2026-03-23",
+          "end_date": "2026-03-29"
+        },
+        "mtd": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-30"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-03-01",
+          "end_date": "2025-03-30"
+        },
+        "thisMonth": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-31"
+        },
+        "lastMonth": {
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28"
+        },
+        "thisQuarter": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31"
+        },
+        "lastQuarter": {
+          "start_date": "2025-10-01",
+          "end_date": "2025-12-31"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-30"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-03-30"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-03-30"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-03-25",
+          "end_date": "2026-03-31"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-03-30",
+          "end_date": "2026-03-31"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-03-01",
+          "2026-03-30",
+          "2026-03-31",
+          "2026-02-01",
+          "2026-02-28",
+          "2026-02-28"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-03-01",
+          "today": "2026-03-30",
+          "endOfCurrentMonth": "2026-03-31",
+          "startOfLastMonth": "2026-02-01",
+          "sameDayLastMonth": "2026-02-28",
+          "endOfLastMonth": "2026-02-28",
+          "yesterday": "2026-03-29"
+        },
+        "compareStartDateMonth": [
+          "2026-02-01",
+          "2026-02-28"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2026-03-31 23:30:00 Tuesday",
+        "utc": "2026-03-31T16:30:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2026-03-30 23:30:00.000",
+          "end": "2026-03-30 23:30:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2026-03-24 23:30:00.000",
+          "end": "2026-03-31 23:30:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2026-03-01 23:30:00.000",
+          "end": "2026-03-31 23:30:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2026-03-30 00:00:00.000",
+          "end": "2026-04-05 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2026-03-23 00:00:00.000",
+          "end": "2026-03-29 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-03-01 00:00:00.000",
+          "end": "2026-03-31 23:30:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2026-02-01 00:00:00.000",
+          "end": "2026-02-28 23:30:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-03-01 00:00:00.000",
+          "end": "2025-03-31 23:30:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-03-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2026-02-01 00:00:00.000",
+          "end": "2026-02-28 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2025-10-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-03-31 23:30:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-03-31 23:30:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-03-31 23:30:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2026-03-30",
+          "end_date": "2026-03-30"
+        },
+        "last7Days": {
+          "start_date": "2026-03-24",
+          "end_date": "2026-03-31"
+        },
+        "last30Days": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-31"
+        },
+        "thisWeek": {
+          "start_date": "2026-03-30",
+          "end_date": "2026-04-05"
+        },
+        "lastWeek": {
+          "start_date": "2026-03-23",
+          "end_date": "2026-03-29"
+        },
+        "mtd": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-31"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-03-01",
+          "end_date": "2025-03-31"
+        },
+        "thisMonth": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-31"
+        },
+        "lastMonth": {
+          "start_date": "2026-02-01",
+          "end_date": "2026-02-28"
+        },
+        "thisQuarter": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31"
+        },
+        "lastQuarter": {
+          "start_date": "2025-10-01",
+          "end_date": "2025-12-31"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-03-31"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-03-31"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-03-25",
+          "end_date": "2026-03-31"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-03-30",
+          "end_date": "2026-03-31"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-03-01",
+          "2026-03-31",
+          "2026-03-31",
+          "2026-02-01",
+          "2026-02-28",
+          "2026-02-28"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-03-01",
+          "today": "2026-03-31",
+          "endOfCurrentMonth": "2026-03-31",
+          "startOfLastMonth": "2026-02-01",
+          "sameDayLastMonth": "2026-02-28",
+          "endOfLastMonth": "2026-02-28",
+          "yesterday": "2026-03-30"
+        },
+        "compareStartDateMonth": [
+          "2026-02-01",
+          "2026-02-28"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2026-04-01 00:00:00 Wednesday",
+        "utc": "2026-03-31T17:00:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2026-03-31 00:00:00.000",
+          "end": "2026-03-31 00:00:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2026-03-25 00:00:00.000",
+          "end": "2026-04-01 00:00:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2026-03-02 00:00:00.000",
+          "end": "2026-04-01 00:00:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2026-03-30 00:00:00.000",
+          "end": "2026-04-05 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2026-03-23 00:00:00.000",
+          "end": "2026-03-29 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-04-01 00:00:00.000",
+          "end": "2026-04-01 00:00:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2026-03-01 00:00:00.000",
+          "end": "2026-03-01 00:00:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-04-01 00:00:00.000",
+          "end": "2025-04-01 00:00:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-04-01 00:00:00.000",
+          "end": "2026-04-30 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2026-03-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-04-01 00:00:00.000",
+          "end": "2026-06-30 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-04-01 00:00:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-04-01 00:00:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-04-01 00:00:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2026-03-31",
+          "end_date": "2026-03-31"
+        },
+        "last7Days": {
+          "start_date": "2026-03-25",
+          "end_date": "2026-04-01"
+        },
+        "last30Days": {
+          "start_date": "2026-03-02",
+          "end_date": "2026-04-01"
+        },
+        "thisWeek": {
+          "start_date": "2026-03-30",
+          "end_date": "2026-04-05"
+        },
+        "lastWeek": {
+          "start_date": "2026-03-23",
+          "end_date": "2026-03-29"
+        },
+        "mtd": {
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-01"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-01"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-04-01",
+          "end_date": "2025-04-01"
+        },
+        "thisMonth": {
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-30"
+        },
+        "lastMonth": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-31"
+        },
+        "thisQuarter": {
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30"
+        },
+        "lastQuarter": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-04-01"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-04-01"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-04-01"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-04-25",
+          "end_date": "2026-04-30"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-04-30",
+          "end_date": "2026-04-30"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-04-01",
+          "2026-04-01",
+          "2026-04-30",
+          "2026-03-01",
+          "2026-03-01",
+          "2026-03-31"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-04-01",
+          "today": "2026-04-01",
+          "endOfCurrentMonth": "2026-04-30",
+          "startOfLastMonth": "2026-03-01",
+          "sameDayLastMonth": "2026-03-01",
+          "endOfLastMonth": "2026-03-31",
+          "yesterday": "2026-03-31"
+        },
+        "compareStartDateMonth": [
+          "2026-03-01",
+          "2026-03-31"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2026-05-31 10:00:00 Sunday",
+        "utc": "2026-05-31T03:00:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2026-05-30 10:00:00.000",
+          "end": "2026-05-30 10:00:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2026-05-24 10:00:00.000",
+          "end": "2026-05-31 10:00:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2026-05-01 10:00:00.000",
+          "end": "2026-05-31 10:00:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2026-05-25 00:00:00.000",
+          "end": "2026-05-31 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2026-05-18 00:00:00.000",
+          "end": "2026-05-24 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-05-01 00:00:00.000",
+          "end": "2026-05-31 10:00:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2026-04-01 00:00:00.000",
+          "end": "2026-04-30 10:00:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-05-01 00:00:00.000",
+          "end": "2025-05-31 10:00:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-05-01 00:00:00.000",
+          "end": "2026-05-31 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2026-04-01 00:00:00.000",
+          "end": "2026-04-30 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-04-01 00:00:00.000",
+          "end": "2026-06-30 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-05-31 10:00:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-05-31 10:00:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-05-31 10:00:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2026-05-30",
+          "end_date": "2026-05-30"
+        },
+        "last7Days": {
+          "start_date": "2026-05-24",
+          "end_date": "2026-05-31"
+        },
+        "last30Days": {
+          "start_date": "2026-05-01",
+          "end_date": "2026-05-31"
+        },
+        "thisWeek": {
+          "start_date": "2026-05-25",
+          "end_date": "2026-05-31"
+        },
+        "lastWeek": {
+          "start_date": "2026-05-18",
+          "end_date": "2026-05-24"
+        },
+        "mtd": {
+          "start_date": "2026-05-01",
+          "end_date": "2026-05-31"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-30"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-05-01",
+          "end_date": "2025-05-31"
+        },
+        "thisMonth": {
+          "start_date": "2026-05-01",
+          "end_date": "2026-05-31"
+        },
+        "lastMonth": {
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-30"
+        },
+        "thisQuarter": {
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30"
+        },
+        "lastQuarter": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-05-31"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-05-31"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-05-31"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-05-01",
+          "end_date": "2026-05-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-05-25",
+          "end_date": "2026-05-31"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-05-30",
+          "end_date": "2026-05-31"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-05-01",
+          "2026-05-31",
+          "2026-05-31",
+          "2026-04-01",
+          "2026-04-30",
+          "2026-04-30"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-05-01",
+          "today": "2026-05-31",
+          "endOfCurrentMonth": "2026-05-31",
+          "startOfLastMonth": "2026-04-01",
+          "sameDayLastMonth": "2026-04-30",
+          "endOfLastMonth": "2026-04-30",
+          "yesterday": "2026-05-30"
+        },
+        "compareStartDateMonth": [
+          "2026-04-01",
+          "2026-04-30"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2026-12-26 10:00:00 Saturday",
+        "utc": "2026-12-26T03:00:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2026-12-25 10:00:00.000",
+          "end": "2026-12-25 10:00:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2026-12-19 10:00:00.000",
+          "end": "2026-12-26 10:00:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2026-11-26 10:00:00.000",
+          "end": "2026-12-26 10:00:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2026-12-21 00:00:00.000",
+          "end": "2026-12-27 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2026-12-14 00:00:00.000",
+          "end": "2026-12-20 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-12-01 00:00:00.000",
+          "end": "2026-12-26 10:00:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2026-11-01 00:00:00.000",
+          "end": "2026-11-26 10:00:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-12-01 00:00:00.000",
+          "end": "2025-12-26 10:00:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-12-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2026-11-01 00:00:00.000",
+          "end": "2026-11-30 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-10-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2026-07-01 00:00:00.000",
+          "end": "2026-09-30 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-26 10:00:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-26 10:00:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-12-26 10:00:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2026-12-25",
+          "end_date": "2026-12-25"
+        },
+        "last7Days": {
+          "start_date": "2026-12-19",
+          "end_date": "2026-12-26"
+        },
+        "last30Days": {
+          "start_date": "2026-11-26",
+          "end_date": "2026-12-26"
+        },
+        "thisWeek": {
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-27"
+        },
+        "lastWeek": {
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-20"
+        },
+        "mtd": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-26"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-26"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-26"
+        },
+        "thisMonth": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-31"
+        },
+        "lastMonth": {
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30"
+        },
+        "thisQuarter": {
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-31"
+        },
+        "lastQuarter": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-26"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-26"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-12-26"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-12-25",
+          "end_date": "2026-12-31"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-12-30",
+          "end_date": "2026-12-31"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-12-01",
+          "2026-12-26",
+          "2026-12-31",
+          "2026-11-01",
+          "2026-11-26",
+          "2026-11-30"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-12-01",
+          "today": "2026-12-26",
+          "endOfCurrentMonth": "2026-12-31",
+          "startOfLastMonth": "2026-11-01",
+          "sameDayLastMonth": "2026-11-26",
+          "endOfLastMonth": "2026-11-30",
+          "yesterday": "2026-12-25"
+        },
+        "compareStartDateMonth": [
+          "2026-11-01",
+          "2026-11-30"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2026-12-27 10:00:00 Sunday",
+        "utc": "2026-12-27T03:00:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2026-12-26 10:00:00.000",
+          "end": "2026-12-26 10:00:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2026-12-20 10:00:00.000",
+          "end": "2026-12-27 10:00:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2026-11-27 10:00:00.000",
+          "end": "2026-12-27 10:00:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2026-12-21 00:00:00.000",
+          "end": "2026-12-27 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2026-12-14 00:00:00.000",
+          "end": "2026-12-20 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-12-01 00:00:00.000",
+          "end": "2026-12-27 10:00:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2026-11-01 00:00:00.000",
+          "end": "2026-11-27 10:00:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-12-01 00:00:00.000",
+          "end": "2025-12-27 10:00:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-12-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2026-11-01 00:00:00.000",
+          "end": "2026-11-30 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-10-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2026-07-01 00:00:00.000",
+          "end": "2026-09-30 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-27 10:00:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-27 10:00:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-12-27 10:00:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2026-12-26",
+          "end_date": "2026-12-26"
+        },
+        "last7Days": {
+          "start_date": "2026-12-20",
+          "end_date": "2026-12-27"
+        },
+        "last30Days": {
+          "start_date": "2026-11-27",
+          "end_date": "2026-12-27"
+        },
+        "thisWeek": {
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-27"
+        },
+        "lastWeek": {
+          "start_date": "2026-12-14",
+          "end_date": "2026-12-20"
+        },
+        "mtd": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-27"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-27"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-27"
+        },
+        "thisMonth": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-31"
+        },
+        "lastMonth": {
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30"
+        },
+        "thisQuarter": {
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-31"
+        },
+        "lastQuarter": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-27"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-27"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-12-27"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-12-25",
+          "end_date": "2026-12-31"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-12-30",
+          "end_date": "2026-12-31"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-12-01",
+          "2026-12-27",
+          "2026-12-31",
+          "2026-11-01",
+          "2026-11-27",
+          "2026-11-30"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-12-01",
+          "today": "2026-12-27",
+          "endOfCurrentMonth": "2026-12-31",
+          "startOfLastMonth": "2026-11-01",
+          "sameDayLastMonth": "2026-11-27",
+          "endOfLastMonth": "2026-11-30",
+          "yesterday": "2026-12-26"
+        },
+        "compareStartDateMonth": [
+          "2026-11-01",
+          "2026-11-30"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2026-12-28 10:00:00 Monday",
+        "utc": "2026-12-28T03:00:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2026-12-27 10:00:00.000",
+          "end": "2026-12-27 10:00:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2026-12-21 10:00:00.000",
+          "end": "2026-12-28 10:00:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2026-11-28 10:00:00.000",
+          "end": "2026-12-28 10:00:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2026-12-28 00:00:00.000",
+          "end": "2027-01-03 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2026-12-21 00:00:00.000",
+          "end": "2026-12-27 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-12-01 00:00:00.000",
+          "end": "2026-12-28 10:00:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2026-11-01 00:00:00.000",
+          "end": "2026-11-28 10:00:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-12-01 00:00:00.000",
+          "end": "2025-12-28 10:00:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-12-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2026-11-01 00:00:00.000",
+          "end": "2026-11-30 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-10-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2026-07-01 00:00:00.000",
+          "end": "2026-09-30 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-28 10:00:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-28 10:00:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-12-28 10:00:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2026-12-27",
+          "end_date": "2026-12-27"
+        },
+        "last7Days": {
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-28"
+        },
+        "last30Days": {
+          "start_date": "2026-11-28",
+          "end_date": "2026-12-28"
+        },
+        "thisWeek": {
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-03"
+        },
+        "lastWeek": {
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-27"
+        },
+        "mtd": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-28"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-28"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-28"
+        },
+        "thisMonth": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-31"
+        },
+        "lastMonth": {
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30"
+        },
+        "thisQuarter": {
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-31"
+        },
+        "lastQuarter": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-28"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-28"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-12-28"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-12-25",
+          "end_date": "2026-12-31"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-12-30",
+          "end_date": "2026-12-31"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-12-01",
+          "2026-12-28",
+          "2026-12-31",
+          "2026-11-01",
+          "2026-11-28",
+          "2026-11-30"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-12-01",
+          "today": "2026-12-28",
+          "endOfCurrentMonth": "2026-12-31",
+          "startOfLastMonth": "2026-11-01",
+          "sameDayLastMonth": "2026-11-28",
+          "endOfLastMonth": "2026-11-30",
+          "yesterday": "2026-12-27"
+        },
+        "compareStartDateMonth": [
+          "2026-11-01",
+          "2026-11-30"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2026-12-31 23:59:00 Thursday",
+        "utc": "2026-12-31T16:59:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2026-12-30 23:59:00.000",
+          "end": "2026-12-30 23:59:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2026-12-24 23:59:00.000",
+          "end": "2026-12-31 23:59:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2026-12-01 23:59:00.000",
+          "end": "2026-12-31 23:59:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2026-12-28 00:00:00.000",
+          "end": "2027-01-03 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2026-12-21 00:00:00.000",
+          "end": "2026-12-27 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-12-01 00:00:00.000",
+          "end": "2026-12-31 23:59:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2026-11-01 00:00:00.000",
+          "end": "2026-11-30 23:59:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-12-01 00:00:00.000",
+          "end": "2025-12-31 23:59:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-12-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2026-11-01 00:00:00.000",
+          "end": "2026-11-30 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-10-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2026-07-01 00:00:00.000",
+          "end": "2026-09-30 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2026-12-30",
+          "end_date": "2026-12-30"
+        },
+        "last7Days": {
+          "start_date": "2026-12-24",
+          "end_date": "2026-12-31"
+        },
+        "last30Days": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-31"
+        },
+        "thisWeek": {
+          "start_date": "2026-12-28",
+          "end_date": "2027-01-03"
+        },
+        "lastWeek": {
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-27"
+        },
+        "mtd": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-31"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-12-01",
+          "end_date": "2025-12-31"
+        },
+        "thisMonth": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-31"
+        },
+        "lastMonth": {
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30"
+        },
+        "thisQuarter": {
+          "start_date": "2026-10-01",
+          "end_date": "2026-12-31"
+        },
+        "lastQuarter": {
+          "start_date": "2026-07-01",
+          "end_date": "2026-09-30"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-12-31"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-12-25",
+          "end_date": "2026-12-31"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-12-30",
+          "end_date": "2026-12-31"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-12-01",
+          "2026-12-31",
+          "2026-12-31",
+          "2026-11-01",
+          "2026-11-30",
+          "2026-11-30"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-12-01",
+          "today": "2026-12-31",
+          "endOfCurrentMonth": "2026-12-31",
+          "startOfLastMonth": "2026-11-01",
+          "sameDayLastMonth": "2026-11-30",
+          "endOfLastMonth": "2026-11-30",
+          "yesterday": "2026-12-30"
+        },
+        "compareStartDateMonth": [
+          "2026-11-01",
+          "2026-11-30"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2028-02-29 09:00:00 Tuesday",
+        "utc": "2028-02-29T02:00:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2028-02-28 09:00:00.000",
+          "end": "2028-02-28 09:00:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2028-02-22 09:00:00.000",
+          "end": "2028-02-29 09:00:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2028-01-30 09:00:00.000",
+          "end": "2028-02-29 09:00:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2028-02-28 00:00:00.000",
+          "end": "2028-03-05 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2028-02-21 00:00:00.000",
+          "end": "2028-02-27 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2028-02-01 00:00:00.000",
+          "end": "2028-02-29 09:00:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2028-01-01 00:00:00.000",
+          "end": "2028-01-29 09:00:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2027-02-01 00:00:00.000",
+          "end": "2027-02-28 09:00:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2028-02-01 00:00:00.000",
+          "end": "2028-02-29 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2028-01-01 00:00:00.000",
+          "end": "2028-01-31 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2028-01-01 00:00:00.000",
+          "end": "2028-03-31 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2027-10-01 00:00:00.000",
+          "end": "2027-12-31 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2028-01-01 00:00:00.000",
+          "end": "2028-02-29 09:00:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2027-01-01 00:00:00.000",
+          "end": "2027-02-28 09:00:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2028-01-01 00:00:00.000",
+          "end": "2028-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2027-01-01 00:00:00.000",
+          "end": "2027-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2028-02-29 09:00:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2028-02-28",
+          "end_date": "2028-02-28"
+        },
+        "last7Days": {
+          "start_date": "2028-02-22",
+          "end_date": "2028-02-29"
+        },
+        "last30Days": {
+          "start_date": "2028-01-30",
+          "end_date": "2028-02-29"
+        },
+        "thisWeek": {
+          "start_date": "2028-02-28",
+          "end_date": "2028-03-05"
+        },
+        "lastWeek": {
+          "start_date": "2028-02-21",
+          "end_date": "2028-02-27"
+        },
+        "mtd": {
+          "start_date": "2028-02-01",
+          "end_date": "2028-02-29"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2028-01-01",
+          "end_date": "2028-01-29"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2027-02-01",
+          "end_date": "2027-02-28"
+        },
+        "thisMonth": {
+          "start_date": "2028-02-01",
+          "end_date": "2028-02-29"
+        },
+        "lastMonth": {
+          "start_date": "2028-01-01",
+          "end_date": "2028-01-31"
+        },
+        "thisQuarter": {
+          "start_date": "2028-01-01",
+          "end_date": "2028-03-31"
+        },
+        "lastQuarter": {
+          "start_date": "2027-10-01",
+          "end_date": "2027-12-31"
+        },
+        "ytd": {
+          "start_date": "2028-01-01",
+          "end_date": "2028-02-29"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2027-01-01",
+          "end_date": "2027-02-28"
+        },
+        "thisYear": {
+          "start_date": "2028-01-01",
+          "end_date": "2028-12-31"
+        },
+        "lastYear": {
+          "start_date": "2027-01-01",
+          "end_date": "2027-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2028-02-29"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2028-02-01",
+          "end_date": "2028-02-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2028-02-25",
+          "end_date": "2028-02-29"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2028-02-29",
+          "end_date": "2028-02-29"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2028-02-01",
+          "2028-02-29",
+          "2028-02-29",
+          "2028-01-01",
+          "2028-01-29",
+          "2028-01-31"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2028-02-01",
+          "today": "2028-02-29",
+          "endOfCurrentMonth": "2028-02-29",
+          "startOfLastMonth": "2028-01-01",
+          "sameDayLastMonth": "2028-01-29",
+          "endOfLastMonth": "2028-01-31",
+          "yesterday": "2028-02-28"
+        },
+        "compareStartDateMonth": [
+          "2028-01-01",
+          "2028-01-31"
+        ]
+      }
+    },
+    {
+      "now": {
+        "local": "2026-04-01 00:30:00 Wednesday",
+        "utc": "2026-03-31T17:30:00.000Z"
+      },
+      "ctkPicker": {
+        "yesterday": {
+          "label": "Yesterday",
+          "value": "fn",
+          "start": "2026-03-31 00:30:00.000",
+          "end": "2026-03-31 00:30:00.000"
+        },
+        "last7Days": {
+          "label": "Last 7 days",
+          "value": 7,
+          "start": "2026-03-25 00:30:00.000",
+          "end": "2026-04-01 00:30:00.000"
+        },
+        "last30Days": {
+          "label": "Last 30 days",
+          "value": 30,
+          "start": "2026-03-02 00:30:00.000",
+          "end": "2026-04-01 00:30:00.000"
+        },
+        "thisWeek": {
+          "label": "This week",
+          "value": "isoWeek",
+          "start": "2026-03-30 00:00:00.000",
+          "end": "2026-04-05 23:59:59.999"
+        },
+        "lastWeek": {
+          "label": "Last week",
+          "value": "-isoWeek",
+          "start": "2026-03-23 00:00:00.000",
+          "end": "2026-03-29 23:59:59.999"
+        },
+        "mtd": {
+          "label": "MTD",
+          "value": "fn",
+          "start": "2026-04-01 00:00:00.000",
+          "end": "2026-04-01 00:30:00.000"
+        },
+        "mtdOfLastMonth": {
+          "label": "MTD of Last Month",
+          "value": "fn",
+          "start": "2026-03-01 00:00:00.000",
+          "end": "2026-03-01 00:30:00.000"
+        },
+        "mtdOfLastYear": {
+          "label": "MTD of Last Year",
+          "value": "fn",
+          "start": "2025-04-01 00:00:00.000",
+          "end": "2025-04-01 00:30:00.000"
+        },
+        "thisMonth": {
+          "label": "This month",
+          "value": "month",
+          "start": "2026-04-01 00:00:00.000",
+          "end": "2026-04-30 23:59:59.999"
+        },
+        "lastMonth": {
+          "label": "Last month",
+          "value": "-month",
+          "start": "2026-03-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "thisQuarter": {
+          "label": "This Quarter",
+          "value": "fn",
+          "start": "2026-04-01 00:00:00.000",
+          "end": "2026-06-30 23:59:59.999"
+        },
+        "lastQuarter": {
+          "label": "Last Quarter",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-03-31 23:59:59.999"
+        },
+        "ytd": {
+          "label": "YTD",
+          "value": "fn",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-04-01 00:30:00.000"
+        },
+        "ytdOfLastYear": {
+          "label": "YTD of Last Year",
+          "value": "fn",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-04-01 00:30:00.000"
+        },
+        "thisYear": {
+          "label": "This year",
+          "value": "year",
+          "start": "2026-01-01 00:00:00.000",
+          "end": "2026-12-31 23:59:59.999"
+        },
+        "lastYear": {
+          "label": "Last year",
+          "value": "-year",
+          "start": "2025-01-01 00:00:00.000",
+          "end": "2025-12-31 23:59:59.999"
+        },
+        "allTime": {
+          "label": "All Time",
+          "value": "fn",
+          "start": "2015-01-01 00:00:00.000",
+          "end": "2026-04-01 00:30:00.000"
+        }
+      },
+      "resolveDatePickerShortcut": {
+        "yesterday": {
+          "start_date": "2026-03-31",
+          "end_date": "2026-03-31"
+        },
+        "last7Days": {
+          "start_date": "2026-03-25",
+          "end_date": "2026-04-01"
+        },
+        "last30Days": {
+          "start_date": "2026-03-02",
+          "end_date": "2026-04-01"
+        },
+        "thisWeek": {
+          "start_date": "2026-03-30",
+          "end_date": "2026-04-05"
+        },
+        "lastWeek": {
+          "start_date": "2026-03-23",
+          "end_date": "2026-03-29"
+        },
+        "mtd": {
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-01"
+        },
+        "mtdOfLastMonth": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-01"
+        },
+        "mtdOfLastYear": {
+          "start_date": "2025-04-01",
+          "end_date": "2025-04-01"
+        },
+        "thisMonth": {
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-30"
+        },
+        "lastMonth": {
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-31"
+        },
+        "thisQuarter": {
+          "start_date": "2026-04-01",
+          "end_date": "2026-06-30"
+        },
+        "lastQuarter": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-03-31"
+        },
+        "ytd": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-04-01"
+        },
+        "ytdOfLastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-04-01"
+        },
+        "thisYear": {
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "lastYear": {
+          "start_date": "2025-01-01",
+          "end_date": "2025-12-31"
+        },
+        "allTime": {
+          "start_date": "2015-01-01",
+          "end_date": "2026-04-01"
+        },
+        "repeatDate|1-15": {
+          "start_date": "2026-04-01",
+          "end_date": "2026-04-15"
+        },
+        "repeatDate|25-31": {
+          "start_date": "2026-04-25",
+          "end_date": "2026-04-30"
+        },
+        "repeatDate|30-31": {
+          "start_date": "2026-04-30",
+          "end_date": "2026-04-30"
+        },
+        "exactDate|2022-01-01_2022-01-31": {
+          "start_date": "2022-01-01",
+          "end_date": "2022-01-31"
+        },
+        "unknownKey": null
+      },
+      "moduleLoadDefaults": {
+        "startDateMonth": [
+          "2026-04-01",
+          "2026-04-01",
+          "2026-04-30",
+          "2026-03-01",
+          "2026-03-01",
+          "2026-03-31"
+        ],
+        "dateRange": {
+          "startOfCurrentMonth": "2026-04-01",
+          "today": "2026-04-01",
+          "endOfCurrentMonth": "2026-04-30",
+          "startOfLastMonth": "2026-03-01",
+          "sameDayLastMonth": "2026-03-01",
+          "endOfLastMonth": "2026-03-31",
+          "yesterday": "2026-03-31"
+        },
+        "compareStartDateMonth": [
+          "2026-03-01",
+          "2026-03-31"
+        ]
+      }
+    }
+  ]
+}

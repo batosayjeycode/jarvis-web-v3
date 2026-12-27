@@ -1,0 +1,296 @@
+<script setup lang="ts" generic="R extends { id: string }">
+// Data table (roadmap P1-UI-09, first cut): semantic <table> with a caption, sortable headers
+// (`aria-sort`, one button per header), sticky leading columns, footer rows (e.g. Grand Total), a
+// dimension-matched skeleton while loading and an empty slot. The scroll area is keyboard-scrollable.
+// Large-data features (virtual rows, column resize) arrive with the pages that need them.
+import { computed } from 'vue';
+import UiIcon from './UiIcon.vue';
+import UiSkeleton from './UiSkeleton.vue';
+import { nextSort, stickyOffsets, type DataColumn, type DataSort } from './data-table';
+
+const sort = defineModel<DataSort | null>('sort', { default: null });
+const props = withDefaults(
+  defineProps<{
+    columns: readonly DataColumn[];
+    rows: readonly R[];
+    footRows?: readonly R[];
+    /** Names the table and its scroll region. */
+    caption: string;
+    loading?: boolean;
+    skeletonRows?: number;
+    /** Cell text when no `cell` slot handles it. */
+    cellText?: (row: R, column: DataColumn) => string;
+    /** Extra class for a body/footer cell (e.g. a colour band that fills the cell). */
+    cellClass?: (row: R, column: DataColumn) => string | undefined;
+  }>(),
+  { footRows: () => [], loading: false, skeletonRows: 5 },
+);
+defineSlots<{
+  cell?: (props: { row: R; column: DataColumn; text: string; foot: boolean }) => unknown;
+  empty?: () => unknown;
+}>();
+
+const offsets = computed(() => stickyOffsets(props.columns));
+const lastSticky = computed(() => [...offsets.value.keys()].at(-1));
+
+function cellStyle(column: DataColumn): Record<string, string> {
+  const style: Record<string, string> = {};
+  if (column.width) style.minWidth = style.width = `${column.width}px`;
+  const left = offsets.value.get(column.key);
+  if (left !== undefined) style.left = `${left}px`;
+  return style;
+}
+const classes = (column: DataColumn, i: number) => ({
+  'ui-table__cell--end': column.align === 'end',
+  'ui-table__cell--sticky': offsets.value.has(column.key),
+  'ui-table__cell--sticky-first': offsets.value.has(column.key) && i === 0,
+  'ui-table__cell--sticky-last': column.key === lastSticky.value,
+});
+const ariaSort = (column: DataColumn): 'ascending' | 'descending' | 'none' | undefined => {
+  if (!column.sortable) return undefined;
+  if (sort.value?.key !== column.key) return 'none';
+  return sort.value.direction === 'asc' ? 'ascending' : 'descending';
+};
+function text(row: R, column: DataColumn): string {
+  if (props.cellText) return props.cellText(row, column);
+  const value = (row as Record<string, unknown>)[column.key];
+  return typeof value === 'string' || typeof value === 'number' ? String(value) : '';
+}
+const showSkeleton = computed(() => props.loading && props.rows.length === 0);
+const showEmpty = computed(() => !props.loading && props.rows.length === 0 && props.footRows.length === 0);
+</script>
+
+<template>
+  <div class="ui-table" :class="{ 'ui-table--busy': loading }">
+    <div v-if="loading" class="ui-table__busy" aria-hidden="true"></div>
+    <div v-if="showEmpty && $slots.empty" class="ui-table__empty"><slot name="empty" /></div>
+    <div v-else class="ui-table__scroll" role="region" :aria-label="caption" tabindex="0">
+      <table class="jv-table ui-table__table" :aria-busy="loading || undefined">
+        <caption class="jv-visually-hidden">
+          {{
+            caption
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th
+              v-for="(column, i) in columns"
+              :key="column.key"
+              scope="col"
+              :class="classes(column, i)"
+              :style="cellStyle(column)"
+              :aria-sort="ariaSort(column)"
+            >
+              <button
+                v-if="column.sortable"
+                type="button"
+                class="ui-table__sort"
+                @click="sort = nextSort(sort, column.key)"
+              >
+                {{ column.label }}
+                <UiIcon
+                  :name="
+                    sort?.key === column.key ? (sort.direction === 'asc' ? 'arrow-up' : 'arrow-down') : 'chevron-down'
+                  "
+                  :size="12"
+                  :class="{ 'ui-table__sort-idle': sort?.key !== column.key }"
+                />
+              </button>
+              <template v-else>{{ column.label }}</template>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <template v-if="showSkeleton">
+            <tr v-for="n in skeletonRows" :key="`s${n}`" aria-hidden="true">
+              <td
+                v-for="(column, i) in columns"
+                :key="column.key"
+                :class="classes(column, i)"
+                :style="cellStyle(column)"
+              >
+                <UiSkeleton width="80%" height="14px" />
+              </td>
+            </tr>
+          </template>
+          <tr v-for="row in rows" v-else :key="row.id">
+            <template v-for="(column, i) in columns" :key="column.key">
+              <th
+                v-if="i === 0"
+                scope="row"
+                :class="[classes(column, i), cellClass?.(row, column)]"
+                :style="cellStyle(column)"
+              >
+                <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
+                  text(row, column)
+                }}</slot>
+              </th>
+              <td v-else :class="[classes(column, i), cellClass?.(row, column)]" :style="cellStyle(column)">
+                <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
+                  text(row, column)
+                }}</slot>
+              </td>
+            </template>
+          </tr>
+        </tbody>
+        <tfoot v-if="footRows.length && !showSkeleton">
+          <tr v-for="row in footRows" :key="row.id">
+            <template v-for="(column, i) in columns" :key="column.key">
+              <th
+                v-if="i === 0"
+                scope="row"
+                :class="[classes(column, i), cellClass?.(row, column)]"
+                :style="cellStyle(column)"
+              >
+                <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="true">{{
+                  text(row, column)
+                }}</slot>
+              </th>
+              <td v-else :class="[classes(column, i), cellClass?.(row, column)]" :style="cellStyle(column)">
+                <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="true">{{
+                  text(row, column)
+                }}</slot>
+              </td>
+            </template>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</template>
+
+<style scoped lang="scss">
+@use '../tokens/breakpoints' as bp;
+
+.ui-table {
+  position: relative;
+}
+
+// Loading keeps text at full contrast (no dimming); a bar shows that new data is on its way.
+.ui-table__busy {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  overflow: hidden;
+  background: var(--jv-color-bg-subtle);
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 30%;
+    height: 100%;
+    background: var(--jv-color-action-info);
+    animation: ui-table-busy 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes ui-table-busy {
+  from {
+    left: -30%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-table__busy::after {
+    width: 100%;
+    animation: none;
+  }
+}
+
+.ui-table__scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+
+.ui-table__table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  // A body row header reads as data: centred like the other cells of its row (header cells stay top-aligned).
+  th[scope='row'] {
+    font-weight: inherit;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  tbody > tr > *,
+  tfoot > tr > * {
+    border-bottom: 1px solid var(--jv-color-border-row);
+    background: var(--jv-color-bg-surface);
+  }
+
+  tbody > tr:nth-child(even) > * {
+    background: var(--jv-color-bg-subtle);
+  }
+
+  tbody > tr:hover > * {
+    background: var(--jv-color-bg-row-hover);
+  }
+
+  tfoot th,
+  tfoot td {
+    font-weight: 600;
+  }
+}
+
+.ui-table__cell--end {
+  text-align: right;
+}
+
+// Only the first sticky column stays fixed on phones; all of them from tablet up.
+.ui-table__cell--sticky-first,
+.ui-table__cell--sticky {
+  @include bp.up(tablet) {
+    position: sticky;
+    z-index: 1;
+    background: var(--jv-color-bg-surface);
+  }
+}
+
+.ui-table__cell--sticky-first {
+  position: sticky;
+  z-index: 1;
+  background: var(--jv-color-bg-surface);
+}
+
+.ui-table__cell--sticky-last {
+  @include bp.up(tablet) {
+    box-shadow: inset -1px 0 0 var(--jv-color-border);
+  }
+}
+
+thead .ui-table__cell--sticky,
+thead .ui-table__cell--sticky-first {
+  z-index: 2;
+}
+
+.ui-table__sort {
+  display: inline-flex;
+  gap: var(--jv-space-1);
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.ui-table__sort-idle {
+  opacity: 0.45;
+}
+
+.ui-table__empty {
+  padding: var(--jv-space-5) 0;
+}
+</style>

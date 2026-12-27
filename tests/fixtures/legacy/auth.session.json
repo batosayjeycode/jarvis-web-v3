@@ -1,0 +1,715 @@
+{
+  "source": [
+    "src/store/auth/index.js",
+    "src/util/local-storage.js",
+    "src/App.vue:16-28"
+  ],
+  "storageKeys": {
+    "USER": "USER",
+    "IS_FORCE_PASSWORD_CHANGE": "IS_FORCE_PASSWORD_CHANGE",
+    "country": "country_code"
+  },
+  "login": [
+    {
+      "case": "success",
+      "events": [
+        {
+          "event": "http",
+          "method": "post",
+          "url": "https://api.jarvis.test/auth/login",
+          "data": {
+            "username": "user@example.test",
+            "password": "fixture-password"
+          }
+        },
+        {
+          "event": "auth.commit",
+          "type": "setMeLoading",
+          "payload": true
+        },
+        {
+          "event": "auth.commit",
+          "type": "setUserData",
+          "payload": {
+            "id": 7,
+            "email": "user@example.test",
+            "name": "Fixture User",
+            "role_id": 3,
+            "is_force_to_update_password": false,
+            "token": "fixture-token"
+          }
+        },
+        {
+          "event": "auth.commit",
+          "type": "isChangePassword",
+          "payload": false
+        },
+        {
+          "event": "localStorage.setItem",
+          "key": "USER",
+          "value": "{\"id\":7,\"email\":\"user@example.test\",\"name\":\"Fixture User\",\"role_id\":3,\"is_force_to_update_password\":false,\"token\":\"fixture-token\"}"
+        },
+        {
+          "event": "localStorage.setItem",
+          "key": "IS_FORCE_PASSWORD_CHANGE",
+          "value": "false"
+        },
+        {
+          "event": "auth.dispatch",
+          "type": "sso"
+        },
+        {
+          "event": "auth.commit",
+          "type": "loggedin",
+          "payload": true
+        }
+      ],
+      "finalState": {
+        "loggedin": true,
+        "meLoading": true,
+        "isChangePassword": false,
+        "activeCountry": "id",
+        "userData": {
+          "id": 7,
+          "email": "user@example.test",
+          "name": "Fixture User",
+          "role_id": 3,
+          "is_force_to_update_password": false,
+          "token": "fixture-token"
+        }
+      },
+      "storage": {
+        "USER": "{\"id\":7,\"email\":\"user@example.test\",\"name\":\"Fixture User\",\"role_id\":3,\"is_force_to_update_password\":false,\"token\":\"fixture-token\"}",
+        "IS_FORCE_PASSWORD_CHANGE": "false"
+      },
+      "loadingFlagAfter": false
+    },
+    {
+      "case": "forcePasswordChange",
+      "events": [
+        {
+          "event": "http",
+          "method": "post",
+          "url": "https://api.jarvis.test/auth/login",
+          "data": {
+            "username": "user@example.test",
+            "password": "fixture-password"
+          }
+        },
+        {
+          "event": "auth.commit",
+          "type": "setMeLoading",
+          "payload": true
+        },
+        {
+          "event": "auth.commit",
+          "type": "setUserData",
+          "payload": {
+            "id": 7,
+            "email": "user@example.test",
+            "name": "Fixture User",
+            "role_id": 3,
+            "is_force_to_update_password": true,
+            "token": "fixture-token"
+          }
+        },
+        {
+          "event": "auth.commit",
+          "type": "isChangePassword",
+          "payload": true
+        },
+        {
+          "event": "localStorage.setItem",
+          "key": "USER",
+          "value": "{\"id\":7,\"email\":\"user@example.test\",\"name\":\"Fixture User\",\"role_id\":3,\"is_force_to_update_password\":true,\"token\":\"fixture-token\"}"
+        },
+        {
+          "event": "localStorage.setItem",
+          "key": "IS_FORCE_PASSWORD_CHANGE",
+          "value": "true"
+        },
+        {
+          "event": "auth.dispatch",
+          "type": "sso"
+        },
+        {
+          "event": "auth.commit",
+          "type": "loggedin",
+          "payload": true
+        }
+      ],
+      "finalState": {
+        "loggedin": true,
+        "meLoading": true,
+        "isChangePassword": true,
+        "activeCountry": "id",
+        "userData": {
+          "id": 7,
+          "email": "user@example.test",
+          "name": "Fixture User",
+          "role_id": 3,
+          "is_force_to_update_password": true,
+          "token": "fixture-token"
+        }
+      },
+      "storage": {
+        "USER": "{\"id\":7,\"email\":\"user@example.test\",\"name\":\"Fixture User\",\"role_id\":3,\"is_force_to_update_password\":true,\"token\":\"fixture-token\"}",
+        "IS_FORCE_PASSWORD_CHANGE": "true"
+      },
+      "loadingFlagAfter": false
+    },
+    {
+      "case": "successFalse",
+      "events": [
+        {
+          "event": "http",
+          "method": "post",
+          "url": "https://api.jarvis.test/auth/login",
+          "data": {
+            "username": "user@example.test",
+            "password": "fixture-password"
+          }
+        }
+      ],
+      "finalState": {
+        "loggedin": false,
+        "meLoading": true,
+        "isChangePassword": false,
+        "activeCountry": "id",
+        "userData": null
+      },
+      "storage": {},
+      "loadingFlagAfter": false
+    },
+    {
+      "case": "http401",
+      "events": [
+        {
+          "event": "http",
+          "method": "post",
+          "url": "https://api.jarvis.test/auth/login",
+          "data": {
+            "username": "user@example.test",
+            "password": "fixture-password"
+          }
+        },
+        {
+          "event": "toast.error",
+          "message": "Unauthorized"
+        }
+      ],
+      "finalState": {
+        "loggedin": false,
+        "meLoading": true,
+        "isChangePassword": false,
+        "activeCountry": "id",
+        "userData": null
+      },
+      "storage": {},
+      "loadingFlagAfter": false
+    },
+    {
+      "case": "http500",
+      "events": [
+        {
+          "event": "http",
+          "method": "post",
+          "url": "https://api.jarvis.test/auth/login",
+          "data": {
+            "username": "user@example.test",
+            "password": "fixture-password"
+          }
+        }
+      ],
+      "finalState": {
+        "loggedin": false,
+        "meLoading": true,
+        "isChangePassword": false,
+        "activeCountry": "id",
+        "userData": null
+      },
+      "storage": {},
+      "loadingFlagAfter": false
+    }
+  ],
+  "sso": [
+    {
+      "case": "noStoredUser",
+      "fetchCalls": [],
+      "events": [
+        {
+          "event": "auth.commit",
+          "type": "setMeLoading",
+          "payload": false
+        }
+      ],
+      "finalState": {
+        "loggedin": false,
+        "meLoading": false,
+        "isChangePassword": false,
+        "activeCountry": "id",
+        "userData": null
+      }
+    },
+    {
+      "case": "storedUser",
+      "fetchCalls": [
+        {
+          "url": "https://sso-broker.jarvis.test/attach",
+          "init": {
+            "mode": "no-cors",
+            "credentials": "include"
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "auth.dispatch",
+          "type": "checkForceChangePassword"
+        },
+        {
+          "event": "auth.dispatch",
+          "type": "me"
+        }
+      ],
+      "finalState": {
+        "loggedin": false,
+        "meLoading": true,
+        "isChangePassword": false,
+        "activeCountry": "id",
+        "userData": {
+          "id": 7,
+          "email": "user@example.test",
+          "name": "Fixture User",
+          "role_id": 3,
+          "token": "t"
+        }
+      }
+    }
+  ],
+  "me": [
+    {
+      "case": "url country permitted wins over stored",
+      "input": {
+        "permitted": [
+          "id",
+          "vn"
+        ],
+        "fallbackPermitted": {
+          "$undefined": true
+        },
+        "query": {
+          "country_code": "vn"
+        },
+        "stored": "id",
+        "path": "/"
+      },
+      "resolvedCountry": "vn",
+      "storedCountryAfter": "vn",
+      "redirects": [],
+      "loggedin": true,
+      "userDataHasRoleId": false
+    },
+    {
+      "case": "stored country used when url has none",
+      "input": {
+        "permitted": [
+          "id",
+          "vn"
+        ],
+        "fallbackPermitted": {
+          "$undefined": true
+        },
+        "query": {},
+        "stored": "vn",
+        "path": "/"
+      },
+      "resolvedCountry": "vn",
+      "storedCountryAfter": "vn",
+      "redirects": [],
+      "loggedin": true,
+      "userDataHasRoleId": false
+    },
+    {
+      "case": "url country not permitted falls back to stored",
+      "input": {
+        "permitted": [
+          "id",
+          "vn"
+        ],
+        "fallbackPermitted": {
+          "$undefined": true
+        },
+        "query": {
+          "country_code": "sg"
+        },
+        "stored": "vn",
+        "path": "/"
+      },
+      "resolvedCountry": "vn",
+      "storedCountryAfter": "vn",
+      "redirects": [],
+      "loggedin": true,
+      "userDataHasRoleId": false
+    },
+    {
+      "case": "nothing valid → first permitted",
+      "input": {
+        "permitted": [
+          "vn",
+          "id"
+        ],
+        "fallbackPermitted": {
+          "$undefined": true
+        },
+        "query": {
+          "country_code": "sg"
+        },
+        "stored": "sg",
+        "path": "/"
+      },
+      "resolvedCountry": "vn",
+      "storedCountryAfter": "vn",
+      "redirects": [],
+      "loggedin": true,
+      "userDataHasRoleId": false
+    },
+    {
+      "case": "no permitted countries → id",
+      "input": {
+        "permitted": [],
+        "fallbackPermitted": {
+          "$undefined": true
+        },
+        "query": {},
+        "stored": null,
+        "path": "/"
+      },
+      "resolvedCountry": "id",
+      "storedCountryAfter": "id",
+      "redirects": [],
+      "loggedin": true,
+      "userDataHasRoleId": false
+    },
+    {
+      "case": "session.country_code missing → role_permission fallback",
+      "input": {
+        "permitted": null,
+        "fallbackPermitted": [
+          "sg"
+        ],
+        "query": {},
+        "stored": null,
+        "path": "/"
+      },
+      "resolvedCountry": "sg",
+      "storedCountryAfter": "sg",
+      "redirects": [],
+      "loggedin": true,
+      "userDataHasRoleId": false
+    },
+    {
+      "case": "path in isNotValid list → 404",
+      "input": {
+        "permitted": [
+          "id"
+        ],
+        "fallbackPermitted": {
+          "$undefined": true
+        },
+        "query": {},
+        "stored": null,
+        "path": "/b2c-sociolla/sales"
+      },
+      "resolvedCountry": "id",
+      "storedCountryAfter": "id",
+      "redirects": [
+        {
+          "event": "router.replace",
+          "to": "/404"
+        }
+      ],
+      "loggedin": true,
+      "userDataHasRoleId": false
+    },
+    {
+      "case": "target-sales exception → no redirect",
+      "input": {
+        "permitted": [
+          "id"
+        ],
+        "fallbackPermitted": {
+          "$undefined": true
+        },
+        "query": {
+          "section": "target-sales"
+        },
+        "stored": null,
+        "path": "/b2c-sociolla/sales"
+      },
+      "resolvedCountry": "id",
+      "storedCountryAfter": "id",
+      "redirects": [],
+      "loggedin": true,
+      "userDataHasRoleId": false
+    },
+    {
+      "case": "route permission denied → 404",
+      "input": {
+        "permitted": [
+          "id"
+        ],
+        "fallbackPermitted": {
+          "$undefined": true
+        },
+        "query": {},
+        "stored": null,
+        "path": "/general-config/user-role"
+      },
+      "resolvedCountry": "id",
+      "storedCountryAfter": "id",
+      "redirects": [
+        {
+          "event": "router.replace",
+          "to": "/404"
+        }
+      ],
+      "loggedin": true,
+      "userDataHasRoleId": false
+    },
+    {
+      "case": "route permission granted → stay",
+      "input": {
+        "permitted": [
+          "id"
+        ],
+        "fallbackPermitted": {
+          "$undefined": true
+        },
+        "query": {},
+        "stored": null,
+        "path": "/general-config/user-role"
+      },
+      "resolvedCountry": "id",
+      "storedCountryAfter": "id",
+      "redirects": [],
+      "loggedin": true,
+      "userDataHasRoleId": false
+    },
+    {
+      "case": "response without session → logged out",
+      "loggedin": false,
+      "meLoading": false
+    }
+  ],
+  "logout": {
+    "events": [
+      {
+        "event": "auth.commit",
+        "type": "loggedin",
+        "payload": false
+      },
+      {
+        "event": "auth.commit",
+        "type": "isChangePassword",
+        "payload": false
+      },
+      {
+        "event": "auth.commit",
+        "type": "setUserData",
+        "payload": null
+      },
+      {
+        "event": "auth.commit",
+        "type": "setSessionData",
+        "payload": null
+      },
+      {
+        "event": "auth.commit",
+        "type": "setActiveCountry",
+        "payload": null
+      },
+      {
+        "event": "localStorage.clear"
+      },
+      {
+        "event": "localStorage.removeItem",
+        "key": "country_code"
+      },
+      {
+        "event": "router.push",
+        "to": "/"
+      }
+    ],
+    "storageAfter": {},
+    "state": {
+      "loggedin": false,
+      "meLoading": true,
+      "isChangePassword": false,
+      "activeCountry": null,
+      "userData": null
+    }
+  },
+  "forcePasswordChange": [
+    {
+      "case": "stored flag \"true\"",
+      "events": [
+        {
+          "event": "auth.commit",
+          "type": "isChangePassword",
+          "payload": true
+        },
+        {
+          "event": "router.push",
+          "to": "/change-password"
+        }
+      ]
+    },
+    {
+      "case": "stored flag \"false\", API says expired",
+      "events": [
+        {
+          "event": "http",
+          "method": "get",
+          "url": "https://api.jarvis.test/users/password-expirations"
+        },
+        {
+          "event": "auth.commit",
+          "type": "isChangePassword",
+          "payload": true
+        },
+        {
+          "event": "router.push",
+          "to": "/change-password"
+        }
+      ]
+    },
+    {
+      "case": "stored flag \"false\", API says not expired",
+      "events": [
+        {
+          "event": "http",
+          "method": "get",
+          "url": "https://api.jarvis.test/users/password-expirations"
+        }
+      ]
+    },
+    {
+      "case": "already on /change-password",
+      "events": []
+    },
+    {
+      "case": "no user data, no flag",
+      "events": []
+    }
+  ],
+  "localStorageHelper": {
+    "getData": [
+      {
+        "args": [
+          "obj"
+        ],
+        "result": {
+          "a": {
+            "b": 1
+          }
+        }
+      },
+      {
+        "args": [
+          "obj",
+          "a.b"
+        ],
+        "result": 1
+      },
+      {
+        "args": [
+          "obj",
+          "a.x",
+          "dflt"
+        ],
+        "result": "dflt"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "result": "false"
+      },
+      {
+        "args": [
+          "str"
+        ],
+        "result": "plain"
+      },
+      {
+        "args": [
+          "bad"
+        ],
+        "result": "{oops"
+      },
+      {
+        "args": [
+          "num"
+        ],
+        "result": "0"
+      },
+      {
+        "args": [
+          "missing"
+        ],
+        "result": null
+      },
+      {
+        "args": [
+          "missing",
+          null,
+          "dflt"
+        ],
+        "result": "dflt"
+      }
+    ],
+    "setData": [
+      {
+        "key": "k1",
+        "input": {
+          "a": 1
+        },
+        "stored": "{\"a\":1}"
+      },
+      {
+        "key": "k2",
+        "input": false,
+        "stored": "false"
+      },
+      {
+        "key": "k3",
+        "input": 0,
+        "stored": "0"
+      },
+      {
+        "key": "k4",
+        "input": "text",
+        "stored": "text"
+      },
+      {
+        "key": "k5",
+        "input": [
+          1,
+          2
+        ],
+        "stored": "[1,2]"
+      }
+    ],
+    "toastsDuringGetData": [
+      {
+        "event": "toast.error",
+        "message": "Something went wrong, contact administrator"
+      },
+      {
+        "event": "toast.error",
+        "message": "Something went wrong, contact administrator"
+      }
+    ]
+  }
+}

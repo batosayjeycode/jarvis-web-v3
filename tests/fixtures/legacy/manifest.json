@@ -1,0 +1,51 @@
+{
+  "task": "P0-AUD-03",
+  "generator": "JARVIS_UI_UX_MODERNIZATION_TASKS/scripts/audit/legacy-harness/capture.mjs",
+  "generatedAt": "2026-12-25T21:59:55.014Z",
+  "node": "v22.23.4",
+  "legacy": {
+    "branch": "users/andy/DE-12401-uat",
+    "sha": "c1da2324c34895e2e4acfd907443edfc63f3d88a",
+    "dirtySrc": false
+  },
+  "libraries": {
+    "moment": "2.29.3",
+    "moment-timezone": "0.5.34",
+    "lodash": "4.17.21",
+    "vue-ctk-date-time-picker": "2.5.0"
+  },
+  "sourceHashes": {
+    "src/appConfig.js": "5e6d1b1399fb0a2a",
+    "src/store/auth/index.js": "190d558a0dcc240c",
+    "src/store/auth/has-access.js": "489d30995a476f5c",
+    "src/util/local-storage.js": "99b70901992abffc",
+    "src/util/interceptor.js": "e09e7e0d6ebf54a8",
+    "src/util/axios-retry.js": "ccca47f252d86eda",
+    "src/constant/default_cosntant.js": "089d34757c362428",
+    "src/constant/menus.js": "d5aaf283c8432d65",
+    "src/router/index.js": "7af921833c8a57e2",
+    "src/filter/index.js": "45d08a4c781727fe",
+    "src/util/string-util.js": "694e40a2bd02c421",
+    "src/util/currency-meta.js": "f550b21b9f0d3ad4",
+    "src/util/underscore.js": "bcf31569d804f6ae",
+    "src/component/common-tbody-tr.jsx": "554864ffee1f739a"
+  },
+  "encoding": "Values JSON cannot hold are tagged: {\"$undefined\":true}, {\"$number\":\"NaN\"|\"Infinity\"|\"-Infinity\"|\"-0\"}, {\"$throws\":\"message\"}, {\"$function\":\"name\"}.",
+  "files": [
+    "auth.session.json",
+    "country.json",
+    "dates.presets.Asia_Ho_Chi_Minh.json",
+    "dates.presets.Asia_Jakarta.json",
+    "dates.presets.Asia_Singapore.json",
+    "format.dates.Asia_Ho_Chi_Minh.json",
+    "format.dates.Asia_Jakarta.json",
+    "format.dates.Asia_Singapore.json",
+    "format.numbers.json",
+    "http.interceptor.json",
+    "rbac.has-access.json",
+    "rbac.menus.json",
+    "rbac.route-guards.json",
+    "rbac.tab-redirect.json",
+    "sessions.json"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "source": [
+    "src/store/auth/has-access.js:11-26",
+    "src/appConfig.js:489-516"
+  ],
+  "hasAccess": [
+    {
+      "roleKey": "k",
+      "permKey": "s1",
+      "hasAccess": true,
+      "permissionValue": "1"
+    },
+    {
+      "roleKey": "k",
+      "permKey": "s0",
+      "hasAccess": false,
+      "permissionValue": "0"
+    },
+    {
+      "roleKey": "k",
+      "permKey": "n1",
+      "hasAccess": true,
+      "permissionValue": 1
+    },
+    {
+      "roleKey": "k",
+      "permKey": "n0",
+      "hasAccess": false,
+      "permissionValue": 0
+    },
+    {
+      "roleKey": "k",
+      "permKey": "t",
+      "hasAccess": true,
+      "permissionValue": true
+    },
+    {
+      "roleKey": "k",
+      "permKey": "f",
+      "hasAccess": false,
+      "permissionValue": false
+    },
+    {
+      "roleKey": "k",
+      "permKey": "strTrue",
+      "hasAccess": false,
+      "permissionValue": "true"
+    },
+    {
+      "roleKey": "k",
+      "permKey": "str2",
+      "hasAccess": true,
+      "permissionValue": "2"
+    },
+    {
+      "roleKey": "k",
+      "permKey": "empty",
+      "hasAccess": false,
+      "permissionValue": ""
+    },
+    {
+      "roleKey": "k",
+      "permKey": "nul",
+      "hasAccess": false,
+      "permissionValue": null
+    },
+    {
+      "roleKey": "k",
+      "permKey": "csv",
+      "hasAccess": false,
+      "permissionValue": "SBI,SRI"
+    },
+    {
+      "roleKey": "k",
+      "permKey": "missing",
+      "hasAccess": false,
+      "permissionValue": {
+        "$undefined": true
+      }
+    },
+    {
+      "roleKey": "missing",
+      "permKey": "s1",
+      "hasAccess": false,
+      "permissionValue": {
+        "$undefined": true
+      }
+    },
+    {
+      "roleKey": "",
+      "permKey": "s1",
+      "hasAccess": false,
+      "permissionValue": null
+    },
+    {
+      "roleKey": "k",
+      "permKey": "",
+      "hasAccess": false,
+      "permissionValue": null
+    },
+    {
+      "roleKey": {
+        "$undefined": true
+      },
+      "permKey": {
+        "$undefined": true
+      },
+      "hasAccess": false,
+      "permissionValue": null
+    }
+  ],
+  "hasAccessWithoutSession": false,
+  "hasAccessOns": [
+    {
+      "args": [
+        [
+          "k",
+          "s1"
+        ]
+      ],
+      "result": true
+    },
+    {
+      "args": [
+        [
+          "k",
+          "s0"
+        ]
+      ],
+      "result": false
+    },
+    {
+      "args": [
+        [
+          "k",
+          "s0"
+        ],
+        [
+          "k",
+          "s1"
+        ]
+      ],
+      "result": true
+    },
+    {
+      "args": [
+        [
+          "k",
+          "s0"
+        ],
+        [
+          "k",
+          "s1"
+        ],
+        true
+      ],
+      "result": false
+    },
+    {
+      "args": [
+        [
+          "k",
+          "s1"
+        ],
+        [
+          "k",
+          "n1"
+        ],
+        true
+      ],
+      "result": true
+    },
+    {
+      "args": [
+        [
+          "k",
+          "s0"
+        ],
+        [
+          "k",
+          "s1"
+        ],
+        false
+      ],
+      "result": true
+    },
+    {
+      "args": [],
+      "result": false
+    },
+    {
+      "args": [
+        true
+      ],
+      "result": true
+    }
+  ]
+}

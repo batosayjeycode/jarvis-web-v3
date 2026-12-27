@@ -1,0 +1,1333 @@
+{
+  "source": [
+    "src/util/string-util.js:30-103,238",
+    "src/util/currency-meta.js",
+    "src/filter/index.js:16-18",
+    "src/component/common-tbody-tr.jsx:443-482"
+  ],
+  "cellTypeToFormatter": {
+    "currency": "formatCurrency(value, column.currencyMeta)",
+    "price": "currency(value, '')",
+    "number": "toFixed(value, 2, true)",
+    "number_or_text": "null/''/non-numeric pass through, else toFixed(value, 2, true)",
+    "number_without_decimal": "toFixed(value)  (2 decimals, dot, no grouping — despite the name)",
+    "percentage": "toFixed(value, 2, true) + '%'"
+  },
+  "metas": {
+    "none": {
+      "$undefined": true
+    },
+    "id": {
+      "decimal_places": 0,
+      "thousand_separator": ".",
+      "decimal_separator": ",",
+      "rounding": 1
+    },
+    "vn": {
+      "decimal_places": 0,
+      "thousand_separator": ".",
+      "decimal_separator": ",",
+      "rounding": 1
+    },
+    "sg": {
+      "decimal_places": 2,
+      "thousand_separator": ".",
+      "decimal_separator": ",",
+      "rounding": 0.01
+    },
+    "commaThousands": {
+      "decimal_places": 2,
+      "thousand_separator": ",",
+      "decimal_separator": ".",
+      "rounding": 0.01
+    }
+  },
+  "currencyByCountry": {
+    "id": [
+      {
+        "input": -1234567.891,
+        "currency(v)": "Rp -1.234.568",
+        "currency(v, '')": "-1.234.568",
+        "currency(v, '', ',')": "-1,234,568"
+      },
+      {
+        "input": -1000,
+        "currency(v)": "Rp -1.000",
+        "currency(v, '')": "-1.000",
+        "currency(v, '', ',')": "-1,000"
+      },
+      {
+        "input": -0.5,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": -0.004,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0.004,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0.005,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0.5,
+        "currency(v)": "Rp 1",
+        "currency(v, '')": "1",
+        "currency(v, '', ',')": "1"
+      },
+      {
+        "input": 1,
+        "currency(v)": "Rp 1",
+        "currency(v, '')": "1",
+        "currency(v, '', ',')": "1"
+      },
+      {
+        "input": 12.5,
+        "currency(v)": "Rp 13",
+        "currency(v, '')": "13",
+        "currency(v, '', ',')": "13"
+      },
+      {
+        "input": 999.995,
+        "currency(v)": "Rp 1.000",
+        "currency(v, '')": "1.000",
+        "currency(v, '', ',')": "1,000"
+      },
+      {
+        "input": 1000,
+        "currency(v)": "Rp 1.000",
+        "currency(v, '')": "1.000",
+        "currency(v, '', ',')": "1,000"
+      },
+      {
+        "input": 1234.5,
+        "currency(v)": "Rp 1.235",
+        "currency(v, '')": "1.235",
+        "currency(v, '', ',')": "1,235"
+      },
+      {
+        "input": 1234567.891,
+        "currency(v)": "Rp 1.234.568",
+        "currency(v, '')": "1.234.568",
+        "currency(v, '', ',')": "1,234,568"
+      },
+      {
+        "input": 1000000000000,
+        "currency(v)": "Rp 1.000.000.000.000",
+        "currency(v, '')": "1.000.000.000.000",
+        "currency(v, '', ',')": "1,000,000,000,000"
+      },
+      {
+        "input": 1.005,
+        "currency(v)": "Rp 1",
+        "currency(v, '')": "1",
+        "currency(v, '', ',')": "1"
+      },
+      {
+        "input": "1234.56",
+        "currency(v)": "Rp 1.235",
+        "currency(v, '')": "1.235",
+        "currency(v, '', ',')": "1,235"
+      },
+      {
+        "input": "-0",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": "0.00",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": "150000.00",
+        "currency(v)": "Rp 150.000",
+        "currency(v, '')": "150.000",
+        "currency(v, '', ',')": "150,000"
+      },
+      {
+        "input": "150000.75",
+        "currency(v)": "Rp 150.001",
+        "currency(v, '')": "150.001",
+        "currency(v, '', ',')": "150,001"
+      },
+      {
+        "input": "12.345",
+        "currency(v)": "Rp 12",
+        "currency(v, '')": "12",
+        "currency(v, '', ',')": "12"
+      },
+      {
+        "input": "1e5",
+        "currency(v)": "Rp 100.000",
+        "currency(v, '')": "100.000",
+        "currency(v, '', ',')": "100,000"
+      },
+      {
+        "input": "",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": "abc",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": null,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": {
+          "$undefined": true
+        },
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": {
+          "$number": "NaN"
+        },
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      }
+    ],
+    "vn": [
+      {
+        "input": -1234567.891,
+        "currency(v)": "-1.234.568 ₫",
+        "currency(v, '')": "-1.234.568",
+        "currency(v, '', ',')": "-1,234,568"
+      },
+      {
+        "input": -1000,
+        "currency(v)": "-1.000 ₫",
+        "currency(v, '')": "-1.000",
+        "currency(v, '', ',')": "-1,000"
+      },
+      {
+        "input": -0.5,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": -0.004,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0.004,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0.005,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0.5,
+        "currency(v)": "1 ₫",
+        "currency(v, '')": "1",
+        "currency(v, '', ',')": "1"
+      },
+      {
+        "input": 1,
+        "currency(v)": "1 ₫",
+        "currency(v, '')": "1",
+        "currency(v, '', ',')": "1"
+      },
+      {
+        "input": 12.5,
+        "currency(v)": "13 ₫",
+        "currency(v, '')": "13",
+        "currency(v, '', ',')": "13"
+      },
+      {
+        "input": 999.995,
+        "currency(v)": "1.000 ₫",
+        "currency(v, '')": "1.000",
+        "currency(v, '', ',')": "1,000"
+      },
+      {
+        "input": 1000,
+        "currency(v)": "1.000 ₫",
+        "currency(v, '')": "1.000",
+        "currency(v, '', ',')": "1,000"
+      },
+      {
+        "input": 1234.5,
+        "currency(v)": "1.235 ₫",
+        "currency(v, '')": "1.235",
+        "currency(v, '', ',')": "1,235"
+      },
+      {
+        "input": 1234567.891,
+        "currency(v)": "1.234.568 ₫",
+        "currency(v, '')": "1.234.568",
+        "currency(v, '', ',')": "1,234,568"
+      },
+      {
+        "input": 1000000000000,
+        "currency(v)": "1.000.000.000.000 ₫",
+        "currency(v, '')": "1.000.000.000.000",
+        "currency(v, '', ',')": "1,000,000,000,000"
+      },
+      {
+        "input": 1.005,
+        "currency(v)": "1 ₫",
+        "currency(v, '')": "1",
+        "currency(v, '', ',')": "1"
+      },
+      {
+        "input": "1234.56",
+        "currency(v)": "1.235 ₫",
+        "currency(v, '')": "1.235",
+        "currency(v, '', ',')": "1,235"
+      },
+      {
+        "input": "-0",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": "0.00",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": "150000.00",
+        "currency(v)": "150.000 ₫",
+        "currency(v, '')": "150.000",
+        "currency(v, '', ',')": "150,000"
+      },
+      {
+        "input": "150000.75",
+        "currency(v)": "150.001 ₫",
+        "currency(v, '')": "150.001",
+        "currency(v, '', ',')": "150,001"
+      },
+      {
+        "input": "12.345",
+        "currency(v)": "12 ₫",
+        "currency(v, '')": "12",
+        "currency(v, '', ',')": "12"
+      },
+      {
+        "input": "1e5",
+        "currency(v)": "100.000 ₫",
+        "currency(v, '')": "100.000",
+        "currency(v, '', ',')": "100,000"
+      },
+      {
+        "input": "",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": "abc",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": null,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": {
+          "$undefined": true
+        },
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": {
+          "$number": "NaN"
+        },
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      }
+    ],
+    "sg": [
+      {
+        "input": -1234567.891,
+        "currency(v)": "Rp -1.234.568",
+        "currency(v, '')": "-1.234.568",
+        "currency(v, '', ',')": "-1,234,568"
+      },
+      {
+        "input": -1000,
+        "currency(v)": "Rp -1.000",
+        "currency(v, '')": "-1.000",
+        "currency(v, '', ',')": "-1,000"
+      },
+      {
+        "input": -0.5,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": -0.004,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0.004,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0.005,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": 0.5,
+        "currency(v)": "Rp 1",
+        "currency(v, '')": "1",
+        "currency(v, '', ',')": "1"
+      },
+      {
+        "input": 1,
+        "currency(v)": "Rp 1",
+        "currency(v, '')": "1",
+        "currency(v, '', ',')": "1"
+      },
+      {
+        "input": 12.5,
+        "currency(v)": "Rp 13",
+        "currency(v, '')": "13",
+        "currency(v, '', ',')": "13"
+      },
+      {
+        "input": 999.995,
+        "currency(v)": "Rp 1.000",
+        "currency(v, '')": "1.000",
+        "currency(v, '', ',')": "1,000"
+      },
+      {
+        "input": 1000,
+        "currency(v)": "Rp 1.000",
+        "currency(v, '')": "1.000",
+        "currency(v, '', ',')": "1,000"
+      },
+      {
+        "input": 1234.5,
+        "currency(v)": "Rp 1.235",
+        "currency(v, '')": "1.235",
+        "currency(v, '', ',')": "1,235"
+      },
+      {
+        "input": 1234567.891,
+        "currency(v)": "Rp 1.234.568",
+        "currency(v, '')": "1.234.568",
+        "currency(v, '', ',')": "1,234,568"
+      },
+      {
+        "input": 1000000000000,
+        "currency(v)": "Rp 1.000.000.000.000",
+        "currency(v, '')": "1.000.000.000.000",
+        "currency(v, '', ',')": "1,000,000,000,000"
+      },
+      {
+        "input": 1.005,
+        "currency(v)": "Rp 1",
+        "currency(v, '')": "1",
+        "currency(v, '', ',')": "1"
+      },
+      {
+        "input": "1234.56",
+        "currency(v)": "Rp 1.235",
+        "currency(v, '')": "1.235",
+        "currency(v, '', ',')": "1,235"
+      },
+      {
+        "input": "-0",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": "0.00",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": "150000.00",
+        "currency(v)": "Rp 150.000",
+        "currency(v, '')": "150.000",
+        "currency(v, '', ',')": "150,000"
+      },
+      {
+        "input": "150000.75",
+        "currency(v)": "Rp 150.001",
+        "currency(v, '')": "150.001",
+        "currency(v, '', ',')": "150,001"
+      },
+      {
+        "input": "12.345",
+        "currency(v)": "Rp 12",
+        "currency(v, '')": "12",
+        "currency(v, '', ',')": "12"
+      },
+      {
+        "input": "1e5",
+        "currency(v)": "Rp 100.000",
+        "currency(v, '')": "100.000",
+        "currency(v, '', ',')": "100,000"
+      },
+      {
+        "input": "",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": "abc",
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": null,
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": {
+          "$undefined": true
+        },
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      },
+      {
+        "input": {
+          "$number": "NaN"
+        },
+        "currency(v)": "0",
+        "currency(v, '')": "0",
+        "currency(v, '', ',')": "0"
+      }
+    ]
+  },
+  "values": [
+    {
+      "input": -1234567.891,
+      "toFixed(v)": -1234567.89,
+      "toFixed(v, 0)": -1234568,
+      "toFixed(v, 2, true)": "-1234567,89",
+      "toFixed(v, 0, true)": "-1234568",
+      "formatNumber(v)": -1234567.89,
+      "formatCurrency(v, none)": "-1.234.568",
+      "formatCurrency(v, id)": "-1.234.568",
+      "formatCurrency(v, vn)": "-1.234.568",
+      "formatCurrency(v, sg)": "-1.234.567,89",
+      "formatCurrency(v, commaThousands)": "-1,234,567.89",
+      "formatCsvAmount(v, none)": -1234567.891,
+      "formatCsvAmount(v, id)": "-1234567.891",
+      "formatCsvAmount(v, vn)": "-1234567.891",
+      "formatCsvAmount(v, sg)": "-1234567.891",
+      "formatCsvAmount(v, commaThousands)": "-1234567.891",
+      "roundAmount(v, none)": -1234568,
+      "roundAmount(v, sg)": -1234567.89,
+      "parseAmount(v, none)": -1234567,
+      "parseAmount(v, sg)": -1234567.891
+    },
+    {
+      "input": -1000,
+      "toFixed(v)": -1000,
+      "toFixed(v, 0)": -1000,
+      "toFixed(v, 2, true)": "-1000,00",
+      "toFixed(v, 0, true)": "-1000",
+      "formatNumber(v)": -1000,
+      "formatCurrency(v, none)": "-1.000",
+      "formatCurrency(v, id)": "-1.000",
+      "formatCurrency(v, vn)": "-1.000",
+      "formatCurrency(v, sg)": "-1.000,00",
+      "formatCurrency(v, commaThousands)": "-1,000.00",
+      "formatCsvAmount(v, none)": -1000,
+      "formatCsvAmount(v, id)": "-1000",
+      "formatCsvAmount(v, vn)": "-1000",
+      "formatCsvAmount(v, sg)": "-1000.00",
+      "formatCsvAmount(v, commaThousands)": "-1000.00",
+      "roundAmount(v, none)": -1000,
+      "roundAmount(v, sg)": -1000,
+      "parseAmount(v, none)": -1000,
+      "parseAmount(v, sg)": -1000
+    },
+    {
+      "input": -0.5,
+      "toFixed(v)": -0.5,
+      "toFixed(v, 0)": {
+        "$number": "-0"
+      },
+      "toFixed(v, 2, true)": "-0,50",
+      "toFixed(v, 0, true)": "0",
+      "formatNumber(v)": -0.5,
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "-0,50",
+      "formatCurrency(v, commaThousands)": "-0.50",
+      "formatCsvAmount(v, none)": -0.5,
+      "formatCsvAmount(v, id)": "-0.5",
+      "formatCsvAmount(v, vn)": "-0.5",
+      "formatCsvAmount(v, sg)": "-0.50",
+      "formatCsvAmount(v, commaThousands)": "-0.50",
+      "roundAmount(v, none)": {
+        "$number": "-0"
+      },
+      "roundAmount(v, sg)": -0.5,
+      "parseAmount(v, none)": {
+        "$number": "-0"
+      },
+      "parseAmount(v, sg)": -0.5
+    },
+    {
+      "input": -0.004,
+      "toFixed(v)": {
+        "$number": "-0"
+      },
+      "toFixed(v, 0)": {
+        "$number": "-0"
+      },
+      "toFixed(v, 2, true)": "0,00",
+      "toFixed(v, 0, true)": "0",
+      "formatNumber(v)": {
+        "$number": "-0"
+      },
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "-0,00",
+      "formatCurrency(v, commaThousands)": "-0.00",
+      "formatCsvAmount(v, none)": -0.004,
+      "formatCsvAmount(v, id)": "-0.004",
+      "formatCsvAmount(v, vn)": "-0.004",
+      "formatCsvAmount(v, sg)": "-0.004",
+      "formatCsvAmount(v, commaThousands)": "-0.004",
+      "roundAmount(v, none)": {
+        "$number": "-0"
+      },
+      "roundAmount(v, sg)": 0,
+      "parseAmount(v, none)": {
+        "$number": "-0"
+      },
+      "parseAmount(v, sg)": -0.004
+    },
+    {
+      "input": 0,
+      "toFixed(v)": 0,
+      "toFixed(v, 0)": 0,
+      "toFixed(v, 2, true)": "0,00",
+      "toFixed(v, 0, true)": 0,
+      "formatNumber(v)": 0,
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "0,00",
+      "formatCurrency(v, commaThousands)": "0.00",
+      "formatCsvAmount(v, none)": 0,
+      "formatCsvAmount(v, id)": "0",
+      "formatCsvAmount(v, vn)": "0",
+      "formatCsvAmount(v, sg)": "0.00",
+      "formatCsvAmount(v, commaThousands)": "0.00",
+      "roundAmount(v, none)": 0,
+      "roundAmount(v, sg)": 0,
+      "parseAmount(v, none)": 0,
+      "parseAmount(v, sg)": 0
+    },
+    {
+      "input": 0.004,
+      "toFixed(v)": 0,
+      "toFixed(v, 0)": 0,
+      "toFixed(v, 2, true)": "0,00",
+      "toFixed(v, 0, true)": "0",
+      "formatNumber(v)": 0,
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "0,00",
+      "formatCurrency(v, commaThousands)": "0.00",
+      "formatCsvAmount(v, none)": 0.004,
+      "formatCsvAmount(v, id)": "0.004",
+      "formatCsvAmount(v, vn)": "0.004",
+      "formatCsvAmount(v, sg)": "0.004",
+      "formatCsvAmount(v, commaThousands)": "0.004",
+      "roundAmount(v, none)": 0,
+      "roundAmount(v, sg)": 0,
+      "parseAmount(v, none)": 0,
+      "parseAmount(v, sg)": 0.004
+    },
+    {
+      "input": 0.005,
+      "toFixed(v)": 0.01,
+      "toFixed(v, 0)": 0,
+      "toFixed(v, 2, true)": "0,01",
+      "toFixed(v, 0, true)": "0",
+      "formatNumber(v)": 0.01,
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "0,01",
+      "formatCurrency(v, commaThousands)": "0.01",
+      "formatCsvAmount(v, none)": 0.005,
+      "formatCsvAmount(v, id)": "0.005",
+      "formatCsvAmount(v, vn)": "0.005",
+      "formatCsvAmount(v, sg)": "0.005",
+      "formatCsvAmount(v, commaThousands)": "0.005",
+      "roundAmount(v, none)": 0,
+      "roundAmount(v, sg)": 0.01,
+      "parseAmount(v, none)": 0,
+      "parseAmount(v, sg)": 0.005
+    },
+    {
+      "input": 0.5,
+      "toFixed(v)": 0.5,
+      "toFixed(v, 0)": 1,
+      "toFixed(v, 2, true)": "0,50",
+      "toFixed(v, 0, true)": "1",
+      "formatNumber(v)": 0.5,
+      "formatCurrency(v, none)": "1",
+      "formatCurrency(v, id)": "1",
+      "formatCurrency(v, vn)": "1",
+      "formatCurrency(v, sg)": "0,50",
+      "formatCurrency(v, commaThousands)": "0.50",
+      "formatCsvAmount(v, none)": 0.5,
+      "formatCsvAmount(v, id)": "0.5",
+      "formatCsvAmount(v, vn)": "0.5",
+      "formatCsvAmount(v, sg)": "0.50",
+      "formatCsvAmount(v, commaThousands)": "0.50",
+      "roundAmount(v, none)": 1,
+      "roundAmount(v, sg)": 0.5,
+      "parseAmount(v, none)": 0,
+      "parseAmount(v, sg)": 0.5
+    },
+    {
+      "input": 1,
+      "toFixed(v)": 1,
+      "toFixed(v, 0)": 1,
+      "toFixed(v, 2, true)": "1,00",
+      "toFixed(v, 0, true)": "1",
+      "formatNumber(v)": 1,
+      "formatCurrency(v, none)": "1",
+      "formatCurrency(v, id)": "1",
+      "formatCurrency(v, vn)": "1",
+      "formatCurrency(v, sg)": "1,00",
+      "formatCurrency(v, commaThousands)": "1.00",
+      "formatCsvAmount(v, none)": 1,
+      "formatCsvAmount(v, id)": "1",
+      "formatCsvAmount(v, vn)": "1",
+      "formatCsvAmount(v, sg)": "1.00",
+      "formatCsvAmount(v, commaThousands)": "1.00",
+      "roundAmount(v, none)": 1,
+      "roundAmount(v, sg)": 1,
+      "parseAmount(v, none)": 1,
+      "parseAmount(v, sg)": 1
+    },
+    {
+      "input": 12.5,
+      "toFixed(v)": 12.5,
+      "toFixed(v, 0)": 13,
+      "toFixed(v, 2, true)": "12,50",
+      "toFixed(v, 0, true)": "13",
+      "formatNumber(v)": 12.5,
+      "formatCurrency(v, none)": "13",
+      "formatCurrency(v, id)": "13",
+      "formatCurrency(v, vn)": "13",
+      "formatCurrency(v, sg)": "12,50",
+      "formatCurrency(v, commaThousands)": "12.50",
+      "formatCsvAmount(v, none)": 12.5,
+      "formatCsvAmount(v, id)": "12.5",
+      "formatCsvAmount(v, vn)": "12.5",
+      "formatCsvAmount(v, sg)": "12.50",
+      "formatCsvAmount(v, commaThousands)": "12.50",
+      "roundAmount(v, none)": 13,
+      "roundAmount(v, sg)": 12.5,
+      "parseAmount(v, none)": 12,
+      "parseAmount(v, sg)": 12.5
+    },
+    {
+      "input": 999.995,
+      "toFixed(v)": 1000,
+      "toFixed(v, 0)": 1000,
+      "toFixed(v, 2, true)": "1.000,00",
+      "toFixed(v, 0, true)": "1.000",
+      "formatNumber(v)": 1000,
+      "formatCurrency(v, none)": "1.000",
+      "formatCurrency(v, id)": "1.000",
+      "formatCurrency(v, vn)": "1.000",
+      "formatCurrency(v, sg)": "1.000,00",
+      "formatCurrency(v, commaThousands)": "1,000.00",
+      "formatCsvAmount(v, none)": 999.995,
+      "formatCsvAmount(v, id)": "999.995",
+      "formatCsvAmount(v, vn)": "999.995",
+      "formatCsvAmount(v, sg)": "999.995",
+      "formatCsvAmount(v, commaThousands)": "999.995",
+      "roundAmount(v, none)": 1000,
+      "roundAmount(v, sg)": 1000,
+      "parseAmount(v, none)": 999,
+      "parseAmount(v, sg)": 999.995
+    },
+    {
+      "input": 1000,
+      "toFixed(v)": 1000,
+      "toFixed(v, 0)": 1000,
+      "toFixed(v, 2, true)": "1.000,00",
+      "toFixed(v, 0, true)": "1.000",
+      "formatNumber(v)": 1000,
+      "formatCurrency(v, none)": "1.000",
+      "formatCurrency(v, id)": "1.000",
+      "formatCurrency(v, vn)": "1.000",
+      "formatCurrency(v, sg)": "1.000,00",
+      "formatCurrency(v, commaThousands)": "1,000.00",
+      "formatCsvAmount(v, none)": 1000,
+      "formatCsvAmount(v, id)": "1000",
+      "formatCsvAmount(v, vn)": "1000",
+      "formatCsvAmount(v, sg)": "1000.00",
+      "formatCsvAmount(v, commaThousands)": "1000.00",
+      "roundAmount(v, none)": 1000,
+      "roundAmount(v, sg)": 1000,
+      "parseAmount(v, none)": 1000,
+      "parseAmount(v, sg)": 1000
+    },
+    {
+      "input": 1234.5,
+      "toFixed(v)": 1234.5,
+      "toFixed(v, 0)": 1235,
+      "toFixed(v, 2, true)": "1.234,50",
+      "toFixed(v, 0, true)": "1.235",
+      "formatNumber(v)": 1234.5,
+      "formatCurrency(v, none)": "1.235",
+      "formatCurrency(v, id)": "1.235",
+      "formatCurrency(v, vn)": "1.235",
+      "formatCurrency(v, sg)": "1.234,50",
+      "formatCurrency(v, commaThousands)": "1,234.50",
+      "formatCsvAmount(v, none)": 1234.5,
+      "formatCsvAmount(v, id)": "1234.5",
+      "formatCsvAmount(v, vn)": "1234.5",
+      "formatCsvAmount(v, sg)": "1234.50",
+      "formatCsvAmount(v, commaThousands)": "1234.50",
+      "roundAmount(v, none)": 1235,
+      "roundAmount(v, sg)": 1234.5,
+      "parseAmount(v, none)": 1234,
+      "parseAmount(v, sg)": 1234.5
+    },
+    {
+      "input": 1234567.891,
+      "toFixed(v)": 1234567.89,
+      "toFixed(v, 0)": 1234568,
+      "toFixed(v, 2, true)": "1.234.567,89",
+      "toFixed(v, 0, true)": "1.234.568",
+      "formatNumber(v)": 1234567.89,
+      "formatCurrency(v, none)": "1.234.568",
+      "formatCurrency(v, id)": "1.234.568",
+      "formatCurrency(v, vn)": "1.234.568",
+      "formatCurrency(v, sg)": "1.234.567,89",
+      "formatCurrency(v, commaThousands)": "1,234,567.89",
+      "formatCsvAmount(v, none)": 1234567.891,
+      "formatCsvAmount(v, id)": "1234567.891",
+      "formatCsvAmount(v, vn)": "1234567.891",
+      "formatCsvAmount(v, sg)": "1234567.891",
+      "formatCsvAmount(v, commaThousands)": "1234567.891",
+      "roundAmount(v, none)": 1234568,
+      "roundAmount(v, sg)": 1234567.89,
+      "parseAmount(v, none)": 1234567,
+      "parseAmount(v, sg)": 1234567.891
+    },
+    {
+      "input": 1000000000000,
+      "toFixed(v)": 1000000000000,
+      "toFixed(v, 0)": 1000000000000,
+      "toFixed(v, 2, true)": "1.000.000.000.000,00",
+      "toFixed(v, 0, true)": "1.000.000.000.000",
+      "formatNumber(v)": 1000000000000,
+      "formatCurrency(v, none)": "1.000.000.000.000",
+      "formatCurrency(v, id)": "1.000.000.000.000",
+      "formatCurrency(v, vn)": "1.000.000.000.000",
+      "formatCurrency(v, sg)": "1.000.000.000.000,00",
+      "formatCurrency(v, commaThousands)": "1,000,000,000,000.00",
+      "formatCsvAmount(v, none)": 1000000000000,
+      "formatCsvAmount(v, id)": "1000000000000",
+      "formatCsvAmount(v, vn)": "1000000000000",
+      "formatCsvAmount(v, sg)": "1000000000000.00",
+      "formatCsvAmount(v, commaThousands)": "1000000000000.00",
+      "roundAmount(v, none)": 1000000000000,
+      "roundAmount(v, sg)": 1000000000000,
+      "parseAmount(v, none)": 1000000000000,
+      "parseAmount(v, sg)": 1000000000000
+    },
+    {
+      "input": 1.005,
+      "toFixed(v)": 1,
+      "toFixed(v, 0)": 1,
+      "toFixed(v, 2, true)": "1,00",
+      "toFixed(v, 0, true)": "1",
+      "formatNumber(v)": 1,
+      "formatCurrency(v, none)": "1",
+      "formatCurrency(v, id)": "1",
+      "formatCurrency(v, vn)": "1",
+      "formatCurrency(v, sg)": "1,00",
+      "formatCurrency(v, commaThousands)": "1.00",
+      "formatCsvAmount(v, none)": 1.005,
+      "formatCsvAmount(v, id)": "1.005",
+      "formatCsvAmount(v, vn)": "1.005",
+      "formatCsvAmount(v, sg)": "1.005",
+      "formatCsvAmount(v, commaThousands)": "1.005",
+      "roundAmount(v, none)": 1,
+      "roundAmount(v, sg)": 1.01,
+      "parseAmount(v, none)": 1,
+      "parseAmount(v, sg)": 1.005
+    },
+    {
+      "input": "1234.56",
+      "toFixed(v)": 1234.56,
+      "toFixed(v, 0)": 1235,
+      "toFixed(v, 2, true)": "1.234,56",
+      "toFixed(v, 0, true)": "1.235",
+      "formatNumber(v)": 1234.56,
+      "formatCurrency(v, none)": "1.235",
+      "formatCurrency(v, id)": "1.235",
+      "formatCurrency(v, vn)": "1.235",
+      "formatCurrency(v, sg)": "1.234,56",
+      "formatCurrency(v, commaThousands)": "1,234.56",
+      "formatCsvAmount(v, none)": "1234.56",
+      "formatCsvAmount(v, id)": "1234.56",
+      "formatCsvAmount(v, vn)": "1234.56",
+      "formatCsvAmount(v, sg)": "1234.56",
+      "formatCsvAmount(v, commaThousands)": "1234.56",
+      "roundAmount(v, none)": 1235,
+      "roundAmount(v, sg)": 1234.56,
+      "parseAmount(v, none)": 1234,
+      "parseAmount(v, sg)": 1234.56
+    },
+    {
+      "input": "-0",
+      "toFixed(v)": {
+        "$number": "-0"
+      },
+      "toFixed(v, 0)": {
+        "$number": "-0"
+      },
+      "toFixed(v, 2, true)": "0,00",
+      "toFixed(v, 0, true)": "0",
+      "formatNumber(v)": 0,
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "0,00",
+      "formatCurrency(v, commaThousands)": "0.00",
+      "formatCsvAmount(v, none)": "-0",
+      "formatCsvAmount(v, id)": "0",
+      "formatCsvAmount(v, vn)": "0",
+      "formatCsvAmount(v, sg)": "0.00",
+      "formatCsvAmount(v, commaThousands)": "0.00",
+      "roundAmount(v, none)": 0,
+      "roundAmount(v, sg)": 0,
+      "parseAmount(v, none)": {
+        "$number": "-0"
+      },
+      "parseAmount(v, sg)": {
+        "$number": "-0"
+      }
+    },
+    {
+      "input": "0.00",
+      "toFixed(v)": 0,
+      "toFixed(v, 0)": 0,
+      "toFixed(v, 2, true)": "0,00",
+      "toFixed(v, 0, true)": "0",
+      "formatNumber(v)": 0,
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "0,00",
+      "formatCurrency(v, commaThousands)": "0.00",
+      "formatCsvAmount(v, none)": "0.00",
+      "formatCsvAmount(v, id)": "0",
+      "formatCsvAmount(v, vn)": "0",
+      "formatCsvAmount(v, sg)": "0.00",
+      "formatCsvAmount(v, commaThousands)": "0.00",
+      "roundAmount(v, none)": 0,
+      "roundAmount(v, sg)": 0,
+      "parseAmount(v, none)": 0,
+      "parseAmount(v, sg)": 0
+    },
+    {
+      "input": "150000.00",
+      "toFixed(v)": 150000,
+      "toFixed(v, 0)": 150000,
+      "toFixed(v, 2, true)": "150.000,00",
+      "toFixed(v, 0, true)": "150.000",
+      "formatNumber(v)": 150000,
+      "formatCurrency(v, none)": "150.000",
+      "formatCurrency(v, id)": "150.000",
+      "formatCurrency(v, vn)": "150.000",
+      "formatCurrency(v, sg)": "150.000,00",
+      "formatCurrency(v, commaThousands)": "150,000.00",
+      "formatCsvAmount(v, none)": "150000.00",
+      "formatCsvAmount(v, id)": "150000",
+      "formatCsvAmount(v, vn)": "150000",
+      "formatCsvAmount(v, sg)": "150000.00",
+      "formatCsvAmount(v, commaThousands)": "150000.00",
+      "roundAmount(v, none)": 150000,
+      "roundAmount(v, sg)": 150000,
+      "parseAmount(v, none)": 150000,
+      "parseAmount(v, sg)": 150000
+    },
+    {
+      "input": "150000.75",
+      "toFixed(v)": 150000.75,
+      "toFixed(v, 0)": 150001,
+      "toFixed(v, 2, true)": "150.000,75",
+      "toFixed(v, 0, true)": "150.001",
+      "formatNumber(v)": 150000.75,
+      "formatCurrency(v, none)": "150.001",
+      "formatCurrency(v, id)": "150.001",
+      "formatCurrency(v, vn)": "150.001",
+      "formatCurrency(v, sg)": "150.000,75",
+      "formatCurrency(v, commaThousands)": "150,000.75",
+      "formatCsvAmount(v, none)": "150000.75",
+      "formatCsvAmount(v, id)": "150000.75",
+      "formatCsvAmount(v, vn)": "150000.75",
+      "formatCsvAmount(v, sg)": "150000.75",
+      "formatCsvAmount(v, commaThousands)": "150000.75",
+      "roundAmount(v, none)": 150001,
+      "roundAmount(v, sg)": 150000.75,
+      "parseAmount(v, none)": 150000,
+      "parseAmount(v, sg)": 150000.75
+    },
+    {
+      "input": "12.345",
+      "toFixed(v)": 12.35,
+      "toFixed(v, 0)": 12,
+      "toFixed(v, 2, true)": "12,35",
+      "toFixed(v, 0, true)": "12",
+      "formatNumber(v)": 12.35,
+      "formatCurrency(v, none)": "12",
+      "formatCurrency(v, id)": "12",
+      "formatCurrency(v, vn)": "12",
+      "formatCurrency(v, sg)": "12,35",
+      "formatCurrency(v, commaThousands)": "12.35",
+      "formatCsvAmount(v, none)": "12.345",
+      "formatCsvAmount(v, id)": "12.345",
+      "formatCsvAmount(v, vn)": "12.345",
+      "formatCsvAmount(v, sg)": "12.345",
+      "formatCsvAmount(v, commaThousands)": "12.345",
+      "roundAmount(v, none)": 12,
+      "roundAmount(v, sg)": 12.35,
+      "parseAmount(v, none)": 12,
+      "parseAmount(v, sg)": 12.345
+    },
+    {
+      "input": "1e5",
+      "toFixed(v)": 100000,
+      "toFixed(v, 0)": 100000,
+      "toFixed(v, 2, true)": "100.000,00",
+      "toFixed(v, 0, true)": "100.000",
+      "formatNumber(v)": 100000,
+      "formatCurrency(v, none)": "100.000",
+      "formatCurrency(v, id)": "100.000",
+      "formatCurrency(v, vn)": "100.000",
+      "formatCurrency(v, sg)": "100.000,00",
+      "formatCurrency(v, commaThousands)": "100,000.00",
+      "formatCsvAmount(v, none)": "1e5",
+      "formatCsvAmount(v, id)": "1e5",
+      "formatCsvAmount(v, vn)": "1e5",
+      "formatCsvAmount(v, sg)": "1e5",
+      "formatCsvAmount(v, commaThousands)": "1e5",
+      "roundAmount(v, none)": 100000,
+      "roundAmount(v, sg)": 100000,
+      "parseAmount(v, none)": 1,
+      "parseAmount(v, sg)": 100000
+    },
+    {
+      "input": "",
+      "toFixed(v)": 0,
+      "toFixed(v, 0)": 0,
+      "toFixed(v, 2, true)": "0,00",
+      "toFixed(v, 0, true)": 0,
+      "formatNumber(v)": {
+        "$number": "NaN"
+      },
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "0,00",
+      "formatCurrency(v, commaThousands)": "0.00",
+      "formatCsvAmount(v, none)": "",
+      "formatCsvAmount(v, id)": "",
+      "formatCsvAmount(v, vn)": "",
+      "formatCsvAmount(v, sg)": "",
+      "formatCsvAmount(v, commaThousands)": "",
+      "roundAmount(v, none)": 0,
+      "roundAmount(v, sg)": 0,
+      "parseAmount(v, none)": {
+        "$number": "NaN"
+      },
+      "parseAmount(v, sg)": {
+        "$number": "NaN"
+      }
+    },
+    {
+      "input": "abc",
+      "toFixed(v)": {
+        "$number": "NaN"
+      },
+      "toFixed(v, 0)": {
+        "$number": "NaN"
+      },
+      "toFixed(v, 2, true)": "0,00",
+      "toFixed(v, 0, true)": "0",
+      "formatNumber(v)": 0,
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "0,00",
+      "formatCurrency(v, commaThousands)": "0.00",
+      "formatCsvAmount(v, none)": "abc",
+      "formatCsvAmount(v, id)": "abc",
+      "formatCsvAmount(v, vn)": "abc",
+      "formatCsvAmount(v, sg)": "abc",
+      "formatCsvAmount(v, commaThousands)": "abc",
+      "roundAmount(v, none)": 0,
+      "roundAmount(v, sg)": 0,
+      "parseAmount(v, none)": {
+        "$number": "NaN"
+      },
+      "parseAmount(v, sg)": {
+        "$number": "NaN"
+      }
+    },
+    {
+      "input": null,
+      "toFixed(v)": 0,
+      "toFixed(v, 0)": 0,
+      "toFixed(v, 2, true)": "0,00",
+      "toFixed(v, 0, true)": 0,
+      "formatNumber(v)": {
+        "$number": "NaN"
+      },
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "0,00",
+      "formatCurrency(v, commaThousands)": "0.00",
+      "formatCsvAmount(v, none)": null,
+      "formatCsvAmount(v, id)": null,
+      "formatCsvAmount(v, vn)": null,
+      "formatCsvAmount(v, sg)": null,
+      "formatCsvAmount(v, commaThousands)": null,
+      "roundAmount(v, none)": 0,
+      "roundAmount(v, sg)": 0,
+      "parseAmount(v, none)": {
+        "$number": "NaN"
+      },
+      "parseAmount(v, sg)": {
+        "$number": "NaN"
+      }
+    },
+    {
+      "input": {
+        "$undefined": true
+      },
+      "toFixed(v)": 0,
+      "toFixed(v, 0)": 0,
+      "toFixed(v, 2, true)": "0,00",
+      "toFixed(v, 0, true)": 0,
+      "formatNumber(v)": 0,
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "0,00",
+      "formatCurrency(v, commaThousands)": "0.00",
+      "formatCsvAmount(v, none)": {
+        "$undefined": true
+      },
+      "formatCsvAmount(v, id)": {
+        "$undefined": true
+      },
+      "formatCsvAmount(v, vn)": {
+        "$undefined": true
+      },
+      "formatCsvAmount(v, sg)": {
+        "$undefined": true
+      },
+      "formatCsvAmount(v, commaThousands)": {
+        "$undefined": true
+      },
+      "roundAmount(v, none)": 0,
+      "roundAmount(v, sg)": 0,
+      "parseAmount(v, none)": {
+        "$number": "NaN"
+      },
+      "parseAmount(v, sg)": {
+        "$number": "NaN"
+      }
+    },
+    {
+      "input": {
+        "$number": "NaN"
+      },
+      "toFixed(v)": 0,
+      "toFixed(v, 0)": 0,
+      "toFixed(v, 2, true)": "0,00",
+      "toFixed(v, 0, true)": 0,
+      "formatNumber(v)": 0,
+      "formatCurrency(v, none)": "0",
+      "formatCurrency(v, id)": "0",
+      "formatCurrency(v, vn)": "0",
+      "formatCurrency(v, sg)": "0,00",
+      "formatCurrency(v, commaThousands)": "0.00",
+      "formatCsvAmount(v, none)": {
+        "$number": "NaN"
+      },
+      "formatCsvAmount(v, id)": {
+        "$number": "NaN"
+      },
+      "formatCsvAmount(v, vn)": {
+        "$number": "NaN"
+      },
+      "formatCsvAmount(v, sg)": {
+        "$number": "NaN"
+      },
+      "formatCsvAmount(v, commaThousands)": {
+        "$number": "NaN"
+      },
+      "roundAmount(v, none)": 0,
+      "roundAmount(v, sg)": 0,
+      "parseAmount(v, none)": {
+        "$number": "NaN"
+      },
+      "parseAmount(v, sg)": {
+        "$number": "NaN"
+      }
+    }
+  ],
+  "excelCurrencyFormat": {
+    "none": "#,##0",
+    "id": "#,##0",
+    "vn": "#,##0",
+    "sg": "#,##0.00",
+    "commaThousands": "#,##0.00"
+  },
+  "currencyMetaColumns": {
+    "isCurrencyColumn": [
+      {
+        "meta": {
+          "columns": [
+            "gmv"
+          ]
+        },
+        "key": "gmv",
+        "result": true
+      },
+      {
+        "meta": {
+          "footer_columns": [
+            "gmv"
+          ]
+        },
+        "key": "gmv",
+        "result": true
+      },
+      {
+        "meta": {
+          "columns": [
+            "gmv"
+          ]
+        },
+        "key": "qty",
+        "result": false
+      },
+      {
+        "meta": null,
+        "key": "gmv",
+        "result": false
+      }
+    ],
+    "withCurrencyMeta": {
+      "gmv": {
+        "body": "gmv",
+        "type": "currency",
+        "exportType": "currency",
+        "currencyMeta": {
+          "columns": [
+            "gmv"
+          ],
+          "decimal_places": 2
+        }
+      },
+      "qty": {
+        "body": "qty",
+        "type": "number"
+      }
+    },
+    "expandPivotCurrencyMeta": {
+      "columns": [
+        "net_sales_2026_01",
+        "net_sales_total"
+      ],
+      "footer_columns": [
+        "net_sales_2026_01",
+        "net_sales_total"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2119 @@
+{
+  "source": [
+    "src/appConfig.js:593-622"
+  ],
+  "guards": {
+    "admin": [
+      {
+        "path": "/",
+        "name": "home",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/profile",
+        "name": "Profile",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/change-password",
+        "name": "ChangePassword",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/search-report",
+        "name": "AllSociollaSearchReport",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/sales",
+        "name": "AllSociollaSales",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/financial-report",
+        "name": "AllSociollaFinancialBrandPnl",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/export-report",
+        "name": "AllSociollaExportReport",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/daily-tracker",
+        "name": "B2CSociollaDailyTracker",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/product-wishlist",
+        "name": "B2CProductWishlist",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/customer-view",
+        "name": "B2CCustomerView",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/promotion-management-new",
+        "name": "B2CPromotionManagementNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/demand-conversion",
+        "name": "B2CDemandConversion",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/analysis-tool-new",
+        "name": "B2CAnalysisToolNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/user-tracker",
+        "name": "B2CUserTracker",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/sales-new",
+        "name": "B2CSociollaSalesNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/inventory/inventory-management",
+        "name": "InventoryManagement",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/inventory/product-sourcing-rule",
+        "name": "GcProductSourcingRule",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service",
+        "name": "GoogleService",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/data-generator",
+        "name": "GaDataGenerator",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/audience-overview",
+        "name": "GaAuienceOverview",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/ecommerce-overview",
+        "name": "GaEcommerceOverview",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/influencer-performance",
+        "name": "GaInfluencerPerformance",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/sales",
+        "name": "B2BSociollaSales",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/customer-purchase",
+        "name": null,
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/commerce-report",
+        "name": null,
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/analysis-tool",
+        "name": "B2BAnalysisTool",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/review",
+        "name": "SocoReview",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/freebies",
+        "name": "SocoFreebies",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/review/:type/:id",
+        "name": "SocoReviewDetail",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/dashboard",
+        "name": "SocoDashboard",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/user-info",
+        "name": "SocoUserInfo",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/analytics-tools",
+        "name": "SocoAnalyticsTools",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/social-listening",
+        "name": "SocoSocialListening",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/product",
+        "name": "SocoProduct",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/dashboard",
+        "name": "SinclairDashboard",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/footfall",
+        "name": "SinclairFootfall",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/quick-register-conversion",
+        "name": "SinclairQuickRegisterConversion",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/satisfaction-rates",
+        "name": "SinclairSatisfactionRates",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/contribution-dashboard",
+        "name": "ContributionDashboard",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/heatmap",
+        "name": "Heatmap",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/same-store-sales-growth",
+        "name": "SameStoreSalesGrowth",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/task-scheduler",
+        "name": "GcTaskSchduler",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/task-scheduler/update",
+        "name": "GcUpdateTaskSchduler",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role",
+        "name": "GcUserRole",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role/update",
+        "name": "GcUpdateUserRole",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role/permission/:id",
+        "name": "GcUpdateUserRolePermission",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-page",
+        "name": "GcUsers",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user/update",
+        "name": "GcUpdateUser",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user/log",
+        "name": "GcLogUser",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/password-policy-configuration",
+        "name": "GcPasswordPolicyConfiguration",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/password-policy-configuration/update",
+        "name": "GcPasswordPolicyConfigurationUpdate",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/group-platform",
+        "name": "GcGroupPlatform",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/group-platform/update",
+        "name": "GcUpdateGroupPlatform",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/brand-cogs/update",
+        "name": "GcUpdateBrandCogs",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role-permission-menu",
+        "name": "GcUserRolePermissionMenu",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/paper-bag",
+        "name": "GcPaperBag",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/paper-bag/update",
+        "name": "GcUpdatePaperBag",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/database-lock-rule",
+        "name": "GcDatabaseLockRule",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/clear-cache",
+        "name": "GcClearCache",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/permission",
+        "name": "GcPermission",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/personalized-filter",
+        "name": "GcPersonalizedFilter",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/personalized-filter/update",
+        "name": "GcUpdatePersonalizedFilter",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "*",
+        "name": "notFound",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      }
+    ],
+    "read-only": [
+      {
+        "path": "/",
+        "name": "home",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/profile",
+        "name": "Profile",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/change-password",
+        "name": "ChangePassword",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/search-report",
+        "name": "AllSociollaSearchReport",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/sales",
+        "name": "AllSociollaSales",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/financial-report",
+        "name": "AllSociollaFinancialBrandPnl",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/export-report",
+        "name": "AllSociollaExportReport",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/daily-tracker",
+        "name": "B2CSociollaDailyTracker",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/product-wishlist",
+        "name": "B2CProductWishlist",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/customer-view",
+        "name": "B2CCustomerView",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/promotion-management-new",
+        "name": "B2CPromotionManagementNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/demand-conversion",
+        "name": "B2CDemandConversion",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/analysis-tool-new",
+        "name": "B2CAnalysisToolNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/user-tracker",
+        "name": "B2CUserTracker",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/sales-new",
+        "name": "B2CSociollaSalesNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/inventory/inventory-management",
+        "name": "InventoryManagement",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/inventory/product-sourcing-rule",
+        "name": "GcProductSourcingRule",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service",
+        "name": "GoogleService",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/data-generator",
+        "name": "GaDataGenerator",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/audience-overview",
+        "name": "GaAuienceOverview",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/ecommerce-overview",
+        "name": "GaEcommerceOverview",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/influencer-performance",
+        "name": "GaInfluencerPerformance",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/sales",
+        "name": "B2BSociollaSales",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/customer-purchase",
+        "name": null,
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/commerce-report",
+        "name": null,
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/analysis-tool",
+        "name": "B2BAnalysisTool",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/review",
+        "name": "SocoReview",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/freebies",
+        "name": "SocoFreebies",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/review/:type/:id",
+        "name": "SocoReviewDetail",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/dashboard",
+        "name": "SocoDashboard",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/user-info",
+        "name": "SocoUserInfo",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/analytics-tools",
+        "name": "SocoAnalyticsTools",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/social-listening",
+        "name": "SocoSocialListening",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/product",
+        "name": "SocoProduct",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/dashboard",
+        "name": "SinclairDashboard",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/footfall",
+        "name": "SinclairFootfall",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/quick-register-conversion",
+        "name": "SinclairQuickRegisterConversion",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/satisfaction-rates",
+        "name": "SinclairSatisfactionRates",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/contribution-dashboard",
+        "name": "ContributionDashboard",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/heatmap",
+        "name": "Heatmap",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/same-store-sales-growth",
+        "name": "SameStoreSalesGrowth",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/task-scheduler",
+        "name": "GcTaskSchduler",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/task-scheduler/update",
+        "name": "GcUpdateTaskSchduler",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role",
+        "name": "GcUserRole",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role/update",
+        "name": "GcUpdateUserRole",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role/permission/:id",
+        "name": "GcUpdateUserRolePermission",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-page",
+        "name": "GcUsers",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user/update",
+        "name": "GcUpdateUser",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user/log",
+        "name": "GcLogUser",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/password-policy-configuration",
+        "name": "GcPasswordPolicyConfiguration",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/password-policy-configuration/update",
+        "name": "GcPasswordPolicyConfigurationUpdate",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/group-platform",
+        "name": "GcGroupPlatform",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/group-platform/update",
+        "name": "GcUpdateGroupPlatform",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/brand-cogs/update",
+        "name": "GcUpdateBrandCogs",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role-permission-menu",
+        "name": "GcUserRolePermissionMenu",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/paper-bag",
+        "name": "GcPaperBag",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/paper-bag/update",
+        "name": "GcUpdatePaperBag",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/database-lock-rule",
+        "name": "GcDatabaseLockRule",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/clear-cache",
+        "name": "GcClearCache",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/permission",
+        "name": "GcPermission",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/personalized-filter",
+        "name": "GcPersonalizedFilter",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/personalized-filter/update",
+        "name": "GcUpdatePersonalizedFilter",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "*",
+        "name": "notFound",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      }
+    ],
+    "vn-only": [
+      {
+        "path": "/",
+        "name": "home",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/profile",
+        "name": "Profile",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/change-password",
+        "name": "ChangePassword",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/search-report",
+        "name": "AllSociollaSearchReport",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/sales",
+        "name": "AllSociollaSales",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/financial-report",
+        "name": "AllSociollaFinancialBrandPnl",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/export-report",
+        "name": "AllSociollaExportReport",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/daily-tracker",
+        "name": "B2CSociollaDailyTracker",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/product-wishlist",
+        "name": "B2CProductWishlist",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/customer-view",
+        "name": "B2CCustomerView",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/promotion-management-new",
+        "name": "B2CPromotionManagementNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/demand-conversion",
+        "name": "B2CDemandConversion",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/analysis-tool-new",
+        "name": "B2CAnalysisToolNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/user-tracker",
+        "name": "B2CUserTracker",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/sales-new",
+        "name": "B2CSociollaSalesNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/inventory/inventory-management",
+        "name": "InventoryManagement",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/inventory/product-sourcing-rule",
+        "name": "GcProductSourcingRule",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service",
+        "name": "GoogleService",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/data-generator",
+        "name": "GaDataGenerator",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/audience-overview",
+        "name": "GaAuienceOverview",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/ecommerce-overview",
+        "name": "GaEcommerceOverview",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/influencer-performance",
+        "name": "GaInfluencerPerformance",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/sales",
+        "name": "B2BSociollaSales",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/customer-purchase",
+        "name": null,
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/commerce-report",
+        "name": null,
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/analysis-tool",
+        "name": "B2BAnalysisTool",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/review",
+        "name": "SocoReview",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/freebies",
+        "name": "SocoFreebies",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/review/:type/:id",
+        "name": "SocoReviewDetail",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/dashboard",
+        "name": "SocoDashboard",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/user-info",
+        "name": "SocoUserInfo",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/analytics-tools",
+        "name": "SocoAnalyticsTools",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/social-listening",
+        "name": "SocoSocialListening",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/product",
+        "name": "SocoProduct",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/dashboard",
+        "name": "SinclairDashboard",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/footfall",
+        "name": "SinclairFootfall",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/quick-register-conversion",
+        "name": "SinclairQuickRegisterConversion",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/satisfaction-rates",
+        "name": "SinclairSatisfactionRates",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/contribution-dashboard",
+        "name": "ContributionDashboard",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/heatmap",
+        "name": "Heatmap",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/same-store-sales-growth",
+        "name": "SameStoreSalesGrowth",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/task-scheduler",
+        "name": "GcTaskSchduler",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/task-scheduler/update",
+        "name": "GcUpdateTaskSchduler",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role",
+        "name": "GcUserRole",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role/update",
+        "name": "GcUpdateUserRole",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role/permission/:id",
+        "name": "GcUpdateUserRolePermission",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-page",
+        "name": "GcUsers",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user/update",
+        "name": "GcUpdateUser",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user/log",
+        "name": "GcLogUser",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/password-policy-configuration",
+        "name": "GcPasswordPolicyConfiguration",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/password-policy-configuration/update",
+        "name": "GcPasswordPolicyConfigurationUpdate",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/group-platform",
+        "name": "GcGroupPlatform",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/group-platform/update",
+        "name": "GcUpdateGroupPlatform",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/brand-cogs/update",
+        "name": "GcUpdateBrandCogs",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role-permission-menu",
+        "name": "GcUserRolePermissionMenu",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/paper-bag",
+        "name": "GcPaperBag",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/paper-bag/update",
+        "name": "GcUpdatePaperBag",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/database-lock-rule",
+        "name": "GcDatabaseLockRule",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/clear-cache",
+        "name": "GcClearCache",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/permission",
+        "name": "GcPermission",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/personalized-filter",
+        "name": "GcPersonalizedFilter",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/personalized-filter/update",
+        "name": "GcUpdatePersonalizedFilter",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "*",
+        "name": "notFound",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      }
+    ],
+    "b2c-read-only": [
+      {
+        "path": "/",
+        "name": "home",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/profile",
+        "name": "Profile",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/change-password",
+        "name": "ChangePassword",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/search-report",
+        "name": "AllSociollaSearchReport",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/sales",
+        "name": "AllSociollaSales",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/financial-report",
+        "name": "AllSociollaFinancialBrandPnl",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/export-report",
+        "name": "AllSociollaExportReport",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/daily-tracker",
+        "name": "B2CSociollaDailyTracker",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/product-wishlist",
+        "name": "B2CProductWishlist",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/customer-view",
+        "name": "B2CCustomerView",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/promotion-management-new",
+        "name": "B2CPromotionManagementNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/demand-conversion",
+        "name": "B2CDemandConversion",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/analysis-tool-new",
+        "name": "B2CAnalysisToolNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/user-tracker",
+        "name": "B2CUserTracker",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/sales-new",
+        "name": "B2CSociollaSalesNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/inventory/inventory-management",
+        "name": "InventoryManagement",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/inventory/product-sourcing-rule",
+        "name": "GcProductSourcingRule",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service",
+        "name": "GoogleService",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/data-generator",
+        "name": "GaDataGenerator",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/audience-overview",
+        "name": "GaAuienceOverview",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/ecommerce-overview",
+        "name": "GaEcommerceOverview",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/influencer-performance",
+        "name": "GaInfluencerPerformance",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/sales",
+        "name": "B2BSociollaSales",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/customer-purchase",
+        "name": null,
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/commerce-report",
+        "name": null,
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/analysis-tool",
+        "name": "B2BAnalysisTool",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/review",
+        "name": "SocoReview",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/freebies",
+        "name": "SocoFreebies",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/review/:type/:id",
+        "name": "SocoReviewDetail",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/dashboard",
+        "name": "SocoDashboard",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/user-info",
+        "name": "SocoUserInfo",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/analytics-tools",
+        "name": "SocoAnalyticsTools",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/social-listening",
+        "name": "SocoSocialListening",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/product",
+        "name": "SocoProduct",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/dashboard",
+        "name": "SinclairDashboard",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/footfall",
+        "name": "SinclairFootfall",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/quick-register-conversion",
+        "name": "SinclairQuickRegisterConversion",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/satisfaction-rates",
+        "name": "SinclairSatisfactionRates",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/contribution-dashboard",
+        "name": "ContributionDashboard",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/heatmap",
+        "name": "Heatmap",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/same-store-sales-growth",
+        "name": "SameStoreSalesGrowth",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/task-scheduler",
+        "name": "GcTaskSchduler",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/task-scheduler/update",
+        "name": "GcUpdateTaskSchduler",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role",
+        "name": "GcUserRole",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role/update",
+        "name": "GcUpdateUserRole",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role/permission/:id",
+        "name": "GcUpdateUserRolePermission",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-page",
+        "name": "GcUsers",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user/update",
+        "name": "GcUpdateUser",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user/log",
+        "name": "GcLogUser",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/password-policy-configuration",
+        "name": "GcPasswordPolicyConfiguration",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/password-policy-configuration/update",
+        "name": "GcPasswordPolicyConfigurationUpdate",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/group-platform",
+        "name": "GcGroupPlatform",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/group-platform/update",
+        "name": "GcUpdateGroupPlatform",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/brand-cogs/update",
+        "name": "GcUpdateBrandCogs",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role-permission-menu",
+        "name": "GcUserRolePermissionMenu",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/paper-bag",
+        "name": "GcPaperBag",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/paper-bag/update",
+        "name": "GcUpdatePaperBag",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/database-lock-rule",
+        "name": "GcDatabaseLockRule",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/clear-cache",
+        "name": "GcClearCache",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/permission",
+        "name": "GcPermission",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/personalized-filter",
+        "name": "GcPersonalizedFilter",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/personalized-filter/update",
+        "name": "GcUpdatePersonalizedFilter",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "*",
+        "name": "notFound",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      }
+    ],
+    "no-permission": [
+      {
+        "path": "/",
+        "name": "home",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/profile",
+        "name": "Profile",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/change-password",
+        "name": "ChangePassword",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/search-report",
+        "name": "AllSociollaSearchReport",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/sales",
+        "name": "AllSociollaSales",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/financial-report",
+        "name": "AllSociollaFinancialBrandPnl",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/all-sociolla/export-report",
+        "name": "AllSociollaExportReport",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/daily-tracker",
+        "name": "B2CSociollaDailyTracker",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/product-wishlist",
+        "name": "B2CProductWishlist",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/customer-view",
+        "name": "B2CCustomerView",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/promotion-management-new",
+        "name": "B2CPromotionManagementNew",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/demand-conversion",
+        "name": "B2CDemandConversion",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/analysis-tool-new",
+        "name": "B2CAnalysisToolNew",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/user-tracker",
+        "name": "B2CUserTracker",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2c-sociolla/sales-new",
+        "name": "B2CSociollaSalesNew",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/inventory/inventory-management",
+        "name": "InventoryManagement",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/inventory/product-sourcing-rule",
+        "name": "GcProductSourcingRule",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service",
+        "name": "GoogleService",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/data-generator",
+        "name": "GaDataGenerator",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/audience-overview",
+        "name": "GaAuienceOverview",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/ecommerce-overview",
+        "name": "GaEcommerceOverview",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/google-service/influencer-performance",
+        "name": "GaInfluencerPerformance",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/sales",
+        "name": "B2BSociollaSales",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/customer-purchase",
+        "name": null,
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/commerce-report",
+        "name": null,
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/b2b-sociolla/analysis-tool",
+        "name": "B2BAnalysisTool",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/review",
+        "name": "SocoReview",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/freebies",
+        "name": "SocoFreebies",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/review/:type/:id",
+        "name": "SocoReviewDetail",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/dashboard",
+        "name": "SocoDashboard",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/user-info",
+        "name": "SocoUserInfo",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/analytics-tools",
+        "name": "SocoAnalyticsTools",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/social-listening",
+        "name": "SocoSocialListening",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/soco/product",
+        "name": "SocoProduct",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/dashboard",
+        "name": "SinclairDashboard",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/footfall",
+        "name": "SinclairFootfall",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/quick-register-conversion",
+        "name": "SinclairQuickRegisterConversion",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/satisfaction-rates",
+        "name": "SinclairSatisfactionRates",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/contribution-dashboard",
+        "name": "ContributionDashboard",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/heatmap",
+        "name": "Heatmap",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/sinclair/same-store-sales-growth",
+        "name": "SameStoreSalesGrowth",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/task-scheduler",
+        "name": "GcTaskSchduler",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/task-scheduler/update",
+        "name": "GcUpdateTaskSchduler",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role",
+        "name": "GcUserRole",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role/update",
+        "name": "GcUpdateUserRole",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role/permission/:id",
+        "name": "GcUpdateUserRolePermission",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-page",
+        "name": "GcUsers",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user/update",
+        "name": "GcUpdateUser",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user/log",
+        "name": "GcLogUser",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/password-policy-configuration",
+        "name": "GcPasswordPolicyConfiguration",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/password-policy-configuration/update",
+        "name": "GcPasswordPolicyConfigurationUpdate",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/group-platform",
+        "name": "GcGroupPlatform",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/group-platform/update",
+        "name": "GcUpdateGroupPlatform",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/brand-cogs/update",
+        "name": "GcUpdateBrandCogs",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/user-role-permission-menu",
+        "name": "GcUserRolePermissionMenu",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/paper-bag",
+        "name": "GcPaperBag",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/paper-bag/update",
+        "name": "GcUpdatePaperBag",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/database-lock-rule",
+        "name": "GcDatabaseLockRule",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/clear-cache",
+        "name": "GcClearCache",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/permission",
+        "name": "GcPermission",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/personalized-filter",
+        "name": "GcPersonalizedFilter",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "/general-config/personalized-filter/update",
+        "name": "GcUpdatePersonalizedFilter",
+        "menusLoaded": {
+          "path": "/404"
+        },
+        "menusNotLoaded": "next()"
+      },
+      {
+        "path": "*",
+        "name": "notFound",
+        "menusLoaded": "next()",
+        "menusNotLoaded": "next()"
+      }
+    ]
+  }
+}

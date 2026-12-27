@@ -1,0 +1,5 @@
+// Default theme: runtime tokens + shared component rules.
+@forward './variables';
+@use './colors';
+@use './typography';
+@use './components';

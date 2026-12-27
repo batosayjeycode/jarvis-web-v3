@@ -1,0 +1,43 @@
+# jarvis-web-v3 (its own repository; the jarvis-dockerize root repo also ignores this folder).
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+storybook-static/
+*.tsbuildinfo
+
+# Tests and reports (Vitest coverage, Playwright)
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Caches
+.vite/
+.eslintcache
+.stylelintcache
+
+# Environment: only .env.example is committed. Local values (API URLs, keys) stay on the machine.
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Internal notes for jarvis-api: they describe backend vulnerabilities (e.g. SQL injection) that may not
+# be fixed in production yet. Keep them out of any public repository.
+docs/backend-patches/

@@ -1,0 +1,114 @@
+<script setup lang="ts">
+// The contribution table: fixed store columns, colour bands with a legend and spoken descriptions,
+// client-side sort with the Grand Total row kept last (in the table footer).
+import { computed } from 'vue';
+import { UiDataTable, type DataColumn, type DataSort } from '@/ui/primitives';
+import type { ContributionColumn, ContributionRow } from '../model/table';
+import { toneLabel, TONES } from '../model/tones';
+
+const sort = defineModel<DataSort | null>('sort', { default: null });
+const props = defineProps<{
+  columns: readonly ContributionColumn[];
+  rows: readonly ContributionRow[];
+  loading: boolean;
+  caption: string;
+}>();
+
+const STICKY_WIDTHS: Record<string, number> = { store_name: 320, store_alias: 150, store_size: 150 };
+const dataColumns = computed<DataColumn[]>(() =>
+  props.columns.map((c) => {
+    const width = STICKY_WIDTHS[c.key];
+    return {
+      key: c.key,
+      label: c.label,
+      sortable: true,
+      ...(width ? { sticky: true, width } : { align: 'end' as const }),
+    };
+  }),
+);
+const body = computed(() => props.rows.filter((r) => !r.grandTotal));
+const foot = computed(() => props.rows.filter((r) => r.grandTotal));
+
+const cellText = (row: ContributionRow, column: DataColumn): string => row.cells[column.key]?.value ?? '';
+const toneText = (row: ContributionRow, column: DataColumn): string => {
+  const tone = row.cells[column.key]?.tone;
+  return tone ? toneLabel(tone) : '';
+};
+const cellClass = (row: ContributionRow, column: DataColumn): string | undefined => {
+  const tone = row.cells[column.key]?.tone;
+  return tone ? `contribution-cell contribution-cell--${tone}` : undefined;
+};
+</script>
+
+<template>
+  <div class="contribution-table">
+    <details class="contribution-table__legend">
+      <summary>Colour key: each store compared with the Grand Total</summary>
+      <ul>
+        <li v-for="t in TONES" :key="t.tone">
+          <span class="contribution-swatch" :class="`contribution-cell--${t.tone}`" aria-hidden="true"></span>
+          {{ t.label }}
+        </li>
+      </ul>
+    </details>
+    <UiDataTable
+      v-model:sort="sort"
+      :columns="dataColumns"
+      :rows="body"
+      :foot-rows="foot"
+      :caption="caption"
+      :loading="loading"
+      :cell-text="cellText"
+      :cell-class="cellClass"
+    >
+      <template #cell="{ row, column, text }">
+        {{ text }}
+        <span v-if="toneText(row, column)" class="jv-visually-hidden">({{ toneText(row, column) }})</span>
+      </template>
+    </UiDataTable>
+  </div>
+</template>
+
+<style scoped lang="scss">
+.contribution-table__legend {
+  margin-bottom: var(--jv-space-2);
+  font-size: var(--jv-font-size-sm);
+
+  summary {
+    color: var(--jv-color-text-link);
+    cursor: pointer;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jv-space-1) var(--jv-space-4);
+    margin: var(--jv-space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: inline-flex;
+    gap: var(--jv-space-1);
+    align-items: center;
+  }
+}
+
+.contribution-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--jv-radius-sm);
+}
+
+$tones: up-1, up-2, up-3, up-4, down-1, down-2, down-3, down-4;
+
+@each $tone in $tones {
+  :deep(.contribution-cell--#{$tone}),
+  .contribution-cell--#{$tone} {
+    background: var(--jv-color-heat-#{$tone}-bg) !important;
+    color: var(--jv-color-heat-#{$tone}-fg);
+  }
+}
+</style>

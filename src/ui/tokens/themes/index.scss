@@ -1,0 +1,8 @@
+// The one global stylesheet: base styles, then every theme. All themes compile into this file and
+// are scoped by [data-theme], so switching is an attribute change (no stylesheet swap).
+// To add a theme: create themes/<name>/ with _variables, _colors, _typography (same token names,
+// selector [data-theme='<name>']), a _components.scss that is `@forward '../default/components';`
+// unless it needs different structure, an index.scss like default's, then @use it below and add
+// the name to ThemeName in index.ts.
+@use '../base';
+@use './default';

@@ -1,0 +1,48 @@
+// Typography, spacing, shape and layout tokens. Not colours, but a theme may still change them
+// (density, type scale), so they are runtime tokens too.
+@use './variables' as v;
+
+:root,
+[data-theme='default'] {
+  --jv-font-family-base: #{v.$font-family-base};
+  --jv-font-size-base: #{v.$font-size-base};
+  --jv-font-size-sm: #{v.$font-size-sm};
+  --jv-font-size-xs: #{v.$font-size-xs};
+  --jv-line-height-base: #{v.$line-height-base};
+  --jv-letter-spacing-base: #{v.$letter-spacing-base};
+  --jv-font-size-h1: #{v.$font-size-h1};
+  --jv-font-size-h2: #{v.$font-size-h2};
+  --jv-font-size-h3: #{v.$font-size-h3};
+  --jv-font-size-h4: #{v.$font-size-h4};
+  --jv-font-size-h5: #{v.$font-size-h5};
+
+  --jv-space-1: #{v.$space-1};
+  --jv-space-2: #{v.$space-2};
+  --jv-space-3: #{v.$space-3};
+  --jv-space-4: #{v.$space-4};
+  --jv-space-5: #{v.$space-5};
+  --jv-space-6: #{v.$space-6};
+
+  --jv-radius-sm: #{v.$radius-sm};
+  --jv-radius-md: #{v.$radius-md};
+  --jv-radius-lg: #{v.$radius-lg};
+
+  --jv-header-height: #{v.$header-height};
+  --jv-sidebar-width: #{v.$sidebar-width};
+
+  --jv-z-sidebar: 50;
+  --jv-z-header: 60;
+  --jv-z-dropdown: 80;
+  --jv-z-modal: 9998;
+  --jv-z-toast: 10000;
+
+  --jv-motion-fast: 150ms;
+  --jv-motion-base: 200ms;
+}
+
+@media (max-width: 991px) {
+  :root,
+  [data-theme='default'] {
+    --jv-header-height: #{v.$header-height-compact};
+  }
+}

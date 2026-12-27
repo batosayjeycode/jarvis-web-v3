@@ -1,0 +1,390 @@
+{
+  "timezone": "Asia/Jakarta",
+  "source": [
+    "src/filter/index.js:20-69",
+    "src/util/string-util.js:240-264",
+    "src/util/underscore.js:713-721",
+    "frontend/vue.config.js:23-25 (moment-timezone data: Asia/Jakarta only)"
+  ],
+  "countryDateByHost": {
+    "id": {
+      "host": "jarvis.example.test",
+      "countryDate": [
+        {
+          "input": "2026-01-31T17:30:00Z",
+          "output": "01/Feb/2026 00:30:00",
+          "output(YYYY-MM-DD)": "2026-02-01"
+        },
+        {
+          "input": "2026-01-31T17:30:00.000+00:00",
+          "output": "01/Feb/2026 00:30:00",
+          "output(YYYY-MM-DD)": "2026-02-01"
+        },
+        {
+          "input": "2026-01-31 17:30:00",
+          "output": "31/Jan/2026 17:30:00",
+          "output(YYYY-MM-DD)": "2026-01-31"
+        },
+        {
+          "input": "2026-03-01",
+          "output": "01/Mar/2026 00:00:00",
+          "output(YYYY-MM-DD)": "2026-03-01"
+        },
+        {
+          "input": "2026-03-01 to 2026-03-31",
+          "output": "01/Mar/2026 00:00:00 to 31/Mar/2026 00:00:00",
+          "output(YYYY-MM-DD)": "2026-03-01 to 2026-03-31"
+        },
+        {
+          "input": "2026-03-01T00:00:00Z - 2026-03-31T23:59:59Z",
+          "output": "01/Mar/2026 07:00:00 - 01/Apr/2026 06:59:59",
+          "output(YYYY-MM-DD)": "2026-03-01 - 2026-04-01"
+        },
+        {
+          "input": "Selasa pagi",
+          "output": "Selasa pagi",
+          "output(YYYY-MM-DD)": "Selasa pagi"
+        },
+        {
+          "input": "",
+          "output": null,
+          "output(YYYY-MM-DD)": null
+        },
+        {
+          "input": null,
+          "output": null,
+          "output(YYYY-MM-DD)": null
+        },
+        {
+          "input": "not-a-date",
+          "output": "Invalid date",
+          "output(YYYY-MM-DD)": "Invalid date"
+        }
+      ]
+    },
+    "vn": {
+      "host": "jarvis-vn.example.test",
+      "countryDate": [
+        {
+          "input": "2026-01-31T17:30:00Z",
+          "output": "01/Feb/2026 00:30:00",
+          "output(YYYY-MM-DD)": "2026-02-01"
+        },
+        {
+          "input": "2026-01-31T17:30:00.000+00:00",
+          "output": "01/Feb/2026 00:30:00",
+          "output(YYYY-MM-DD)": "2026-02-01"
+        },
+        {
+          "input": "2026-01-31 17:30:00",
+          "output": "31/Jan/2026 17:30:00",
+          "output(YYYY-MM-DD)": "2026-01-31"
+        },
+        {
+          "input": "2026-03-01",
+          "output": "01/Mar/2026 00:00:00",
+          "output(YYYY-MM-DD)": "2026-03-01"
+        },
+        {
+          "input": "2026-03-01 to 2026-03-31",
+          "output": "01/Mar/2026 00:00:00 to 31/Mar/2026 00:00:00",
+          "output(YYYY-MM-DD)": "2026-03-01 to 2026-03-31"
+        },
+        {
+          "input": "2026-03-01T00:00:00Z - 2026-03-31T23:59:59Z",
+          "output": "01/Mar/2026 07:00:00 - 01/Apr/2026 06:59:59",
+          "output(YYYY-MM-DD)": "2026-03-01 - 2026-04-01"
+        },
+        {
+          "input": "Selasa pagi",
+          "output": "Selasa pagi",
+          "output(YYYY-MM-DD)": "Selasa pagi"
+        },
+        {
+          "input": "",
+          "output": null,
+          "output(YYYY-MM-DD)": null
+        },
+        {
+          "input": null,
+          "output": null,
+          "output(YYYY-MM-DD)": null
+        },
+        {
+          "input": "not-a-date",
+          "output": "Invalid date",
+          "output(YYYY-MM-DD)": "Invalid date"
+        }
+      ]
+    },
+    "sg": {
+      "host": "jarvis-sg.example.test",
+      "countryDate": [
+        {
+          "input": "2026-01-31T17:30:00Z",
+          "output": "01/Feb/2026 00:30:00",
+          "output(YYYY-MM-DD)": "2026-02-01"
+        },
+        {
+          "input": "2026-01-31T17:30:00.000+00:00",
+          "output": "01/Feb/2026 00:30:00",
+          "output(YYYY-MM-DD)": "2026-02-01"
+        },
+        {
+          "input": "2026-01-31 17:30:00",
+          "output": "31/Jan/2026 17:30:00",
+          "output(YYYY-MM-DD)": "2026-01-31"
+        },
+        {
+          "input": "2026-03-01",
+          "output": "01/Mar/2026 00:00:00",
+          "output(YYYY-MM-DD)": "2026-03-01"
+        },
+        {
+          "input": "2026-03-01 to 2026-03-31",
+          "output": "01/Mar/2026 00:00:00 to 31/Mar/2026 00:00:00",
+          "output(YYYY-MM-DD)": "2026-03-01 to 2026-03-31"
+        },
+        {
+          "input": "2026-03-01T00:00:00Z - 2026-03-31T23:59:59Z",
+          "output": "01/Mar/2026 07:00:00 - 01/Apr/2026 06:59:59",
+          "output(YYYY-MM-DD)": "2026-03-01 - 2026-04-01"
+        },
+        {
+          "input": "Selasa pagi",
+          "output": "Selasa pagi",
+          "output(YYYY-MM-DD)": "Selasa pagi"
+        },
+        {
+          "input": "",
+          "output": null,
+          "output(YYYY-MM-DD)": null
+        },
+        {
+          "input": null,
+          "output": null,
+          "output(YYYY-MM-DD)": null
+        },
+        {
+          "input": "not-a-date",
+          "output": "Invalid date",
+          "output(YYYY-MM-DD)": "Invalid date"
+        }
+      ]
+    }
+  },
+  "formatdate": [
+    {
+      "input": "2026-01-31T17:30:00Z",
+      "output": "31/Jan/2026 17:30:00"
+    },
+    {
+      "input": "2026-01-31T17:30:00.000+00:00",
+      "output": "31/Jan/2026 17:30:00"
+    },
+    {
+      "input": "2026-01-31 17:30:00",
+      "output": "31/Jan/2026 10:30:00"
+    },
+    {
+      "input": "2026-03-01",
+      "output": "01/Mar/2026 00:00:00"
+    },
+    {
+      "input": "2026-03-01 to 2026-03-31",
+      "output": "Invalid date"
+    },
+    {
+      "input": "2026-03-01T00:00:00Z - 2026-03-31T23:59:59Z",
+      "output": "Invalid date"
+    },
+    {
+      "input": "Selasa pagi",
+      "output": "Invalid date"
+    },
+    {
+      "input": "",
+      "output": ""
+    },
+    {
+      "input": null,
+      "output": ""
+    },
+    {
+      "input": "not-a-date",
+      "output": "Invalid date"
+    }
+  ],
+  "plainDate": [
+    {
+      "input": "2026-01-31T17:30:00Z",
+      "output": "31/Jan/2026 17:30:00"
+    },
+    {
+      "input": "2026-01-31T17:30:00.000+00:00",
+      "output": "31/Jan/2026 17:30:00"
+    },
+    {
+      "input": "2026-01-31 17:30:00",
+      "output": "31/Jan/2026 17:30:00"
+    },
+    {
+      "input": "2026-03-01",
+      "output": "01/Mar/2026 00:00:00"
+    },
+    {
+      "input": "2026-03-01 to 2026-03-31",
+      "output": "Invalid date"
+    },
+    {
+      "input": "2026-03-01T00:00:00Z - 2026-03-31T23:59:59Z",
+      "output": "Invalid date"
+    },
+    {
+      "input": "Selasa pagi",
+      "output": "Invalid date"
+    },
+    {
+      "input": "",
+      "output": null
+    },
+    {
+      "input": null,
+      "output": null
+    },
+    {
+      "input": "not-a-date",
+      "output": "Invalid date"
+    }
+  ],
+  "formatInTimezone": [
+    {
+      "input": "2026-01-31T17:30:00Z",
+      "Asia/Jakarta": "01/Feb/2026 00:30:00",
+      "Asia/Ho_Chi_Minh": "01/Feb/2026 00:30:00",
+      "Asia/Singapore": "01/Feb/2026 01:30:00"
+    },
+    {
+      "input": "2026-01-31T17:30:00.000+00:00",
+      "Asia/Jakarta": "01/Feb/2026 00:30:00",
+      "Asia/Ho_Chi_Minh": "01/Feb/2026 00:30:00",
+      "Asia/Singapore": "01/Feb/2026 01:30:00"
+    },
+    {
+      "input": "2026-01-31 17:30:00",
+      "Asia/Jakarta": "31/Jan/2026 17:30:00",
+      "Asia/Ho_Chi_Minh": "31/Jan/2026 17:30:00",
+      "Asia/Singapore": "31/Jan/2026 18:30:00"
+    },
+    {
+      "input": "2026-03-01",
+      "Asia/Jakarta": "01/Mar/2026 07:00:00",
+      "Asia/Ho_Chi_Minh": "01/Mar/2026 07:00:00",
+      "Asia/Singapore": "01/Mar/2026 08:00:00"
+    },
+    {
+      "input": "2026-03-01 to 2026-03-31",
+      "Asia/Jakarta": {
+        "$throws": "Invalid time value"
+      },
+      "Asia/Ho_Chi_Minh": {
+        "$throws": "Invalid time value"
+      },
+      "Asia/Singapore": {
+        "$throws": "Invalid time value"
+      }
+    },
+    {
+      "input": "2026-03-01T00:00:00Z - 2026-03-31T23:59:59Z",
+      "Asia/Jakarta": {
+        "$throws": "Invalid time value"
+      },
+      "Asia/Ho_Chi_Minh": {
+        "$throws": "Invalid time value"
+      },
+      "Asia/Singapore": {
+        "$throws": "Invalid time value"
+      }
+    },
+    {
+      "input": "Selasa pagi",
+      "Asia/Jakarta": {
+        "$throws": "Invalid time value"
+      },
+      "Asia/Ho_Chi_Minh": {
+        "$throws": "Invalid time value"
+      },
+      "Asia/Singapore": {
+        "$throws": "Invalid time value"
+      }
+    },
+    {
+      "input": "",
+      "Asia/Jakarta": "",
+      "Asia/Ho_Chi_Minh": "",
+      "Asia/Singapore": ""
+    },
+    {
+      "input": null,
+      "Asia/Jakarta": null,
+      "Asia/Ho_Chi_Minh": null,
+      "Asia/Singapore": null
+    },
+    {
+      "input": "not-a-date",
+      "Asia/Jakarta": {
+        "$throws": "Invalid time value"
+      },
+      "Asia/Ho_Chi_Minh": {
+        "$throws": "Invalid time value"
+      },
+      "Asia/Singapore": {
+        "$throws": "Invalid time value"
+      }
+    }
+  ],
+  "formatDateRange": [
+    {
+      "input": "2026-03-01 00:00:00 - 2026-03-31 23:59:59",
+      "output": "1 March 2026 00:00 - 31 March 2026 23:59"
+    },
+    {
+      "input": "2026-03-01",
+      "output": ""
+    },
+    {
+      "input": "",
+      "output": ""
+    },
+    {
+      "input": null,
+      "output": ""
+    }
+  ],
+  "secondToDuration": [
+    {
+      "input": 0,
+      "output": "a few seconds"
+    },
+    {
+      "input": 44,
+      "output": "a few seconds"
+    },
+    {
+      "input": 45,
+      "output": "a minute"
+    },
+    {
+      "input": 90,
+      "output": "2 minutes"
+    },
+    {
+      "input": 3600,
+      "output": "an hour"
+    },
+    {
+      "input": 259200,
+      "output": "3 days"
+    }
+  ]
+}

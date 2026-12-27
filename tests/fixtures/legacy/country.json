@@ -1,0 +1,1820 @@
+{
+  "source": [
+    "src/appConfig.js:81-180",
+    "src/appConfig.js:382-485"
+  ],
+  "countryConfig": {
+    "id": {
+      "label": "Indonesia",
+      "timezone": "Asia/Jakarta",
+      "currency": "IDR",
+      "symbol": "Rp",
+      "phone": "+62"
+    },
+    "vn": {
+      "label": "Vietnam",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "currency": "VND",
+      "symbol": "₫",
+      "phone": "+84"
+    },
+    "sg": {
+      "label": "Singapore",
+      "timezone": "Asia/Singapore",
+      "currency": "SGD",
+      "symbol": "S$",
+      "phone": "+65"
+    }
+  },
+  "countriesOption": [
+    {
+      "value": "id",
+      "name": "Indonesia"
+    },
+    {
+      "value": "vn",
+      "name": "Vietnam"
+    },
+    {
+      "value": "sg",
+      "name": "Singapore"
+    }
+  ],
+  "byHost": {
+    "id": {
+      "host": "jarvis.example.test",
+      "getCountry": "id",
+      "getTimezone": "Asia/Jakarta",
+      "getCountryLabel": "Indonesia",
+      "countryLabelVn": "Vietnam",
+      "countryLabelUnknown": "Indonesia"
+    },
+    "vn": {
+      "host": "jarvis-vn.example.test",
+      "getCountry": "vn",
+      "getTimezone": "Asia/Ho_Chi_Minh",
+      "getCountryLabel": "Vietnam",
+      "countryLabelVn": "Vietnam",
+      "countryLabelUnknown": "Indonesia"
+    },
+    "sg": {
+      "host": "jarvis-sg.example.test",
+      "getCountry": "sg",
+      "getTimezone": "Asia/Singapore",
+      "getCountryLabel": "Singapore",
+      "countryLabelVn": "Vietnam",
+      "countryLabelUnknown": "Indonesia"
+    },
+    "unknown": {
+      "host": "jarvis.other.test",
+      "getCountry": "id",
+      "getTimezone": "Asia/Jakarta",
+      "getCountryLabel": "Indonesia",
+      "countryLabelVn": "Vietnam",
+      "countryLabelUnknown": "Indonesia"
+    },
+    "contains-sg-substring": {
+      "host": "designer.example.test",
+      "getCountry": "id",
+      "getTimezone": "Asia/Jakarta",
+      "getCountryLabel": "Indonesia",
+      "countryLabelVn": "Vietnam",
+      "countryLabelUnknown": "Indonesia"
+    }
+  },
+  "countryKeySuffix": [
+    {
+      "routeCountry": null,
+      "arg": null,
+      "suffix": "",
+      "isVn": false
+    },
+    {
+      "routeCountry": null,
+      "arg": "id",
+      "suffix": "",
+      "isVn": false
+    },
+    {
+      "routeCountry": null,
+      "arg": "vn",
+      "suffix": "-vn",
+      "isVn": false
+    },
+    {
+      "routeCountry": null,
+      "arg": "sg",
+      "suffix": "-sg",
+      "isVn": false
+    },
+    {
+      "routeCountry": null,
+      "arg": "my",
+      "suffix": "-my",
+      "isVn": false
+    },
+    {
+      "routeCountry": "id",
+      "arg": null,
+      "suffix": "",
+      "isVn": false
+    },
+    {
+      "routeCountry": "id",
+      "arg": "id",
+      "suffix": "",
+      "isVn": false
+    },
+    {
+      "routeCountry": "id",
+      "arg": "vn",
+      "suffix": "-vn",
+      "isVn": false
+    },
+    {
+      "routeCountry": "id",
+      "arg": "sg",
+      "suffix": "-sg",
+      "isVn": false
+    },
+    {
+      "routeCountry": "id",
+      "arg": "my",
+      "suffix": "-my",
+      "isVn": false
+    },
+    {
+      "routeCountry": "vn",
+      "arg": null,
+      "suffix": "-vn",
+      "isVn": true
+    },
+    {
+      "routeCountry": "vn",
+      "arg": "id",
+      "suffix": "",
+      "isVn": true
+    },
+    {
+      "routeCountry": "vn",
+      "arg": "vn",
+      "suffix": "-vn",
+      "isVn": true
+    },
+    {
+      "routeCountry": "vn",
+      "arg": "sg",
+      "suffix": "-sg",
+      "isVn": true
+    },
+    {
+      "routeCountry": "vn",
+      "arg": "my",
+      "suffix": "-my",
+      "isVn": true
+    },
+    {
+      "routeCountry": "sg",
+      "arg": null,
+      "suffix": "-sg",
+      "isVn": false
+    },
+    {
+      "routeCountry": "sg",
+      "arg": "id",
+      "suffix": "",
+      "isVn": false
+    },
+    {
+      "routeCountry": "sg",
+      "arg": "vn",
+      "suffix": "-vn",
+      "isVn": false
+    },
+    {
+      "routeCountry": "sg",
+      "arg": "sg",
+      "suffix": "-sg",
+      "isVn": false
+    },
+    {
+      "routeCountry": "sg",
+      "arg": "my",
+      "suffix": "-my",
+      "isVn": false
+    }
+  ],
+  "businessUnitClassification": [
+    {
+      "code": "SBI",
+      "isOffline": false,
+      "isOnline": true
+    },
+    {
+      "code": "SRI",
+      "isOffline": true,
+      "isOnline": false
+    },
+    {
+      "code": "SBV",
+      "isOffline": false,
+      "isOnline": true
+    },
+    {
+      "code": "SRV",
+      "isOffline": true,
+      "isOnline": false
+    },
+    {
+      "code": "SBSON",
+      "isOffline": false,
+      "isOnline": true
+    },
+    {
+      "code": "SBSOF",
+      "isOffline": true,
+      "isOnline": false
+    },
+    {
+      "code": "LILLA",
+      "isOffline": false,
+      "isOnline": false
+    },
+    {
+      "code": "LILLA_OFFLINE",
+      "isOffline": true,
+      "isOnline": false
+    },
+    {
+      "code": "B2B",
+      "isOffline": false,
+      "isOnline": false
+    },
+    {
+      "code": "Sociocommerce",
+      "isOffline": false,
+      "isOnline": false
+    },
+    {
+      "code": "",
+      "isOffline": false,
+      "isOnline": false
+    },
+    {
+      "code": null,
+      "isOffline": false,
+      "isOnline": false
+    }
+  ],
+  "offlineStorePlatform": [
+    {
+      "platform": "offline_store",
+      "isOfflineStorePlatform": true
+    },
+    {
+      "platform": "offline_store_sg",
+      "isOfflineStorePlatform": true
+    },
+    {
+      "platform": "lilla_offline_store",
+      "isOfflineStorePlatform": false
+    },
+    {
+      "platform": "shopee",
+      "isOfflineStorePlatform": false
+    },
+    {
+      "platform": "",
+      "isOfflineStorePlatform": false
+    },
+    {
+      "platform": null,
+      "isOfflineStorePlatform": false
+    }
+  ],
+  "businessUnitsLabel": [
+    {
+      "country": "id",
+      "path": "/b2c-sociolla/sales-new",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    },
+    {
+      "country": "id",
+      "path": "/b2b-sociolla/sales",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    },
+    {
+      "country": "id",
+      "path": "/all-sociolla/financial-report",
+      "section": "gross-profit",
+      "labels": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "B2B": "B2B"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B"
+      }
+    },
+    {
+      "country": "id",
+      "path": "/all-sociolla/financial-report",
+      "section": "revenue-monitor",
+      "labels": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    },
+    {
+      "country": "id",
+      "path": "/support-helper/item-order-synced",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG"
+      }
+    },
+    {
+      "country": "id",
+      "path": "/",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    },
+    {
+      "country": "vn",
+      "path": "/b2c-sociolla/sales-new",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBV": "ONLINE",
+        "SRV": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG"
+      }
+    },
+    {
+      "country": "vn",
+      "path": "/b2b-sociolla/sales",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBV": "ONLINE",
+        "SRV": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B"
+      }
+    },
+    {
+      "country": "vn",
+      "path": "/all-sociolla/financial-report",
+      "section": "gross-profit",
+      "labels": {
+        "": "ALL",
+        "SBV": "ONLINE",
+        "SRV": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B"
+      }
+    },
+    {
+      "country": "vn",
+      "path": "/all-sociolla/financial-report",
+      "section": "revenue-monitor",
+      "labels": {
+        "": "ALL",
+        "SBV": "ONLINE",
+        "SRV": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B"
+      }
+    },
+    {
+      "country": "vn",
+      "path": "/support-helper/item-order-synced",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBV": "ONLINE",
+        "SRV": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG"
+      }
+    },
+    {
+      "country": "vn",
+      "path": "/",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBV": "ONLINE",
+        "SRV": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B"
+      }
+    },
+    {
+      "country": "sg",
+      "path": "/b2c-sociolla/sales-new",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBSON": "ONLINE",
+        "SBSOF": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    },
+    {
+      "country": "sg",
+      "path": "/b2b-sociolla/sales",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBSON": "ONLINE",
+        "SBSOF": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    },
+    {
+      "country": "sg",
+      "path": "/all-sociolla/financial-report",
+      "section": "gross-profit",
+      "labels": {
+        "": "ALL",
+        "SBSON": "ONLINE",
+        "SBSOF": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B"
+      }
+    },
+    {
+      "country": "sg",
+      "path": "/all-sociolla/financial-report",
+      "section": "revenue-monitor",
+      "labels": {
+        "": "ALL",
+        "SBSON": "ONLINE",
+        "SBSOF": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    },
+    {
+      "country": "sg",
+      "path": "/support-helper/item-order-synced",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBSON": "ONLINE",
+        "SBSOF": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG"
+      }
+    },
+    {
+      "country": "sg",
+      "path": "/",
+      "section": null,
+      "labels": {
+        "": "ALL",
+        "SBSON": "ONLINE",
+        "SBSOF": "OFFLINE"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    },
+    {
+      "country": "my",
+      "path": "/b2c-sociolla/sales-new",
+      "section": null,
+      "labels": {
+        "": "ALL"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    },
+    {
+      "country": "my",
+      "path": "/b2b-sociolla/sales",
+      "section": null,
+      "labels": {
+        "": "ALL"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    },
+    {
+      "country": "my",
+      "path": "/all-sociolla/financial-report",
+      "section": "gross-profit",
+      "labels": {
+        "": "ALL"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B"
+      }
+    },
+    {
+      "country": "my",
+      "path": "/all-sociolla/financial-report",
+      "section": "revenue-monitor",
+      "labels": {
+        "": "ALL"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    },
+    {
+      "country": "my",
+      "path": "/support-helper/item-order-synced",
+      "section": null,
+      "labels": {
+        "": "ALL"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG"
+      }
+    },
+    {
+      "country": "my",
+      "path": "/",
+      "section": null,
+      "labels": {
+        "": "ALL"
+      },
+      "labelsShowAll": {
+        "": "ALL",
+        "SBI": "ONLINE",
+        "SRI": "OFFLINE",
+        "LILLA": "LILLA ONLINE",
+        "LILLA_OFFLINE": "LILLA OFFLINE",
+        "SBV": "ONLINE VN",
+        "SRV": "OFFLINE VN",
+        "SBSON": "ONLINE SG",
+        "SBSOF": "OFFLINE SG",
+        "B2B": "B2B",
+        "Sociocommerce": "SOCIOCOMMERCE"
+      }
+    }
+  ],
+  "businessUnitFinalSingle": [
+    {
+      "country": "id",
+      "input": "SBI",
+      "output": "SBI"
+    },
+    {
+      "country": "id",
+      "input": "SRI",
+      "output": "SRI"
+    },
+    {
+      "country": "id",
+      "input": "SBV",
+      "output": "SBI"
+    },
+    {
+      "country": "id",
+      "input": "SRV",
+      "output": "SRI"
+    },
+    {
+      "country": "id",
+      "input": "SBSON",
+      "output": "SBI"
+    },
+    {
+      "country": "id",
+      "input": "SBSOF",
+      "output": "SRI"
+    },
+    {
+      "country": "id",
+      "input": "LILLA",
+      "output": "LILLA"
+    },
+    {
+      "country": "id",
+      "input": "LILLA_OFFLINE",
+      "output": "LILLA_OFFLINE"
+    },
+    {
+      "country": "id",
+      "input": "B2B",
+      "output": "B2B"
+    },
+    {
+      "country": "id",
+      "input": "Sociocommerce",
+      "output": "Sociocommerce"
+    },
+    {
+      "country": "id",
+      "input": "",
+      "output": ""
+    },
+    {
+      "country": "id",
+      "input": null,
+      "output": ""
+    },
+    {
+      "country": "vn",
+      "input": "SBI",
+      "output": "SBV"
+    },
+    {
+      "country": "vn",
+      "input": "SRI",
+      "output": "SRV"
+    },
+    {
+      "country": "vn",
+      "input": "SBV",
+      "output": "SBV"
+    },
+    {
+      "country": "vn",
+      "input": "SRV",
+      "output": "SRV"
+    },
+    {
+      "country": "vn",
+      "input": "SBSON",
+      "output": "SBV"
+    },
+    {
+      "country": "vn",
+      "input": "SBSOF",
+      "output": "SRV"
+    },
+    {
+      "country": "vn",
+      "input": "LILLA",
+      "output": "LILLA"
+    },
+    {
+      "country": "vn",
+      "input": "LILLA_OFFLINE",
+      "output": "LILLA_OFFLINE"
+    },
+    {
+      "country": "vn",
+      "input": "B2B",
+      "output": "B2B"
+    },
+    {
+      "country": "vn",
+      "input": "Sociocommerce",
+      "output": "Sociocommerce"
+    },
+    {
+      "country": "vn",
+      "input": "",
+      "output": ""
+    },
+    {
+      "country": "vn",
+      "input": null,
+      "output": ""
+    },
+    {
+      "country": "sg",
+      "input": "SBI",
+      "output": "SBSON"
+    },
+    {
+      "country": "sg",
+      "input": "SRI",
+      "output": "SBSOF"
+    },
+    {
+      "country": "sg",
+      "input": "SBV",
+      "output": "SBSON"
+    },
+    {
+      "country": "sg",
+      "input": "SRV",
+      "output": "SBSOF"
+    },
+    {
+      "country": "sg",
+      "input": "SBSON",
+      "output": "SBSON"
+    },
+    {
+      "country": "sg",
+      "input": "SBSOF",
+      "output": "SBSOF"
+    },
+    {
+      "country": "sg",
+      "input": "LILLA",
+      "output": "LILLA"
+    },
+    {
+      "country": "sg",
+      "input": "LILLA_OFFLINE",
+      "output": "LILLA_OFFLINE"
+    },
+    {
+      "country": "sg",
+      "input": "B2B",
+      "output": "B2B"
+    },
+    {
+      "country": "sg",
+      "input": "Sociocommerce",
+      "output": "Sociocommerce"
+    },
+    {
+      "country": "sg",
+      "input": "",
+      "output": ""
+    },
+    {
+      "country": "sg",
+      "input": null,
+      "output": ""
+    },
+    {
+      "country": "my",
+      "input": "SBI",
+      "output": "SBI"
+    },
+    {
+      "country": "my",
+      "input": "SRI",
+      "output": "SRI"
+    },
+    {
+      "country": "my",
+      "input": "SBV",
+      "output": "SBV"
+    },
+    {
+      "country": "my",
+      "input": "SRV",
+      "output": "SRV"
+    },
+    {
+      "country": "my",
+      "input": "SBSON",
+      "output": "SBSON"
+    },
+    {
+      "country": "my",
+      "input": "SBSOF",
+      "output": "SBSOF"
+    },
+    {
+      "country": "my",
+      "input": "LILLA",
+      "output": "LILLA"
+    },
+    {
+      "country": "my",
+      "input": "LILLA_OFFLINE",
+      "output": "LILLA_OFFLINE"
+    },
+    {
+      "country": "my",
+      "input": "B2B",
+      "output": "B2B"
+    },
+    {
+      "country": "my",
+      "input": "Sociocommerce",
+      "output": "Sociocommerce"
+    },
+    {
+      "country": "my",
+      "input": "",
+      "output": ""
+    },
+    {
+      "country": "my",
+      "input": null,
+      "output": ""
+    }
+  ],
+  "businessUnitPermissionFilter": [
+    {
+      "country": "id",
+      "permission": "",
+      "businessUnitPermissions": [],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [
+        {
+          "label": "ALL",
+          "value": ""
+        },
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        },
+        {
+          "label": "LILLA ONLINE",
+          "value": "LILLA"
+        },
+        {
+          "label": "LILLA OFFLINE",
+          "value": "LILLA_OFFLINE"
+        },
+        {
+          "label": "SOCIOCOMMERCE",
+          "value": "Sociocommerce"
+        }
+      ],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "country": "id",
+      "permission": "SBI",
+      "businessUnitPermissions": [
+        "SBI"
+      ],
+      "businessUnitPerm": "SBI",
+      "businessUnitsFilter": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        }
+      ],
+      "businessUnitFinalArray": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        },
+        {
+          "label": "ONLINE VN",
+          "value": "SBV"
+        },
+        {
+          "label": "ONLINE SG",
+          "value": "SBSON"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        }
+      ]
+    },
+    {
+      "country": "id",
+      "permission": "SBI,SRI",
+      "businessUnitPermissions": [
+        "SBI",
+        "SRI"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [
+        {
+          "label": "ALL",
+          "value": ""
+        },
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        }
+      ],
+      "businessUnitFinalArray": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        },
+        {
+          "label": "ONLINE VN",
+          "value": "SBV"
+        },
+        {
+          "label": "OFFLINE VN",
+          "value": "SRV"
+        },
+        {
+          "label": "ONLINE SG",
+          "value": "SBSON"
+        },
+        {
+          "label": "OFFLINE SG",
+          "value": "SBSOF"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        }
+      ]
+    },
+    {
+      "country": "id",
+      "permission": "SRI,LILLA_OFFLINE",
+      "businessUnitPermissions": [
+        "SRI",
+        "LILLA_OFFLINE"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [
+        {
+          "label": "ALL",
+          "value": ""
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        },
+        {
+          "label": "LILLA OFFLINE",
+          "value": "LILLA_OFFLINE"
+        }
+      ],
+      "businessUnitFinalArray": [
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        },
+        {
+          "label": "LILLA OFFLINE",
+          "value": "LILLA_OFFLINE"
+        },
+        {
+          "label": "OFFLINE VN",
+          "value": "SRV"
+        },
+        {
+          "label": "OFFLINE SG",
+          "value": "SBSOF"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        },
+        {
+          "label": "LILLA OFFLINE",
+          "value": "LILLA_OFFLINE"
+        }
+      ]
+    },
+    {
+      "country": "id",
+      "permission": "SBV",
+      "businessUnitPermissions": [
+        "SBV"
+      ],
+      "businessUnitPerm": "SBI",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE VN",
+          "value": "SBV"
+        }
+      ]
+    },
+    {
+      "country": "id",
+      "permission": "SBSON,SBSOF",
+      "businessUnitPermissions": [
+        "SBSON",
+        "SBSOF"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE SG",
+          "value": "SBSON"
+        },
+        {
+          "label": "OFFLINE SG",
+          "value": "SBSOF"
+        }
+      ]
+    },
+    {
+      "country": "vn",
+      "permission": "",
+      "businessUnitPermissions": [],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [
+        {
+          "label": "ALL",
+          "value": ""
+        },
+        {
+          "label": "ONLINE",
+          "value": "SBV"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SRV"
+        }
+      ],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "country": "vn",
+      "permission": "SBI",
+      "businessUnitPermissions": [
+        "SBI"
+      ],
+      "businessUnitPerm": "SBV",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        }
+      ]
+    },
+    {
+      "country": "vn",
+      "permission": "SBI,SRI",
+      "businessUnitPermissions": [
+        "SBI",
+        "SRI"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        }
+      ]
+    },
+    {
+      "country": "vn",
+      "permission": "SRI,LILLA_OFFLINE",
+      "businessUnitPermissions": [
+        "SRI",
+        "LILLA_OFFLINE"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "LILLA OFFLINE",
+          "value": "LILLA_OFFLINE"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        },
+        {
+          "label": "LILLA OFFLINE",
+          "value": "LILLA_OFFLINE"
+        }
+      ]
+    },
+    {
+      "country": "vn",
+      "permission": "SBV",
+      "businessUnitPermissions": [
+        "SBV"
+      ],
+      "businessUnitPerm": "SBV",
+      "businessUnitsFilter": [
+        {
+          "label": "ONLINE",
+          "value": "SBV"
+        }
+      ],
+      "businessUnitFinalArray": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        },
+        {
+          "label": "ONLINE VN",
+          "value": "SBV"
+        },
+        {
+          "label": "ONLINE SG",
+          "value": "SBSON"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE VN",
+          "value": "SBV"
+        }
+      ]
+    },
+    {
+      "country": "vn",
+      "permission": "SBSON,SBSOF",
+      "businessUnitPermissions": [
+        "SBSON",
+        "SBSOF"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE SG",
+          "value": "SBSON"
+        },
+        {
+          "label": "OFFLINE SG",
+          "value": "SBSOF"
+        }
+      ]
+    },
+    {
+      "country": "sg",
+      "permission": "",
+      "businessUnitPermissions": [],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [
+        {
+          "label": "ALL",
+          "value": ""
+        },
+        {
+          "label": "ONLINE",
+          "value": "SBSON"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SBSOF"
+        }
+      ],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "country": "sg",
+      "permission": "SBI",
+      "businessUnitPermissions": [
+        "SBI"
+      ],
+      "businessUnitPerm": "SBSON",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        }
+      ]
+    },
+    {
+      "country": "sg",
+      "permission": "SBI,SRI",
+      "businessUnitPermissions": [
+        "SBI",
+        "SRI"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        }
+      ]
+    },
+    {
+      "country": "sg",
+      "permission": "SRI,LILLA_OFFLINE",
+      "businessUnitPermissions": [
+        "SRI",
+        "LILLA_OFFLINE"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "LILLA OFFLINE",
+          "value": "LILLA_OFFLINE"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        },
+        {
+          "label": "LILLA OFFLINE",
+          "value": "LILLA_OFFLINE"
+        }
+      ]
+    },
+    {
+      "country": "sg",
+      "permission": "SBV",
+      "businessUnitPermissions": [
+        "SBV"
+      ],
+      "businessUnitPerm": "SBSON",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE VN",
+          "value": "SBV"
+        }
+      ]
+    },
+    {
+      "country": "sg",
+      "permission": "SBSON,SBSOF",
+      "businessUnitPermissions": [
+        "SBSON",
+        "SBSOF"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [
+        {
+          "label": "ALL",
+          "value": ""
+        },
+        {
+          "label": "ONLINE",
+          "value": "SBSON"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SBSOF"
+        }
+      ],
+      "businessUnitFinalArray": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        },
+        {
+          "label": "ONLINE VN",
+          "value": "SBV"
+        },
+        {
+          "label": "OFFLINE VN",
+          "value": "SRV"
+        },
+        {
+          "label": "ONLINE SG",
+          "value": "SBSON"
+        },
+        {
+          "label": "OFFLINE SG",
+          "value": "SBSOF"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE SG",
+          "value": "SBSON"
+        },
+        {
+          "label": "OFFLINE SG",
+          "value": "SBSOF"
+        }
+      ]
+    },
+    {
+      "country": "my",
+      "permission": "",
+      "businessUnitPermissions": [],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArray": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ALL",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "country": "my",
+      "permission": "SBI",
+      "businessUnitPermissions": [
+        "SBI"
+      ],
+      "businessUnitPerm": "SBI",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        }
+      ]
+    },
+    {
+      "country": "my",
+      "permission": "SBI,SRI",
+      "businessUnitPermissions": [
+        "SBI",
+        "SRI"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE",
+          "value": "SBI"
+        },
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        }
+      ]
+    },
+    {
+      "country": "my",
+      "permission": "SRI,LILLA_OFFLINE",
+      "businessUnitPermissions": [
+        "SRI",
+        "LILLA_OFFLINE"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        },
+        {
+          "label": "LILLA OFFLINE",
+          "value": "LILLA_OFFLINE"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "OFFLINE",
+          "value": "SRI"
+        },
+        {
+          "label": "LILLA OFFLINE",
+          "value": "LILLA_OFFLINE"
+        }
+      ]
+    },
+    {
+      "country": "my",
+      "permission": "SBV",
+      "businessUnitPermissions": [
+        "SBV"
+      ],
+      "businessUnitPerm": "SBV",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ONLINE VN",
+          "value": "SBV"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE VN",
+          "value": "SBV"
+        }
+      ]
+    },
+    {
+      "country": "my",
+      "permission": "SBSON,SBSOF",
+      "businessUnitPermissions": [
+        "SBSON",
+        "SBSOF"
+      ],
+      "businessUnitPerm": "",
+      "businessUnitsFilter": [],
+      "businessUnitFinalArray": [
+        {
+          "label": "ONLINE SG",
+          "value": "SBSON"
+        },
+        {
+          "label": "OFFLINE SG",
+          "value": "SBSOF"
+        }
+      ],
+      "businessUnitFinalArrayShowAll": [
+        {
+          "label": "ONLINE SG",
+          "value": "SBSON"
+        },
+        {
+          "label": "OFFLINE SG",
+          "value": "SBSOF"
+        }
+      ]
+    }
+  ]
+}

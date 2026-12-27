@@ -1,0 +1,94 @@
+{
+  "source": [
+    "src/appConfig.js:525-543"
+  ],
+  "cases": [
+    {
+      "query": {
+        "section": "b",
+        "keep": "1"
+      },
+      "tabs": [
+        {
+          "section": "a"
+        },
+        {
+          "section": "b"
+        }
+      ],
+      "events": []
+    },
+    {
+      "query": {
+        "section": "x",
+        "keep": "1"
+      },
+      "tabs": [
+        {
+          "section": "a"
+        },
+        {
+          "section": "b"
+        }
+      ],
+      "events": [
+        {
+          "event": "router.replace",
+          "to": {
+            "path": "/p",
+            "query": {
+              "section": "a"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query": {},
+      "tabs": [
+        {
+          "section": "a"
+        }
+      ],
+      "events": [
+        {
+          "event": "router.replace",
+          "to": {
+            "path": "/p",
+            "query": {
+              "section": "a"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "query": {
+        "section": "x",
+        "keep": "1"
+      },
+      "tabs": [
+        {
+          "name": "no-section"
+        }
+      ],
+      "events": [
+        {
+          "event": "router.replace",
+          "to": {
+            "path": "/p",
+            "query": {}
+          }
+        }
+      ]
+    },
+    {
+      "query": {
+        "section": "x",
+        "keep": "1"
+      },
+      "tabs": [],
+      "events": []
+    }
+  ]
+}

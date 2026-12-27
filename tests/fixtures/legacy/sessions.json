@@ -1,0 +1,1506 @@
+{
+  "note": "Fixture sessions used by every rbac/auth fixture. role_permission values follow the backend format (\"1\"/\"0\").",
+  "sessions": {
+    "admin": {
+      "role_permission": {
+        "all-sociolla.export-report-alert-oos-offline": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-aov-range": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-cart-product-log-delete": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-extra-bag-order": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-gwp-order": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-mgm-vn": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-offline-order-price-log": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-product-review": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-product-wishlist-user": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-sales-forecast": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-sales-stock-days-cover": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-search-keyword": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-shopping-cart-cancellation-logs": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-soco-point-daily-redemption": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-socobox": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-top-reviewer-vn": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-top-sku": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-total-review-vn": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-user-churn-level": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-user-purchase-certain-brand": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-user-review": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-voucher-usage": {
+          "export-data": "1"
+        },
+        "all-sociolla.financial-report-net-revenue": {
+          "read": "1"
+        },
+        "all-sociolla.financial-report-nmv-sales": {
+          "read": "1"
+        },
+        "all-sociolla.financial-report-store": {
+          "read": "1"
+        },
+        "all-sociolla.gross-profit": {
+          "read": "1"
+        },
+        "all-sociolla.keyword-log-trend": {
+          "read": "1"
+        },
+        "all-sociolla.offline-store-revenue": {
+          "read": "1"
+        },
+        "all-sociolla.target-sales": {
+          "read": "1"
+        },
+        "b2b-sociolla.analysis-tools": {
+          "read-sku-sold-assortment": "1"
+        },
+        "b2b-sociolla.customer-report": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-commerce-report": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-operation-dashboard": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-orders": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-period": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-summary": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-target": {
+          "read": "1"
+        },
+        "b2c-sociolla.all-orders": {
+          "read": "1"
+        },
+        "b2c-sociolla.campaign-calendar": {
+          "read": "1"
+        },
+        "b2c-sociolla.cancel-refund-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.category-split": {
+          "read": "1"
+        },
+        "b2c-sociolla.cohort-analysis": {
+          "read": "1"
+        },
+        "b2c-sociolla.customer-view": {
+          "read": "1"
+        },
+        "b2c-sociolla.daily-tracker-daily": {
+          "read": "1"
+        },
+        "b2c-sociolla.daily-tracker-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.demand-conversion": {
+          "read": "1"
+        },
+        "b2c-sociolla.flashsale-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.gift-card": {
+          "read": "1"
+        },
+        "b2c-sociolla.gwp-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.master-price-rule": {
+          "read": "1"
+        },
+        "b2c-sociolla.monthly-sales-review": {
+          "read": "1"
+        },
+        "b2c-sociolla.omnichannel-report": {
+          "daily-order-chart": "1",
+          "read": "1",
+          "summary_type": "1",
+          "top-categories": "1",
+          "top-products": "1",
+          "top-stores": "1"
+        },
+        "b2c-sociolla.ongoing-discount": {
+          "read": "1"
+        },
+        "b2c-sociolla.price-change-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.price-elasticity": {
+          "read": "1"
+        },
+        "b2c-sociolla.product-kpi-tracker": {
+          "read": "1"
+        },
+        "b2c-sociolla.product-wishlist": {
+          "read": "1"
+        },
+        "b2c-sociolla.pwp-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-operation-dashboard": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-period": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-target": {
+          "read": "1"
+        },
+        "b2c-sociolla.support-promo": {
+          "read": "1"
+        },
+        "b2c-sociolla.target-sales": {
+          "read": "1"
+        },
+        "b2c-sociolla.top-view-products": {
+          "read": "1"
+        },
+        "b2c-sociolla.user-tracker": {
+          "read": "1"
+        },
+        "b2c-sociolla.visual-insight": {
+          "read": "1"
+        },
+        "b2c-sociolla.voucher-usage": {
+          "read": "1"
+        },
+        "digital-marketing.audience-overview": {
+          "read": "1"
+        },
+        "digital-marketing.data-generator": {
+          "generate": "1"
+        },
+        "digital-marketing.ecommerce-overview": {
+          "read": "1"
+        },
+        "digital-marketing.influencer-perf": {
+          "read": "1"
+        },
+        "general-config.database-lock-rules-logs": {
+          "read": "1"
+        },
+        "general-config.database-lock-rules": {
+          "read": "1"
+        },
+        "general-config.group-platform": {
+          "read": "1"
+        },
+        "general-config.paper-bags": {
+          "read": "1",
+          "write": "1"
+        },
+        "general-config.password-policy-configuration": {
+          "read": "1",
+          "update": "1"
+        },
+        "general-config.personalized-filters": {
+          "read": "1",
+          "update": "1",
+          "write": "1"
+        },
+        "general-config.task": {
+          "read": "1",
+          "write": "1"
+        },
+        "general-config.user-logs": {
+          "read": "1"
+        },
+        "general-config.user-roles": {
+          "read": "1",
+          "read-privilege": "1",
+          "write": "1"
+        },
+        "general-config.users": {
+          "read": "1",
+          "read-log-activity": "1",
+          "write": "1"
+        },
+        "inventory-management.all-sociolla.current-stock": {
+          "read": "1"
+        },
+        "inventory-management.analysis-tools.absolute-variance": {
+          "read": "1"
+        },
+        "inventory-management.b2c-sociolla.delivery-tracking": {
+          "read": "1"
+        },
+        "inventory-management.b2c-sociolla.notif-oos": {
+          "read": "1"
+        },
+        "inventory-management.inventory-value": {
+          "read": "1"
+        },
+        "inventory-management.offline-store.alert-oos-offline": {
+          "read": "1"
+        },
+        "inventory-management.onl-availability": {
+          "read": "1"
+        },
+        "inventory-management.product-sourcing-rules-logs": {
+          "read": "1"
+        },
+        "inventory-management.product-sourcing-rules": {
+          "read": "1"
+        },
+        "inventory-management.slow-moving-sku": {
+          "read": "1"
+        },
+        "sinclair.contribution-dashboard-brand": {
+          "read": "1"
+        },
+        "sinclair.contribution-dashboard-category": {
+          "read": "1"
+        },
+        "sinclair.dashboard": {
+          "read": "1"
+        },
+        "sinclair.footfall": {
+          "read": "1"
+        },
+        "sinclair.heatmap": {
+          "read": "1"
+        },
+        "sinclair.nps-detail": {
+          "read": "1"
+        },
+        "sinclair.quick-register-conversion-detail": {
+          "read": "1"
+        },
+        "sinclair.quick-register-conversion-summary": {
+          "read": "1"
+        },
+        "sinclair.sssg-rules": {
+          "read": "1"
+        },
+        "soco.beauty-profil": {
+          "read": "1"
+        },
+        "soco.beauty-profile": {
+          "read": "1"
+        },
+        "soco.dashboard-widget": {
+          "read": "1"
+        },
+        "soco.freebies-order": {
+          "read": "1"
+        },
+        "soco.member-get-member": {
+          "read": "1"
+        },
+        "soco.product-hierarchy": {
+          "read": "1"
+        },
+        "soco.qr-barcode-usage": {
+          "read": "1"
+        },
+        "soco.review": {
+          "read": "1"
+        },
+        "soco.social-listening.brand": {
+          "read": "1"
+        },
+        "soco.social-listening.category": {
+          "read": "1"
+        },
+        "soco.social-listening.product": {
+          "read": "1"
+        },
+        "soco.soco-point-clique": {
+          "read": "1"
+        },
+        "soco.soco-point-summary": {
+          "read": "1"
+        },
+        "soco.user-info-registered": {
+          "read": "1"
+        },
+        "soco.user-shop-non-shop": {
+          "read": "1"
+        }
+      },
+      "country_code": [
+        {
+          "code": "id"
+        },
+        {
+          "code": "vn"
+        },
+        {
+          "code": "sg"
+        }
+      ]
+    },
+    "read-only": {
+      "role_permission": {
+        "all-sociolla.export-report-alert-oos-offline": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-aov-range": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-cart-product-log-delete": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-extra-bag-order": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-gwp-order": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-mgm-vn": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-offline-order-price-log": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-product-review": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-product-wishlist-user": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-sales-forecast": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-sales-stock-days-cover": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-search-keyword": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-shopping-cart-cancellation-logs": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-soco-point-daily-redemption": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-socobox": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-top-reviewer-vn": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-top-sku": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-total-review-vn": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-user-churn-level": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-user-purchase-certain-brand": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-user-review": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-voucher-usage": {
+          "export-data": "0"
+        },
+        "all-sociolla.financial-report-net-revenue": {
+          "read": "1"
+        },
+        "all-sociolla.financial-report-nmv-sales": {
+          "read": "1"
+        },
+        "all-sociolla.financial-report-store": {
+          "read": "1"
+        },
+        "all-sociolla.gross-profit": {
+          "read": "1"
+        },
+        "all-sociolla.keyword-log-trend": {
+          "read": "1"
+        },
+        "all-sociolla.offline-store-revenue": {
+          "read": "1"
+        },
+        "all-sociolla.target-sales": {
+          "read": "1"
+        },
+        "b2b-sociolla.analysis-tools": {
+          "read-sku-sold-assortment": "0"
+        },
+        "b2b-sociolla.customer-report": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-commerce-report": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-operation-dashboard": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-orders": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-period": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-summary": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-target": {
+          "read": "1"
+        },
+        "b2c-sociolla.all-orders": {
+          "read": "1"
+        },
+        "b2c-sociolla.campaign-calendar": {
+          "read": "1"
+        },
+        "b2c-sociolla.cancel-refund-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.category-split": {
+          "read": "1"
+        },
+        "b2c-sociolla.cohort-analysis": {
+          "read": "1"
+        },
+        "b2c-sociolla.customer-view": {
+          "read": "1"
+        },
+        "b2c-sociolla.daily-tracker-daily": {
+          "read": "1"
+        },
+        "b2c-sociolla.daily-tracker-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.demand-conversion": {
+          "read": "1"
+        },
+        "b2c-sociolla.flashsale-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.gift-card": {
+          "read": "1"
+        },
+        "b2c-sociolla.gwp-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.master-price-rule": {
+          "read": "1"
+        },
+        "b2c-sociolla.monthly-sales-review": {
+          "read": "1"
+        },
+        "b2c-sociolla.omnichannel-report": {
+          "daily-order-chart": "0",
+          "read": "1",
+          "summary_type": "0",
+          "top-categories": "0",
+          "top-products": "0",
+          "top-stores": "0"
+        },
+        "b2c-sociolla.ongoing-discount": {
+          "read": "1"
+        },
+        "b2c-sociolla.price-change-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.price-elasticity": {
+          "read": "1"
+        },
+        "b2c-sociolla.product-kpi-tracker": {
+          "read": "1"
+        },
+        "b2c-sociolla.product-wishlist": {
+          "read": "1"
+        },
+        "b2c-sociolla.pwp-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-operation-dashboard": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-period": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-target": {
+          "read": "1"
+        },
+        "b2c-sociolla.support-promo": {
+          "read": "1"
+        },
+        "b2c-sociolla.target-sales": {
+          "read": "1"
+        },
+        "b2c-sociolla.top-view-products": {
+          "read": "1"
+        },
+        "b2c-sociolla.user-tracker": {
+          "read": "1"
+        },
+        "b2c-sociolla.visual-insight": {
+          "read": "1"
+        },
+        "b2c-sociolla.voucher-usage": {
+          "read": "1"
+        },
+        "digital-marketing.audience-overview": {
+          "read": "1"
+        },
+        "digital-marketing.data-generator": {
+          "generate": "0"
+        },
+        "digital-marketing.ecommerce-overview": {
+          "read": "1"
+        },
+        "digital-marketing.influencer-perf": {
+          "read": "1"
+        },
+        "general-config.database-lock-rules-logs": {
+          "read": "1"
+        },
+        "general-config.database-lock-rules": {
+          "read": "1"
+        },
+        "general-config.group-platform": {
+          "read": "1"
+        },
+        "general-config.paper-bags": {
+          "read": "1",
+          "write": "0"
+        },
+        "general-config.password-policy-configuration": {
+          "read": "1",
+          "update": "0"
+        },
+        "general-config.personalized-filters": {
+          "read": "1",
+          "update": "0",
+          "write": "0"
+        },
+        "general-config.task": {
+          "read": "1",
+          "write": "0"
+        },
+        "general-config.user-logs": {
+          "read": "1"
+        },
+        "general-config.user-roles": {
+          "read": "1",
+          "read-privilege": "0",
+          "write": "0"
+        },
+        "general-config.users": {
+          "read": "1",
+          "read-log-activity": "0",
+          "write": "0"
+        },
+        "inventory-management.all-sociolla.current-stock": {
+          "read": "1"
+        },
+        "inventory-management.analysis-tools.absolute-variance": {
+          "read": "1"
+        },
+        "inventory-management.b2c-sociolla.delivery-tracking": {
+          "read": "1"
+        },
+        "inventory-management.b2c-sociolla.notif-oos": {
+          "read": "1"
+        },
+        "inventory-management.inventory-value": {
+          "read": "1"
+        },
+        "inventory-management.offline-store.alert-oos-offline": {
+          "read": "1"
+        },
+        "inventory-management.onl-availability": {
+          "read": "1"
+        },
+        "inventory-management.product-sourcing-rules-logs": {
+          "read": "1"
+        },
+        "inventory-management.product-sourcing-rules": {
+          "read": "1"
+        },
+        "inventory-management.slow-moving-sku": {
+          "read": "1"
+        },
+        "sinclair.contribution-dashboard-brand": {
+          "read": "1"
+        },
+        "sinclair.contribution-dashboard-category": {
+          "read": "1"
+        },
+        "sinclair.dashboard": {
+          "read": "1"
+        },
+        "sinclair.footfall": {
+          "read": "1"
+        },
+        "sinclair.heatmap": {
+          "read": "1"
+        },
+        "sinclair.nps-detail": {
+          "read": "1"
+        },
+        "sinclair.quick-register-conversion-detail": {
+          "read": "1"
+        },
+        "sinclair.quick-register-conversion-summary": {
+          "read": "1"
+        },
+        "sinclair.sssg-rules": {
+          "read": "1"
+        },
+        "soco.beauty-profil": {
+          "read": "1"
+        },
+        "soco.beauty-profile": {
+          "read": "1"
+        },
+        "soco.dashboard-widget": {
+          "read": "1"
+        },
+        "soco.freebies-order": {
+          "read": "1"
+        },
+        "soco.member-get-member": {
+          "read": "1"
+        },
+        "soco.product-hierarchy": {
+          "read": "1"
+        },
+        "soco.qr-barcode-usage": {
+          "read": "1"
+        },
+        "soco.review": {
+          "read": "1"
+        },
+        "soco.social-listening.brand": {
+          "read": "1"
+        },
+        "soco.social-listening.category": {
+          "read": "1"
+        },
+        "soco.social-listening.product": {
+          "read": "1"
+        },
+        "soco.soco-point-clique": {
+          "read": "1"
+        },
+        "soco.soco-point-summary": {
+          "read": "1"
+        },
+        "soco.user-info-registered": {
+          "read": "1"
+        },
+        "soco.user-shop-non-shop": {
+          "read": "1"
+        }
+      },
+      "country_code": [
+        {
+          "code": "id"
+        }
+      ]
+    },
+    "vn-only": {
+      "role_permission": {
+        "all-sociolla.export-report-alert-oos-offline": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-aov-range": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-cart-product-log-delete": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-extra-bag-order": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-gwp-order": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-mgm-vn": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-offline-order-price-log": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-product-review": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-product-wishlist-user": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-sales-forecast": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-sales-stock-days-cover": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-search-keyword": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-shopping-cart-cancellation-logs": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-soco-point-daily-redemption": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-socobox": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-top-reviewer-vn": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-top-sku": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-total-review-vn": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-user-churn-level": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-user-purchase-certain-brand": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-user-review": {
+          "export-data": "1"
+        },
+        "all-sociolla.export-report-voucher-usage": {
+          "export-data": "1"
+        },
+        "all-sociolla.financial-report-net-revenue": {
+          "read": "1"
+        },
+        "all-sociolla.financial-report-nmv-sales": {
+          "read": "1"
+        },
+        "all-sociolla.financial-report-store": {
+          "read": "1"
+        },
+        "all-sociolla.gross-profit": {
+          "read": "1"
+        },
+        "all-sociolla.keyword-log-trend": {
+          "read": "1"
+        },
+        "all-sociolla.offline-store-revenue": {
+          "read": "1"
+        },
+        "all-sociolla.target-sales": {
+          "read": "1"
+        },
+        "b2b-sociolla.analysis-tools": {
+          "read-sku-sold-assortment": "1"
+        },
+        "b2b-sociolla.customer-report": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-commerce-report": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-operation-dashboard": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-orders": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-period": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-summary": {
+          "read": "1"
+        },
+        "b2b-sociolla.sales-target": {
+          "read": "1"
+        },
+        "b2c-sociolla.all-orders": {
+          "read": "1"
+        },
+        "b2c-sociolla.campaign-calendar": {
+          "read": "1"
+        },
+        "b2c-sociolla.cancel-refund-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.category-split": {
+          "read": "1"
+        },
+        "b2c-sociolla.cohort-analysis": {
+          "read": "1"
+        },
+        "b2c-sociolla.customer-view": {
+          "read": "1"
+        },
+        "b2c-sociolla.daily-tracker-daily": {
+          "read": "1"
+        },
+        "b2c-sociolla.daily-tracker-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.demand-conversion": {
+          "read": "1"
+        },
+        "b2c-sociolla.flashsale-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.gift-card": {
+          "read": "1"
+        },
+        "b2c-sociolla.gwp-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.master-price-rule": {
+          "read": "1"
+        },
+        "b2c-sociolla.monthly-sales-review": {
+          "read": "1"
+        },
+        "b2c-sociolla.omnichannel-report": {
+          "daily-order-chart": "1",
+          "read": "1",
+          "summary_type": "1",
+          "top-categories": "1",
+          "top-products": "1",
+          "top-stores": "1"
+        },
+        "b2c-sociolla.ongoing-discount": {
+          "read": "1"
+        },
+        "b2c-sociolla.price-change-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.price-elasticity": {
+          "read": "1"
+        },
+        "b2c-sociolla.product-kpi-tracker": {
+          "read": "1"
+        },
+        "b2c-sociolla.product-wishlist": {
+          "read": "1"
+        },
+        "b2c-sociolla.pwp-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-operation-dashboard": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-period": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-target": {
+          "read": "1"
+        },
+        "b2c-sociolla.support-promo": {
+          "read": "1"
+        },
+        "b2c-sociolla.target-sales": {
+          "read": "1"
+        },
+        "b2c-sociolla.top-view-products": {
+          "read": "1"
+        },
+        "b2c-sociolla.user-tracker": {
+          "read": "1"
+        },
+        "b2c-sociolla.visual-insight": {
+          "read": "1"
+        },
+        "b2c-sociolla.voucher-usage": {
+          "read": "1"
+        },
+        "digital-marketing.audience-overview": {
+          "read": "1"
+        },
+        "digital-marketing.data-generator": {
+          "generate": "1"
+        },
+        "digital-marketing.ecommerce-overview": {
+          "read": "1"
+        },
+        "digital-marketing.influencer-perf": {
+          "read": "1"
+        },
+        "general-config.database-lock-rules-logs": {
+          "read": "1"
+        },
+        "general-config.database-lock-rules": {
+          "read": "1"
+        },
+        "general-config.group-platform": {
+          "read": "1"
+        },
+        "general-config.paper-bags": {
+          "read": "1",
+          "write": "1"
+        },
+        "general-config.password-policy-configuration": {
+          "read": "1",
+          "update": "1"
+        },
+        "general-config.personalized-filters": {
+          "read": "1",
+          "update": "1",
+          "write": "1"
+        },
+        "general-config.task": {
+          "read": "1",
+          "write": "1"
+        },
+        "general-config.user-logs": {
+          "read": "1"
+        },
+        "general-config.user-roles": {
+          "read": "1",
+          "read-privilege": "1",
+          "write": "1"
+        },
+        "general-config.users": {
+          "read": "1",
+          "read-log-activity": "1",
+          "write": "1"
+        },
+        "inventory-management.all-sociolla.current-stock": {
+          "read": "1"
+        },
+        "inventory-management.analysis-tools.absolute-variance": {
+          "read": "1"
+        },
+        "inventory-management.b2c-sociolla.delivery-tracking": {
+          "read": "1"
+        },
+        "inventory-management.b2c-sociolla.notif-oos": {
+          "read": "1"
+        },
+        "inventory-management.inventory-value": {
+          "read": "1"
+        },
+        "inventory-management.offline-store.alert-oos-offline": {
+          "read": "1"
+        },
+        "inventory-management.onl-availability": {
+          "read": "1"
+        },
+        "inventory-management.product-sourcing-rules-logs": {
+          "read": "1"
+        },
+        "inventory-management.product-sourcing-rules": {
+          "read": "1"
+        },
+        "inventory-management.slow-moving-sku": {
+          "read": "1"
+        },
+        "sinclair.contribution-dashboard-brand": {
+          "read": "1"
+        },
+        "sinclair.contribution-dashboard-category": {
+          "read": "1"
+        },
+        "sinclair.dashboard": {
+          "read": "1"
+        },
+        "sinclair.footfall": {
+          "read": "1"
+        },
+        "sinclair.heatmap": {
+          "read": "1"
+        },
+        "sinclair.nps-detail": {
+          "read": "1"
+        },
+        "sinclair.quick-register-conversion-detail": {
+          "read": "1"
+        },
+        "sinclair.quick-register-conversion-summary": {
+          "read": "1"
+        },
+        "sinclair.sssg-rules": {
+          "read": "1"
+        },
+        "soco.beauty-profil": {
+          "read": "1"
+        },
+        "soco.beauty-profile": {
+          "read": "1"
+        },
+        "soco.dashboard-widget": {
+          "read": "1"
+        },
+        "soco.freebies-order": {
+          "read": "1"
+        },
+        "soco.member-get-member": {
+          "read": "1"
+        },
+        "soco.product-hierarchy": {
+          "read": "1"
+        },
+        "soco.qr-barcode-usage": {
+          "read": "1"
+        },
+        "soco.review": {
+          "read": "1"
+        },
+        "soco.social-listening.brand": {
+          "read": "1"
+        },
+        "soco.social-listening.category": {
+          "read": "1"
+        },
+        "soco.social-listening.product": {
+          "read": "1"
+        },
+        "soco.soco-point-clique": {
+          "read": "1"
+        },
+        "soco.soco-point-summary": {
+          "read": "1"
+        },
+        "soco.user-info-registered": {
+          "read": "1"
+        },
+        "soco.user-shop-non-shop": {
+          "read": "1"
+        }
+      },
+      "country_code": [
+        {
+          "code": "vn"
+        }
+      ]
+    },
+    "b2c-read-only": {
+      "role_permission": {
+        "all-sociolla.export-report-alert-oos-offline": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-aov-range": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-cart-product-log-delete": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-extra-bag-order": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-gwp-order": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-mgm-vn": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-offline-order-price-log": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-product-review": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-product-wishlist-user": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-sales-forecast": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-sales-stock-days-cover": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-search-keyword": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-shopping-cart-cancellation-logs": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-soco-point-daily-redemption": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-socobox": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-top-reviewer-vn": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-top-sku": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-total-review-vn": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-user-churn-level": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-user-purchase-certain-brand": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-user-review": {
+          "export-data": "0"
+        },
+        "all-sociolla.export-report-voucher-usage": {
+          "export-data": "0"
+        },
+        "all-sociolla.financial-report-net-revenue": {
+          "read": "0"
+        },
+        "all-sociolla.financial-report-nmv-sales": {
+          "read": "0"
+        },
+        "all-sociolla.financial-report-store": {
+          "read": "0"
+        },
+        "all-sociolla.gross-profit": {
+          "read": "0"
+        },
+        "all-sociolla.keyword-log-trend": {
+          "read": "0"
+        },
+        "all-sociolla.offline-store-revenue": {
+          "read": "0"
+        },
+        "all-sociolla.target-sales": {
+          "read": "0"
+        },
+        "b2b-sociolla.analysis-tools": {
+          "read-sku-sold-assortment": "0"
+        },
+        "b2b-sociolla.customer-report": {
+          "read": "0"
+        },
+        "b2b-sociolla.sales-commerce-report": {
+          "read": "0"
+        },
+        "b2b-sociolla.sales-operation-dashboard": {
+          "read": "0"
+        },
+        "b2b-sociolla.sales-orders": {
+          "read": "0"
+        },
+        "b2b-sociolla.sales-period": {
+          "read": "0"
+        },
+        "b2b-sociolla.sales-summary": {
+          "read": "0"
+        },
+        "b2b-sociolla.sales-target": {
+          "read": "0"
+        },
+        "b2c-sociolla.all-orders": {
+          "read": "1"
+        },
+        "b2c-sociolla.campaign-calendar": {
+          "read": "1"
+        },
+        "b2c-sociolla.cancel-refund-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.category-split": {
+          "read": "1"
+        },
+        "b2c-sociolla.cohort-analysis": {
+          "read": "1"
+        },
+        "b2c-sociolla.customer-view": {
+          "read": "1"
+        },
+        "b2c-sociolla.daily-tracker-daily": {
+          "read": "1"
+        },
+        "b2c-sociolla.daily-tracker-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.demand-conversion": {
+          "read": "1"
+        },
+        "b2c-sociolla.flashsale-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.gift-card": {
+          "read": "1"
+        },
+        "b2c-sociolla.gwp-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.master-price-rule": {
+          "read": "1"
+        },
+        "b2c-sociolla.monthly-sales-review": {
+          "read": "1"
+        },
+        "b2c-sociolla.omnichannel-report": {
+          "daily-order-chart": "0",
+          "read": "1",
+          "summary_type": "0",
+          "top-categories": "0",
+          "top-products": "0",
+          "top-stores": "0"
+        },
+        "b2c-sociolla.ongoing-discount": {
+          "read": "1"
+        },
+        "b2c-sociolla.price-change-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.price-elasticity": {
+          "read": "1"
+        },
+        "b2c-sociolla.product-kpi-tracker": {
+          "read": "1"
+        },
+        "b2c-sociolla.product-wishlist": {
+          "read": "1"
+        },
+        "b2c-sociolla.pwp-report": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-operation-dashboard": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-period": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-summary": {
+          "read": "1"
+        },
+        "b2c-sociolla.sales-target": {
+          "read": "1"
+        },
+        "b2c-sociolla.support-promo": {
+          "read": "1"
+        },
+        "b2c-sociolla.target-sales": {
+          "read": "1"
+        },
+        "b2c-sociolla.top-view-products": {
+          "read": "1"
+        },
+        "b2c-sociolla.user-tracker": {
+          "read": "1"
+        },
+        "b2c-sociolla.visual-insight": {
+          "read": "1"
+        },
+        "b2c-sociolla.voucher-usage": {
+          "read": "1"
+        },
+        "digital-marketing.audience-overview": {
+          "read": "0"
+        },
+        "digital-marketing.data-generator": {
+          "generate": "0"
+        },
+        "digital-marketing.ecommerce-overview": {
+          "read": "0"
+        },
+        "digital-marketing.influencer-perf": {
+          "read": "0"
+        },
+        "general-config.database-lock-rules-logs": {
+          "read": "0"
+        },
+        "general-config.database-lock-rules": {
+          "read": "0"
+        },
+        "general-config.group-platform": {
+          "read": "0"
+        },
+        "general-config.paper-bags": {
+          "read": "0",
+          "write": "0"
+        },
+        "general-config.password-policy-configuration": {
+          "read": "0",
+          "update": "0"
+        },
+        "general-config.personalized-filters": {
+          "read": "0",
+          "update": "0",
+          "write": "0"
+        },
+        "general-config.task": {
+          "read": "0",
+          "write": "0"
+        },
+        "general-config.user-logs": {
+          "read": "0"
+        },
+        "general-config.user-roles": {
+          "read": "0",
+          "read-privilege": "0",
+          "write": "0"
+        },
+        "general-config.users": {
+          "read": "0",
+          "read-log-activity": "0",
+          "write": "0"
+        },
+        "inventory-management.all-sociolla.current-stock": {
+          "read": "0"
+        },
+        "inventory-management.analysis-tools.absolute-variance": {
+          "read": "0"
+        },
+        "inventory-management.b2c-sociolla.delivery-tracking": {
+          "read": "0"
+        },
+        "inventory-management.b2c-sociolla.notif-oos": {
+          "read": "0"
+        },
+        "inventory-management.inventory-value": {
+          "read": "0"
+        },
+        "inventory-management.offline-store.alert-oos-offline": {
+          "read": "0"
+        },
+        "inventory-management.onl-availability": {
+          "read": "0"
+        },
+        "inventory-management.product-sourcing-rules-logs": {
+          "read": "0"
+        },
+        "inventory-management.product-sourcing-rules": {
+          "read": "0"
+        },
+        "inventory-management.slow-moving-sku": {
+          "read": "0"
+        },
+        "sinclair.contribution-dashboard-brand": {
+          "read": "0"
+        },
+        "sinclair.contribution-dashboard-category": {
+          "read": "0"
+        },
+        "sinclair.dashboard": {
+          "read": "0"
+        },
+        "sinclair.footfall": {
+          "read": "0"
+        },
+        "sinclair.heatmap": {
+          "read": "0"
+        },
+        "sinclair.nps-detail": {
+          "read": "0"
+        },
+        "sinclair.quick-register-conversion-detail": {
+          "read": "0"
+        },
+        "sinclair.quick-register-conversion-summary": {
+          "read": "0"
+        },
+        "sinclair.sssg-rules": {
+          "read": "0"
+        },
+        "soco.beauty-profil": {
+          "read": "0"
+        },
+        "soco.beauty-profile": {
+          "read": "0"
+        },
+        "soco.dashboard-widget": {
+          "read": "0"
+        },
+        "soco.freebies-order": {
+          "read": "0"
+        },
+        "soco.member-get-member": {
+          "read": "0"
+        },
+        "soco.product-hierarchy": {
+          "read": "0"
+        },
+        "soco.qr-barcode-usage": {
+          "read": "0"
+        },
+        "soco.review": {
+          "read": "0"
+        },
+        "soco.social-listening.brand": {
+          "read": "0"
+        },
+        "soco.social-listening.category": {
+          "read": "0"
+        },
+        "soco.social-listening.product": {
+          "read": "0"
+        },
+        "soco.soco-point-clique": {
+          "read": "0"
+        },
+        "soco.soco-point-summary": {
+          "read": "0"
+        },
+        "soco.user-info-registered": {
+          "read": "0"
+        },
+        "soco.user-shop-non-shop": {
+          "read": "0"
+        }
+      },
+      "country_code": [
+        {
+          "code": "id"
+        },
+        {
+          "code": "vn"
+        }
+      ]
+    },
+    "no-permission": {
+      "role_permission": {},
+      "country_code": [
+        {
+          "code": "id"
+        }
+      ]
+    }
+  }
+}

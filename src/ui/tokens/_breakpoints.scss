@@ -1,0 +1,21 @@
+// Breakpoint mixins (roadmap P1-TOK-01). Legacy switches layout at max-width 991px (= below laptop).
+@use 'sass:map';
+
+$breakpoints: (
+  tablet: 768px,
+  laptop: 992px,
+  desktop: 1280px,
+  wide: 1600px,
+);
+
+@mixin up($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin down($name) {
+  @media (max-width: map.get($breakpoints, $name) - 1px) {
+    @content;
+  }
+}

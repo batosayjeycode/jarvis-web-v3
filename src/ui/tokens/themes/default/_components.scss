@@ -1,0 +1,392 @@
+// Shared component classes (BEM, `jv-` prefix). Theme-agnostic: CSS custom properties only, so
+// every theme reuses this partial (see a non-default theme's _components.scss: one @forward).
+// Ported from legacy sass/components: button, form, panel, table, modal, dropdown, tabs, badge.
+// The Vue primitives in ui/primitives (P1-UI-*) render these classes.
+
+// ---- button (legacy .button + btn-* variants) ---------------------------------------------------
+.jv-button {
+  position: relative;
+  display: inline-flex;
+  gap: var(--jv-space-2);
+  align-items: center;
+  justify-content: center;
+  height: 35px;
+  padding: var(--jv-space-2) var(--jv-space-3);
+  border: 1px solid var(--jv-color-border-strong);
+  border-radius: var(--jv-radius-sm);
+  background: var(--jv-color-bg-surface);
+  color: var(--jv-color-text-control);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--jv-motion-fast),
+    border-color var(--jv-motion-fast);
+
+  &:hover {
+    border-color: var(--jv-color-action-hover-border);
+    background: var(--jv-color-action-hover);
+    color: var(--jv-color-text-inverse);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    border-color: var(--jv-color-text-disabled);
+    background: var(--jv-color-bg-muted);
+    box-shadow: var(--jv-shadow-inset-disabled);
+    color: var(--jv-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    border-color: var(--jv-color-action-primary);
+    background: var(--jv-color-action-primary);
+    color: var(--jv-color-text-inverse);
+
+    &:hover {
+      border-color: var(--jv-color-action-primary-hover);
+      background: var(--jv-color-action-primary-hover);
+    }
+  }
+
+  &--info {
+    border-color: var(--jv-color-action-info-hover);
+    background: var(--jv-color-action-info);
+    color: var(--jv-color-text-inverse);
+
+    &:hover {
+      border-color: var(--jv-color-action-info-hover);
+      background: var(--jv-color-action-info-hover);
+    }
+  }
+
+  &--success {
+    border-color: var(--jv-color-status-success-strong);
+    background: var(--jv-color-status-success);
+    color: var(--jv-color-on-fill-dark);
+
+    &:hover {
+      border-color: var(--jv-color-status-success-strong);
+      background: var(--jv-color-status-success-strong);
+      color: var(--jv-color-on-fill-dark);
+    }
+  }
+
+  &--warning {
+    border-color: var(--jv-color-status-warning-strong);
+    background: var(--jv-color-status-warning);
+    color: var(--jv-color-on-fill-dark);
+
+    &:hover {
+      border-color: var(--jv-color-status-warning-strong);
+      background: var(--jv-color-status-warning-strong);
+      color: var(--jv-color-on-fill-dark);
+    }
+  }
+
+  &--danger {
+    border-color: var(--jv-color-status-danger-strong);
+    background: var(--jv-color-status-danger);
+    color: var(--jv-color-text-inverse);
+
+    &:hover {
+      border-color: var(--jv-color-status-danger-strong);
+      background: var(--jv-color-status-danger-strong);
+    }
+  }
+
+  &--sm {
+    height: 28px;
+    padding: var(--jv-space-1) var(--jv-space-2);
+    font-size: var(--jv-font-size-sm);
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &--large {
+    min-width: 120px;
+    height: 44px;
+    font-size: var(--jv-font-size-h5);
+  }
+
+  &--ghost {
+    border-color: transparent;
+    background: transparent;
+    color: inherit;
+
+    &:hover {
+      border-color: transparent;
+      background: var(--jv-color-bg-row-hover);
+      color: inherit;
+    }
+  }
+}
+
+// ---- form controls (legacy .form-control) -------------------------------------------------------
+.jv-field {
+  display: grid;
+  gap: var(--jv-space-1);
+
+  &__label {
+    color: var(--jv-color-text-primary);
+    font-size: var(--jv-font-size-sm);
+  }
+
+  &__error {
+    color: var(--jv-color-text-danger);
+    font-size: var(--jv-font-size-sm);
+  }
+}
+
+.jv-input {
+  width: 100%;
+  padding: 9px var(--jv-space-3);
+  border: 1px solid var(--jv-color-border);
+  border-radius: var(--jv-radius-sm);
+  background: var(--jv-color-bg-surface);
+  color: var(--jv-color-text-control);
+
+  &:focus {
+    border-color: var(--jv-color-focus-ring);
+    background: var(--jv-color-bg-input-focus);
+    outline: 0;
+  }
+
+  // Legacy shows only a 1px border colour change; v3 adds a 1px ring (2px in total) so keyboard
+  // focus is visible on text fields and on button triggers (select, multi-select, date range).
+  &:focus-visible,
+  // Chromium moves focus into a date input's day/month/year segments, so the input itself never
+  // matches :focus-visible; give it the same ring whenever it has focus.
+  &[type='date']:focus {
+    box-shadow: 0 0 0 1px var(--jv-color-focus-ring);
+  }
+
+  &:disabled {
+    background: var(--jv-color-bg-muted);
+    color: var(--jv-color-text-disabled);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--jv-color-status-danger);
+  }
+}
+
+// ---- panel / card (legacy .panel, .box) ---------------------------------------------------------
+.jv-panel {
+  margin-bottom: 20px;
+  padding: var(--jv-space-1);
+  border: 1px solid var(--jv-color-border-subtle);
+  border-radius: var(--jv-radius-md);
+  background: var(--jv-color-bg-surface);
+  box-shadow: var(--jv-shadow-panel);
+
+  &__heading {
+    padding: var(--jv-space-3) var(--jv-space-4);
+    border-bottom: 1px solid var(--jv-color-border-subtle);
+    color: var(--jv-color-text-control);
+  }
+
+  &__body {
+    padding: var(--jv-space-3) var(--jv-space-4) 20px;
+  }
+
+  &__footer {
+    margin: 0 calc(var(--jv-space-1) * -1) calc(var(--jv-space-1) * -1);
+    padding: 10px 15px;
+    border-top: 1px solid var(--jv-color-border-subtle);
+    background: var(--jv-color-bg-subtle);
+  }
+}
+
+.jv-box {
+  padding: var(--jv-space-4);
+  border-radius: var(--jv-radius-lg);
+  background: var(--jv-color-bg-surface);
+  box-shadow: var(--jv-shadow-sm);
+}
+
+// ---- table (legacy .table) ----------------------------------------------------------------------
+.jv-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: var(--jv-space-2) var(--jv-space-3);
+    text-align: left;
+  }
+
+  th {
+    vertical-align: top;
+    color: var(--jv-color-text-strong);
+    font-weight: 600;
+  }
+
+  td {
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--jv-color-border-row);
+  }
+
+  tbody tr:nth-child(even) td {
+    background: var(--jv-color-bg-subtle);
+  }
+
+  tbody tr:hover td {
+    background: var(--jv-color-bg-row-hover);
+  }
+
+  .jv-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// ---- modal (legacy .modal-mask + .box) ----------------------------------------------------------
+.jv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--jv-z-modal);
+  display: grid;
+  place-items: start center;
+  padding-top: 72px;
+  background: var(--jv-color-bg-overlay);
+
+  &__dialog {
+    width: min(100% - 2rem, var(--jv-modal-width, 400px));
+    padding: var(--jv-space-5);
+    border-radius: var(--jv-radius-lg);
+    background: var(--jv-color-bg-surface);
+    box-shadow: var(--jv-shadow-sm);
+  }
+
+  &__title {
+    margin: 0 0 var(--jv-space-2);
+    color: var(--jv-color-text-strong);
+    font-size: var(--jv-font-size-h5);
+  }
+}
+
+// ---- dropdown menu (legacy .ava-hover-wrp, dropdown) --------------------------------------------
+.jv-menu {
+  position: absolute;
+  z-index: var(--jv-z-dropdown);
+  display: grid;
+  min-width: max-content;
+  margin: 0;
+  padding: var(--jv-space-2);
+  border-radius: var(--jv-radius-lg);
+  background: var(--jv-color-bg-surface);
+  box-shadow: var(--jv-shadow-sm);
+  list-style: none;
+
+  &__item {
+    display: flex;
+    gap: var(--jv-space-2);
+    align-items: center;
+    width: 100%;
+    padding: var(--jv-space-2) var(--jv-space-3);
+    border: 0;
+    border-radius: var(--jv-radius-sm);
+    background: none;
+    color: var(--jv-color-text-strong);
+    text-align: left;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-current='true'] {
+      background: var(--jv-color-bg-row-hover);
+      text-decoration: none;
+    }
+  }
+}
+
+// ---- tabs (legacy .nav-tabs) --------------------------------------------------------------------
+.jv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__tab {
+    padding: 15px 20px;
+    border: 1px solid transparent;
+    border-radius: 3px 3px 0 0;
+    background: none;
+    color: var(--jv-color-tab-inactive);
+    font-size: var(--jv-font-size-sm);
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &[aria-selected='true'] {
+      border-color: var(--jv-color-border-subtle);
+      border-bottom-color: var(--jv-color-bg-surface);
+      background: var(--jv-color-bg-surface);
+      color: var(--jv-color-text-primary);
+    }
+  }
+}
+
+// ---- badge ------------------------------------------------------------------------------------
+.jv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--jv-space-2);
+  border-radius: 10px;
+  background: var(--jv-color-bg-muted);
+  color: var(--jv-color-text-strong);
+  font-size: var(--jv-font-size-sm);
+
+  &--success {
+    background: var(--jv-color-status-success);
+    color: var(--jv-color-on-fill-dark);
+  }
+
+  &--warning {
+    background: var(--jv-color-status-warning);
+    color: var(--jv-color-on-fill-dark);
+  }
+
+  &--danger {
+    background: var(--jv-color-status-danger);
+    color: var(--jv-color-text-inverse);
+  }
+}
+
+// ---- loading / empty / error ------------------------------------------------------------------
+.jv-skeleton {
+  border-radius: var(--jv-radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--jv-color-bg-muted) 25%,
+    var(--jv-color-bg-subtle) 50%,
+    var(--jv-color-bg-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: jv-shimmer 1.2s linear infinite;
+}
+
+@keyframes jv-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.jv-state {
+  display: grid;
+  gap: var(--jv-space-2);
+  justify-items: center;
+  padding: var(--jv-space-6) var(--jv-space-4);
+  color: var(--jv-color-text-muted);
+  text-align: center;
+
+  &__title {
+    margin: 0;
+    color: var(--jv-color-text-strong);
+    font-size: var(--jv-font-size-h5);
+  }
+}

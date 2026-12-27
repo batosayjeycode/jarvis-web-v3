@@ -1,0 +1,156 @@
+// Default theme — Sass source values (build time only). Components never read these: they use
+// the CSS custom properties emitted by _colors.scss / _typography.scss.
+//
+// Values come from the legacy app (frontend/src/sass, view/dashboard.vue, component/bradcrumb.vue).
+// Where a legacy text colour fails WCAG AA, the nearest same-hue shade that passes is used and the
+// legacy value is noted next to it ("legacy: …"); see ../../README.md → Differences from legacy.
+
+// ---- surfaces ---------------------------------------------------------------------------------
+$color-bg-app: #f0f0f0; // .content-router-dashboard
+$color-bg-surface: #ffffff; // .panel, .box, header
+$color-bg-subtle: #fcfdfe; // even table rows, .panel__footer
+$color-bg-muted: #f2f2f2; // disabled controls
+$color-bg-page-bar: #e4e6e7; // breadcrumb bar
+$color-bg-row-hover: #e5f2ff; // tr:hover
+$color-bg-input-focus: #fefbe2; // .form-control:focus
+$color-highlight: #ffff00; // mark (legacy `mark { background: #ff0 }`): search matches in results
+$color-bg-overlay: rgba(0, 0, 0, 0.5); // .modal-mask
+
+// ---- text ---------------------------------------------------------------------------------------
+$color-text-primary: #495b62; // body
+$color-text-strong: #21292c; // headings
+$color-text-control: #555555; // .button, inputs
+$color-text-muted: #666666; // legacy: #979797 (2.9:1); passes on white, page grey and page bar
+$color-text-disabled: #999999; // disabled controls (exempt from contrast rules)
+$color-text-inverse: #ffffff;
+$color-text-success: #4a7525; // success text/icons (the legacy green fill is 2.3:1 on white)
+$color-text-warning: #85602b; // warning text/icons (the legacy amber fill is 1.9:1)
+$color-text-info: #0075a1; // info text/icons (the info fill fails on the grey page)
+$color-text-danger: #b8423e; // error text on light tints (legacy: red)
+$color-text-link: #0075a1; // legacy: #00aff0 (2.5:1); passes on surface and app background
+
+// ---- borders ------------------------------------------------------------------------------------
+$color-border: #e5e5e5; // .form-control (1.3:1: legacy kept, see README)
+$color-border-strong: #cccccc; // .button
+$color-border-subtle: #eeeeee; // .panel__heading
+$color-border-row: #eaedef; // tbody tr
+$color-focus-ring: #008abd; // legacy hover/focus border (3.9:1)
+
+// ---- actions (legacy button variants) -----------------------------------------------------------
+$color-action-primary: #5d598d; // .btn-primary / .btn-purple
+$color-action-primary-hover: #4a4771;
+$color-action-info: #2879c5; // .btn-info, legacy: #3091ec (3.3:1 with white)
+$color-action-info-hover: #22679f;
+$color-action-hover: #007fae; // generic .button:hover, legacy: #00aff0 (2.5:1 with white)
+$color-action-hover-border: #008abd;
+
+// ---- status -------------------------------------------------------------------------------------
+$color-success: #93cd60; // fill; text on it is dark (white was 2.3:1)
+$color-success-strong: #79bd3c;
+$color-danger: #c94d49; // legacy: #d9534f (4.0:1 with white)
+$color-danger-strong: #b8423e;
+$color-bg-danger-subtle: #fff0f0; // legacy .error-list-old
+$color-warning: #f0ad4e; // fill; text on it is dark (white was 1.9:1)
+$color-warning-strong: #eea236;
+$color-info: #2879c5;
+$color-on-fill-dark: #21292c; // text on success/warning fills
+
+// ---- navigation (sidebar, brand) ----------------------------------------------------------------
+$color-nav-bg: #22262e; // $colorprimmary
+$color-nav-bg-hover: #383e4b; // lighten($colorprimmary, 10%)
+$color-nav-brand-bg: #1f2229; // a.nav-brand
+$color-nav-icon-bg: #1a1d23; // i.icon-menu
+$color-nav-text: #8890a0;
+$color-nav-text-active: #a3a9b5; // legacy kept #8890a0 on the hover bg (3.3:1)
+
+// ---- page bar (breadcrumbs) ---------------------------------------------------------------------
+$color-crumb: #65676b; // legacy: #7b7d82 (3.3:1)
+$color-crumb-current: #006da4; // legacy: #0090d9 (2.8:1)
+$color-tab-inactive: #626c70; // legacy: rgba(73, 91, 98, 0.7) ≈ #7f8c91 (2.9:1)
+
+// ---- toast (vue-toasted default look) -----------------------------------------------------------
+$color-toast-bg: #353535;
+
+// ---- typography ---------------------------------------------------------------------------------
+// Font policy: only free-licence families. Legacy body text is Roboto (Apache-2.0, Google Fonts),
+// named here and used only if the device has it; nothing is embedded. Montserrat (legacy headings,
+// tabs, breadcrumbs) waits for ADR-008, so those use the base stack. No commercial families.
+$font-family-base:
+  Roboto,
+  system-ui,
+  -apple-system,
+  'Noto Sans',
+  sans-serif;
+$font-size-base: 14px; // 0.875em of 16px
+$font-size-sm: 12px;
+$font-size-xs: 11px; // breadcrumbs
+$line-height-base: 1.45;
+$letter-spacing-base: 0.01em;
+$font-size-h5: 18px;
+$font-size-h4: 22px;
+$font-size-h3: 27px;
+$font-size-h2: 31px;
+$font-size-h1: 44px;
+
+// ---- spacing (4 px base), radius, elevation ----------------------------------------------------
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+
+$radius-sm: 2px; // controls
+$radius-md: 4px; // panels
+$radius-lg: 6px; // boxes, popovers
+
+$shadow-sm:
+  0 1px 3px rgba(0, 0, 0, 0.12),
+  0 1px 2px rgba(0, 0, 0, 0.24); // b_sh_def
+$shadow-panel: rgba(0, 0, 0, 0.1) 0 2px 0; // .panel
+$shadow-inset-disabled: #e6e6e6 0 -2px 0 inset;
+
+// ---- heat bands (Contribution Dashboard: distance from the Grand Total) -------------------------
+// Legacy hues kept. Text (and two backgrounds) adjusted for AA: legacy #656565 on the light bands and
+// white on #6ba84f / #d5654e were 2.7–4.0:1.
+$heat: (
+  'up-1': (
+    #c6debb,
+    #21292c,
+  ),
+  'up-2': (
+    #8dbc78,
+    #21292c,
+  ),
+  'up-3': (
+    #6ba84f,
+    #21292c,
+  ),
+  // legacy text white (2.9:1)
+  'up-4': (
+    #37761d,
+    #ffffff,
+  ),
+  'down-1': (
+    #faeeeb,
+    #656565,
+  ),
+  'down-2': (
+    #eab3a7,
+    #21292c,
+  ),
+  'down-3': (
+    #db7660,
+    #21292c,
+  ),
+  // legacy #d5654e with white (3.6:1)
+  'down-4': (
+    #cc4a2f,
+    #ffffff,
+  ), // legacy #ce4b2f (4.497:1)
+);
+
+// ---- layout -------------------------------------------------------------------------------------
+$header-height: 70px;
+$header-height-compact: 48px;
+$sidebar-width: 250px;

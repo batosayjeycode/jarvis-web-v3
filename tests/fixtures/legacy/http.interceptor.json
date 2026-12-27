@@ -1,0 +1,537 @@
+{
+  "source": [
+    "src/util/interceptor.js",
+    "src/appConfig.js:104-130",
+    "src/util/axios-retry.js",
+    "src/constant/default_cosntant.js"
+  ],
+  "constants": {
+    "MAX_TIMEOUT": 600000,
+    "MAX_TIMEOUT_CSV": 420000,
+    "QUERY_RETRY_ACTION": "has-retry-action-error",
+    "withCredentials": true
+  },
+  "requestContext": {
+    "token": "fixture-token",
+    "activeCountry": "vn",
+    "routeFullPath": "/current?section=s"
+  },
+  "request": [
+    {
+      "case": "GET with params",
+      "input": {
+        "method": "get",
+        "url": "https://api.jarvis.test/v2/sales",
+        "params": {
+          "a": 1
+        }
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "get",
+        "url": "https://api.jarvis.test/v2/sales",
+        "params": {
+          "a": 1,
+          "country_code": "vn"
+        },
+        "timeout": 600000,
+        "data": {
+          "$undefined": true
+        }
+      },
+      "cancelable": true,
+      "trackedForRoute": [
+        "/current?section=s"
+      ],
+      "events": []
+    },
+    {
+      "case": "GET skipCancellation",
+      "input": {
+        "method": "get",
+        "url": "https://api.jarvis.test/auth/me",
+        "skipCancellation": true
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "get",
+        "url": "https://api.jarvis.test/auth/me",
+        "skipCancellation": true,
+        "params": {
+          "country_code": "vn"
+        },
+        "timeout": 600000,
+        "data": {
+          "$undefined": true
+        }
+      },
+      "cancelable": false,
+      "trackedForRoute": [],
+      "events": []
+    },
+    {
+      "case": "GET url already has country_code",
+      "input": {
+        "method": "get",
+        "url": "https://api.jarvis.test/v2/sales?country_code=id&x=1"
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "get",
+        "url": "https://api.jarvis.test/v2/sales?country_code=id&x=1",
+        "timeout": 600000,
+        "data": {
+          "$undefined": true
+        }
+      },
+      "cancelable": true,
+      "trackedForRoute": [
+        "/current?section=s"
+      ],
+      "events": []
+    },
+    {
+      "case": "GET CSV export url",
+      "input": {
+        "method": "get",
+        "url": "https://api.jarvis.test/v2/sales?x=1&is_export_csv=1&has-retry-action-error=onDownloadCsv"
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "get",
+        "url": "https://api.jarvis.test/v2/sales?x=1&is_export_csv=1&has-retry-action-error=onDownloadCsv",
+        "params": {
+          "country_code": "vn"
+        },
+        "timeout": 420000,
+        "data": {
+          "$undefined": true
+        }
+      },
+      "cancelable": true,
+      "trackedForRoute": [
+        "/current?section=s"
+      ],
+      "events": []
+    },
+    {
+      "case": "GET Excel export url",
+      "input": {
+        "method": "get",
+        "url": "https://api.jarvis.test/v2/sales?x=1&is_export_excel=1"
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "get",
+        "url": "https://api.jarvis.test/v2/sales?x=1&is_export_excel=1",
+        "params": {
+          "country_code": "vn"
+        },
+        "timeout": 600000,
+        "data": {
+          "$undefined": true
+        }
+      },
+      "cancelable": true,
+      "trackedForRoute": [
+        "/current?section=s"
+      ],
+      "events": []
+    },
+    {
+      "case": "GET S3 presigned",
+      "input": {
+        "method": "get",
+        "url": "https://bucket.s3.amazonaws.com/f.csv?X-Amz-Signature=abc"
+      },
+      "output": {
+        "headers": {},
+        "method": "get",
+        "url": "https://bucket.s3.amazonaws.com/f.csv?X-Amz-Signature=abc",
+        "timeout": 600000,
+        "data": {
+          "$undefined": true
+        }
+      },
+      "cancelable": false,
+      "trackedForRoute": [],
+      "events": []
+    },
+    {
+      "case": "GET S3 with export flag",
+      "input": {
+        "method": "get",
+        "url": "https://bucket.s3.amazonaws.com/f.csv?a=1&is_export_csv=1"
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "get",
+        "url": "https://bucket.s3.amazonaws.com/f.csv?a=1&is_export_csv=1",
+        "timeout": 420000,
+        "data": {
+          "$undefined": true
+        }
+      },
+      "cancelable": false,
+      "trackedForRoute": [],
+      "events": []
+    },
+    {
+      "case": "GET explicit timeout",
+      "input": {
+        "method": "get",
+        "url": "https://api.jarvis.test/v2/x",
+        "timeout": 1234
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "get",
+        "url": "https://api.jarvis.test/v2/x",
+        "timeout": 1234,
+        "params": {
+          "country_code": "vn"
+        },
+        "data": {
+          "$undefined": true
+        }
+      },
+      "cancelable": true,
+      "trackedForRoute": [
+        "/current?section=s"
+      ],
+      "events": []
+    },
+    {
+      "case": "POST with body",
+      "input": {
+        "method": "post",
+        "url": "https://api.jarvis.test/v2/x",
+        "data": {
+          "a": 1
+        }
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "post",
+        "url": "https://api.jarvis.test/v2/x",
+        "data": {
+          "a": 1,
+          "url_track": "https://jarvis.example.test/current?section=s",
+          "country_code": "vn"
+        },
+        "params": {
+          "country_code": "vn"
+        },
+        "timeout": 600000
+      },
+      "cancelable": false,
+      "trackedForRoute": [],
+      "events": []
+    },
+    {
+      "case": "POST body has country_code",
+      "input": {
+        "method": "post",
+        "url": "https://api.jarvis.test/v2/x",
+        "data": {
+          "a": 1,
+          "country_code": "id"
+        }
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "post",
+        "url": "https://api.jarvis.test/v2/x",
+        "data": {
+          "a": 1,
+          "country_code": "id",
+          "url_track": "https://jarvis.example.test/current?section=s"
+        },
+        "params": {
+          "country_code": "vn"
+        },
+        "timeout": 600000
+      },
+      "cancelable": false,
+      "trackedForRoute": [],
+      "events": []
+    },
+    {
+      "case": "POST without body",
+      "input": {
+        "method": "post",
+        "url": "https://api.jarvis.test/v2/x"
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "post",
+        "url": "https://api.jarvis.test/v2/x",
+        "params": {
+          "country_code": "vn"
+        },
+        "timeout": 600000,
+        "data": {
+          "$undefined": true
+        }
+      },
+      "cancelable": false,
+      "trackedForRoute": [],
+      "events": []
+    },
+    {
+      "case": "PUT with body",
+      "input": {
+        "method": "put",
+        "url": "https://api.jarvis.test/v2/x/1",
+        "data": {
+          "a": 1
+        }
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "put",
+        "url": "https://api.jarvis.test/v2/x/1",
+        "data": {
+          "a": 1,
+          "country_code": "vn"
+        },
+        "params": {
+          "country_code": "vn"
+        },
+        "timeout": 600000
+      },
+      "cancelable": false,
+      "trackedForRoute": [],
+      "events": []
+    },
+    {
+      "case": "PATCH non-plain body",
+      "input": {
+        "method": "patch",
+        "url": "https://api.jarvis.test/v2/x/1",
+        "data": {
+          "field": "v"
+        }
+      },
+      "output": {
+        "headers": {
+          "Authorization": "Bearer fixture-token"
+        },
+        "method": "patch",
+        "url": "https://api.jarvis.test/v2/x/1",
+        "data": "[FormDataLike] {\"field\":\"v\"}",
+        "params": {
+          "country_code": "vn"
+        },
+        "timeout": 600000
+      },
+      "cancelable": false,
+      "trackedForRoute": [],
+      "events": []
+    },
+    {
+      "case": "S3 PUT upload",
+      "input": {
+        "method": "put",
+        "url": "https://bucket.s3.amazonaws.com/up?X-Amz-Signature=abc",
+        "data": "binary"
+      },
+      "output": {
+        "headers": {},
+        "method": "put",
+        "url": "https://bucket.s3.amazonaws.com/up?X-Amz-Signature=abc",
+        "data": "binary",
+        "timeout": 600000
+      },
+      "cancelable": false,
+      "trackedForRoute": [],
+      "events": []
+    },
+    {
+      "case": "GET without token",
+      "headers": {}
+    }
+  ],
+  "responseError": [
+    {
+      "case": "401",
+      "rejected": true,
+      "modalReqTimeout": false,
+      "methodReqTimeout": "",
+      "events": [
+        {
+          "event": "store.commit",
+          "type": "loggedin",
+          "payload": false
+        }
+      ]
+    },
+    {
+      "case": "403 with data.message",
+      "rejected": true,
+      "modalReqTimeout": false,
+      "methodReqTimeout": "",
+      "events": [
+        {
+          "event": "toast.error",
+          "message": "Forbidden for you"
+        }
+      ]
+    },
+    {
+      "case": "404 with data.data.message",
+      "rejected": true,
+      "modalReqTimeout": false,
+      "methodReqTimeout": "",
+      "events": [
+        {
+          "event": "toast.error",
+          "message": "Not here"
+        }
+      ]
+    },
+    {
+      "case": "422 Import has failed message suppressed",
+      "rejected": true,
+      "modalReqTimeout": false,
+      "methodReqTimeout": {
+        "$undefined": true
+      },
+      "events": []
+    },
+    {
+      "case": "408 with retry action",
+      "rejected": true,
+      "modalReqTimeout": true,
+      "methodReqTimeout": "onDownloadCsv",
+      "events": []
+    },
+    {
+      "case": "500 without retry action",
+      "rejected": true,
+      "modalReqTimeout": false,
+      "methodReqTimeout": {
+        "$undefined": true
+      },
+      "events": []
+    },
+    {
+      "case": "504 with retry action and message",
+      "rejected": true,
+      "modalReqTimeout": true,
+      "methodReqTimeout": "getData",
+      "events": [
+        {
+          "event": "toast.error",
+          "message": "Gateway Timeout"
+        }
+      ]
+    },
+    {
+      "case": "timeout (no response)",
+      "rejected": true,
+      "modalReqTimeout": false,
+      "methodReqTimeout": {
+        "$undefined": true
+      },
+      "events": []
+    },
+    {
+      "case": "network error while offline",
+      "rejected": true,
+      "modalReqTimeout": false,
+      "methodReqTimeout": {
+        "$undefined": true
+      },
+      "events": [
+        {
+          "event": "toast.error",
+          "message": "Please check your internet connection."
+        }
+      ]
+    },
+    {
+      "case": "network error while online",
+      "rejected": true,
+      "modalReqTimeout": false,
+      "methodReqTimeout": {
+        "$undefined": true
+      },
+      "events": []
+    }
+  ],
+  "cancelOnRouteChange": {
+    "trackedBefore": 1,
+    "events": [
+      {
+        "event": "request.cancelled"
+      }
+    ]
+  },
+  "retry": {
+    "configuredRetries": 0,
+    "retryConditionCases": [
+      {
+        "status": 500,
+        "url": "https://api.jarvis.test/v2/x",
+        "retryCondition": true
+      },
+      {
+        "status": 504,
+        "url": "https://api.jarvis.test/v2/x",
+        "retryCondition": true
+      },
+      {
+        "status": 408,
+        "url": "https://api.jarvis.test/v2/x",
+        "retryCondition": true
+      },
+      {
+        "status": 404,
+        "url": "https://api.jarvis.test/v2/x",
+        "retryCondition": false
+      },
+      {
+        "status": 504,
+        "url": "https://api.jarvis.test/auth/me",
+        "retryCondition": false
+      },
+      {
+        "status": 504,
+        "url": "https://sso-broker.jarvis.test/attach",
+        "retryCondition": false
+      },
+      {
+        "status": 504,
+        "url": "https://api.jarvis.test/v2/x?has-retry-action-error=getData",
+        "retryCondition": false
+      }
+    ],
+    "effectOn504Get": {
+      "outcome": "rejected",
+      "reissuedRequests": 0
+    }
+  }
+}

@@ -1,0 +1,651 @@
+{
+  "generatedFrom": "legacy contribution-dashboard.vue + lodash 4.17.21 + Papa 5.0.2",
+  "cases": {
+    "category": {
+      "response": {
+        "data": [
+          {
+            "store_name": "Sociolla Kota Kasablanka",
+            "store_alias": "KOKAS",
+            "store_size": "120",
+            "Skin_Care": "40.00%",
+            "Make_Up": "20.00%",
+            "Body_Care": "0.00%"
+          },
+          {
+            "store_name": "Sociolla Pondok Indah",
+            "store_alias": "PIM",
+            "store_size": "95",
+            "Skin_Care": "22.00%",
+            "Make_Up": "35.50%",
+            "Body_Care": "5.00%"
+          },
+          {
+            "store_name": "Sociolla Bandung",
+            "store_alias": "BDG",
+            "store_size": "80",
+            "Skin_Care": "30.00%",
+            "Make_Up": "9.00%"
+          },
+          {
+            "store_name": "Sociolla Medan",
+            "store_alias": "MDN",
+            "store_size": "",
+            "Skin_Care": "33.00%",
+            "Make_Up": "13.00%",
+            "Body_Care": "2.00%"
+          },
+          {
+            "store_name": "Sociolla Bali",
+            "store_alias": "BALI",
+            "store_size": "60",
+            "Skin_Care": "61.00%",
+            "Make_Up": "1.00%",
+            "Body_Care": "10.00%"
+          }
+        ],
+        "grandtotal": [
+          {
+            "Skin_Care": "30.00%"
+          },
+          {
+            "Make_Up": "18.00%"
+          },
+          {
+            "Body_Care": "0.00%"
+          }
+        ]
+      },
+      "columns": [
+        {
+          "key": "store_name",
+          "head": "Store Name"
+        },
+        {
+          "key": "store_alias",
+          "head": "Store Alias"
+        },
+        {
+          "key": "store_size",
+          "head": "Size"
+        },
+        {
+          "key": "Skin_Care",
+          "head": "Skin Care"
+        },
+        {
+          "key": "Make_Up",
+          "head": "Make Up"
+        },
+        {
+          "key": "Body_Care",
+          "head": "Body Care"
+        }
+      ],
+      "rows": [
+        {
+          "store_name": {
+            "value": "Sociolla Kota Kasablanka",
+            "color": null
+          },
+          "store_alias": {
+            "value": "KOKAS",
+            "color": null
+          },
+          "store_size": {
+            "value": "120",
+            "color": null
+          },
+          "Skin_Care": {
+            "value": "40.00%",
+            "color": "lightGreen"
+          },
+          "Make_Up": {
+            "value": "20.00%",
+            "color": "veryLightGreen"
+          },
+          "Body_Care": {
+            "value": "0.00%",
+            "color": null
+          }
+        },
+        {
+          "store_name": {
+            "value": "Sociolla Pondok Indah",
+            "color": null
+          },
+          "store_alias": {
+            "value": "PIM",
+            "color": null
+          },
+          "store_size": {
+            "value": "95",
+            "color": null
+          },
+          "Skin_Care": {
+            "value": "22.00%",
+            "color": "veryLightRed"
+          },
+          "Make_Up": {
+            "value": "35.50%",
+            "color": "mediumGreen"
+          },
+          "Body_Care": {
+            "value": "5.00%",
+            "color": "darkGreen"
+          }
+        },
+        {
+          "store_name": {
+            "value": "Sociolla Bandung",
+            "color": null
+          },
+          "store_alias": {
+            "value": "BDG",
+            "color": null
+          },
+          "store_size": {
+            "value": "80",
+            "color": null
+          },
+          "Skin_Care": {
+            "value": "30.00%",
+            "color": null
+          },
+          "Make_Up": {
+            "value": "9.00%",
+            "color": "mediumRed"
+          },
+          "Body_Care": {
+            "value": null,
+            "color": null
+          }
+        },
+        {
+          "store_name": {
+            "value": "Sociolla Medan",
+            "color": null
+          },
+          "store_alias": {
+            "value": "MDN",
+            "color": null
+          },
+          "store_size": {
+            "value": "",
+            "color": null
+          },
+          "Skin_Care": {
+            "value": "33.00%",
+            "color": "veryLightGreen"
+          },
+          "Make_Up": {
+            "value": "13.00%",
+            "color": "veryLightRed"
+          },
+          "Body_Care": {
+            "value": "2.00%",
+            "color": "darkGreen"
+          }
+        },
+        {
+          "store_name": {
+            "value": "Sociolla Bali",
+            "color": null
+          },
+          "store_alias": {
+            "value": "BALI",
+            "color": null
+          },
+          "store_size": {
+            "value": "60",
+            "color": null
+          },
+          "Skin_Care": {
+            "value": "61.00%",
+            "color": "darkGreen"
+          },
+          "Make_Up": {
+            "value": "1.00%",
+            "color": "mediumRed"
+          },
+          "Body_Care": {
+            "value": "10.00%",
+            "color": "darkGreen"
+          }
+        },
+        {
+          "store_name": {
+            "value": "Grand Total",
+            "color": null
+          },
+          "store_alias": {
+            "value": "",
+            "color": null
+          },
+          "store_size": {
+            "value": "",
+            "color": null
+          },
+          "Skin_Care": {
+            "value": "30.00%",
+            "color": null
+          },
+          "Make_Up": {
+            "value": "18.00%",
+            "color": null
+          },
+          "Body_Care": {
+            "value": "0.00%",
+            "color": null
+          }
+        }
+      ],
+      "sorts": {
+        "store_name:asc": [
+          "BALI",
+          "BDG",
+          "KOKAS",
+          "MDN",
+          "PIM",
+          "Grand Total"
+        ],
+        "store_name:desc": [
+          "PIM",
+          "MDN",
+          "KOKAS",
+          "BDG",
+          "BALI",
+          "Grand Total"
+        ],
+        "store_alias:asc": [
+          "BALI",
+          "BDG",
+          "KOKAS",
+          "MDN",
+          "PIM",
+          "Grand Total"
+        ],
+        "store_alias:desc": [
+          "PIM",
+          "MDN",
+          "KOKAS",
+          "BDG",
+          "BALI",
+          "Grand Total"
+        ],
+        "store_size:asc": [
+          "BALI",
+          "BDG",
+          "PIM",
+          "KOKAS",
+          "MDN",
+          "Grand Total"
+        ],
+        "store_size:desc": [
+          "KOKAS",
+          "PIM",
+          "BDG",
+          "BALI",
+          "MDN",
+          "Grand Total"
+        ],
+        "Skin_Care:asc": [
+          "PIM",
+          "BDG",
+          "MDN",
+          "KOKAS",
+          "BALI",
+          "Grand Total"
+        ],
+        "Skin_Care:desc": [
+          "BALI",
+          "KOKAS",
+          "MDN",
+          "BDG",
+          "PIM",
+          "Grand Total"
+        ],
+        "Make_Up:asc": [
+          "BALI",
+          "BDG",
+          "MDN",
+          "KOKAS",
+          "PIM",
+          "Grand Total"
+        ],
+        "Make_Up:desc": [
+          "PIM",
+          "KOKAS",
+          "MDN",
+          "BDG",
+          "BALI",
+          "Grand Total"
+        ],
+        "Body_Care:asc": [
+          "KOKAS",
+          "MDN",
+          "PIM",
+          "BALI",
+          "BDG",
+          "Grand Total"
+        ],
+        "Body_Care:desc": [
+          "BALI",
+          "PIM",
+          "MDN",
+          "KOKAS",
+          "BDG",
+          "Grand Total"
+        ]
+      },
+      "csv": "Store Name,Store Alias,Size,Skin Care,Make Up,Body Care\r\nSociolla Kota Kasablanka,KOKAS,120,40.00%,20.00%,0.00%\r\nSociolla Pondok Indah,PIM,95,22.00%,35.50%,5.00%\r\nSociolla Bandung,BDG,80,30.00%,9.00%,\r\nSociolla Medan,MDN,,33.00%,13.00%,2.00%\r\nSociolla Bali,BALI,60,61.00%,1.00%,10.00%\r\nGrand Total,,,30.00%,18.00%,0.00%",
+      "csvSortedBySecondColumnDesc": "Store Name,Store Alias,Size,Skin Care,Make Up,Body Care\r\nSociolla Bali,BALI,60,61.00%,1.00%,10.00%\r\nSociolla Kota Kasablanka,KOKAS,120,40.00%,20.00%,0.00%\r\nSociolla Medan,MDN,,33.00%,13.00%,2.00%\r\nSociolla Bandung,BDG,80,30.00%,9.00%,\r\nSociolla Pondok Indah,PIM,95,22.00%,35.50%,5.00%\r\nGrand Total,,,30.00%,18.00%,0.00%"
+    },
+    "brand": {
+      "response": {
+        "data": [
+          {
+            "store_name": "Sociolla HCM",
+            "store_alias": "HCM1",
+            "store_size": "70",
+            "L'Oréal_Paris": "12.34%",
+            "Cỏ_Mềm": "8.00%",
+            "SK-II": "3.10%",
+            "3CE": "2.00%",
+            "innisfree": "1.50%"
+          },
+          {
+            "store_name": "Sociolla Hanoi",
+            "store_alias": "HN1",
+            "store_size": "65",
+            "L'Oréal_Paris": "9.00%",
+            "Cỏ_Mềm": "16.00%",
+            "SK-II": "0.00%",
+            "3CE": "4.10%",
+            "innisfree": "0.75%"
+          }
+        ],
+        "grandtotal": [
+          {
+            "L'Oréal_Paris": "10.00%"
+          },
+          {
+            "Cỏ_Mềm": "8.00%"
+          },
+          {
+            "SK-II": "2.00%"
+          },
+          {
+            "3CE": "3.00%"
+          },
+          {
+            "innisfree": "1.00%"
+          }
+        ]
+      },
+      "columns": [
+        {
+          "key": "store_name",
+          "head": "Store Name"
+        },
+        {
+          "key": "store_alias",
+          "head": "Store Alias"
+        },
+        {
+          "key": "store_size",
+          "head": "Size"
+        },
+        {
+          "key": "L'Oréal_Paris",
+          "head": "L Oreal Paris"
+        },
+        {
+          "key": "Cỏ_Mềm",
+          "head": "Cỏ Mềm"
+        },
+        {
+          "key": "SK-II",
+          "head": "SK II"
+        },
+        {
+          "key": "3CE",
+          "head": "3 CE"
+        },
+        {
+          "key": "innisfree",
+          "head": "Innisfree"
+        }
+      ],
+      "rows": [
+        {
+          "store_name": {
+            "value": "Sociolla HCM",
+            "color": null
+          },
+          "store_alias": {
+            "value": "HCM1",
+            "color": null
+          },
+          "store_size": {
+            "value": "70",
+            "color": null
+          },
+          "L'Oréal_Paris": {
+            "value": "12.34%",
+            "color": "veryLightGreen"
+          },
+          "Cỏ_Mềm": {
+            "value": "8.00%",
+            "color": null
+          },
+          "SK-II": {
+            "value": "3.10%",
+            "color": "mediumGreen"
+          },
+          "3CE": {
+            "value": "2.00%",
+            "color": "lightRed"
+          },
+          "innisfree": {
+            "value": "1.50%",
+            "color": "mediumGreen"
+          }
+        },
+        {
+          "store_name": {
+            "value": "Sociolla Hanoi",
+            "color": null
+          },
+          "store_alias": {
+            "value": "HN1",
+            "color": null
+          },
+          "store_size": {
+            "value": "65",
+            "color": null
+          },
+          "L'Oréal_Paris": {
+            "value": "9.00%",
+            "color": "veryLightRed"
+          },
+          "Cỏ_Mềm": {
+            "value": "16.00%",
+            "color": "darkGreen"
+          },
+          "SK-II": {
+            "value": "0.00%",
+            "color": "darkRed"
+          },
+          "3CE": {
+            "value": "4.10%",
+            "color": "lightGreen"
+          },
+          "innisfree": {
+            "value": "0.75%",
+            "color": "veryLightRed"
+          }
+        },
+        {
+          "store_name": {
+            "value": "Grand Total",
+            "color": null
+          },
+          "store_alias": {
+            "value": "",
+            "color": null
+          },
+          "store_size": {
+            "value": "",
+            "color": null
+          },
+          "L'Oréal_Paris": {
+            "value": "10.00%",
+            "color": null
+          },
+          "Cỏ_Mềm": {
+            "value": "8.00%",
+            "color": null
+          },
+          "SK-II": {
+            "value": "2.00%",
+            "color": null
+          },
+          "3CE": {
+            "value": "3.00%",
+            "color": null
+          },
+          "innisfree": {
+            "value": "1.00%",
+            "color": null
+          }
+        }
+      ],
+      "sorts": {
+        "store_name:asc": [
+          "HN1",
+          "HCM1",
+          "Grand Total"
+        ],
+        "store_name:desc": [
+          "HCM1",
+          "HN1",
+          "Grand Total"
+        ],
+        "store_alias:asc": [
+          "HCM1",
+          "HN1",
+          "Grand Total"
+        ],
+        "store_alias:desc": [
+          "HN1",
+          "HCM1",
+          "Grand Total"
+        ],
+        "store_size:asc": [
+          "HN1",
+          "HCM1",
+          "Grand Total"
+        ],
+        "store_size:desc": [
+          "HCM1",
+          "HN1",
+          "Grand Total"
+        ],
+        "L'Oréal_Paris:asc": [
+          "HN1",
+          "HCM1",
+          "Grand Total"
+        ],
+        "L'Oréal_Paris:desc": [
+          "HCM1",
+          "HN1",
+          "Grand Total"
+        ],
+        "Cỏ_Mềm:asc": [
+          "HCM1",
+          "HN1",
+          "Grand Total"
+        ],
+        "Cỏ_Mềm:desc": [
+          "HN1",
+          "HCM1",
+          "Grand Total"
+        ],
+        "SK-II:asc": [
+          "HN1",
+          "HCM1",
+          "Grand Total"
+        ],
+        "SK-II:desc": [
+          "HCM1",
+          "HN1",
+          "Grand Total"
+        ],
+        "3CE:asc": [
+          "HCM1",
+          "HN1",
+          "Grand Total"
+        ],
+        "3CE:desc": [
+          "HN1",
+          "HCM1",
+          "Grand Total"
+        ],
+        "innisfree:asc": [
+          "HN1",
+          "HCM1",
+          "Grand Total"
+        ],
+        "innisfree:desc": [
+          "HCM1",
+          "HN1",
+          "Grand Total"
+        ]
+      },
+      "csv": "Store Name,Store Alias,Size,L Oreal Paris,Cỏ Mềm,SK II,3 CE,Innisfree\r\nSociolla HCM,HCM1,70,12.34%,8.00%,3.10%,2.00%,1.50%\r\nSociolla Hanoi,HN1,65,9.00%,16.00%,0.00%,4.10%,0.75%\r\nGrand Total,,,10.00%,8.00%,2.00%,3.00%,1.00%",
+      "csvSortedBySecondColumnDesc": "Store Name,Store Alias,Size,L Oreal Paris,Cỏ Mềm,SK II,3 CE,Innisfree\r\nSociolla HCM,HCM1,70,12.34%,8.00%,3.10%,2.00%,1.50%\r\nSociolla Hanoi,HN1,65,9.00%,16.00%,0.00%,4.10%,0.75%\r\nGrand Total,,,10.00%,8.00%,2.00%,3.00%,1.00%"
+    },
+    "empty": {
+      "response": {
+        "data": [],
+        "grandtotal": []
+      },
+      "columns": [],
+      "rows": [],
+      "sorts": {
+        "store_name:asc": [],
+        "store_name:desc": [],
+        "store_alias:asc": [],
+        "store_alias:desc": [],
+        "store_size:asc": [],
+        "store_size:desc": []
+      },
+      "csv": "Store Name,Store Alias,Size\r\nGrand Total,,",
+      "csvSortedBySecondColumnDesc": null
+    }
+  },
+  "startCase": {
+    "Skin_Care": "Skin Care",
+    "Make_Up": "Make Up",
+    "L'Oréal_Paris": "L Oreal Paris",
+    "Cỏ_Mềm": "Cỏ Mềm",
+    "SK-II": "SK II",
+    "3CE": "3 CE",
+    "innisfree": "Innisfree",
+    "BLP_Beauty": "BLP Beauty",
+    "Wardah": "Wardah",
+    "ÉLIZE": "ELIZE",
+    "store_size": "Size",
+    "store_name": "Store Name",
+    "store_alias": "Store Alias",
+    "hair_&_body": "Hair Body",
+    "Bàn_Chải_Đánh_Răng": "Ban Chải Danh Rang",
+    "ESQA": "ESQA",
+    "somethinc": "Somethinc",
+    "Y.O.U": "Y O U",
+    "mother_of_pearl": "Mother Of Pearl",
+    "100%_Pure": "100 Pure"
+  },
+  "papa": "a,b c,\" x\",\",y\",\"q\"\"z\",\"l\nm\",,,1.5,=SUM(1),\"trail \",\r\n2"
+}

@@ -1,0 +1,202 @@
+<script setup lang="ts">
+// Table footer, laid out like legacy (display-per-page with is-free-text + pagination-new): "Display [10] /
+// 56 result(s)" on the left, rows per page typed freely; "Prev [page] / 6 Next" on the right, shown only when there is more than one page. It only emits; the
+// page decides what a change means (ADR-015).
+import { computed, ref, watch } from 'vue';
+import { useUiId } from './composables/useId';
+
+const page = defineModel<number>('page', { required: true });
+const pageSize = defineModel<number>('pageSize', { required: true });
+const props = withDefaults(
+  defineProps<{
+    total: number;
+    label?: string;
+    /** Optional largest rows-per-page value for Display (e.g. 100). Unset: any whole number from 1. */
+    maxPageSize?: number;
+  }>(),
+  { label: 'Pagination' },
+);
+const emit = defineEmits<{
+  /**
+   * A typed value was refused because it is over a limit (Display above maxPageSize, a page after the last):
+   * a message for the page to show, e.g. as a toast. Other invalid input is restored without a notice.
+   */
+  notice: [message: string];
+}>();
+
+const fmt = (n: number): string => n.toLocaleString('en-US');
+const pageCount = computed(() => Math.max(1, Math.ceil(props.total / pageSize.value)));
+const sizeId = useUiId('page-size');
+const sizeText = ref(String(pageSize.value));
+watch(pageSize, (n) => {
+  sizeText.value = String(n);
+});
+const sizeHint = computed(
+  () =>
+    `Rows per page${props.maxPageSize === undefined ? '' : `, 1 to ${fmt(props.maxPageSize)}`}. Press Enter to apply.`,
+);
+/** A whole number of rows from 1 (up to maxPageSize when set); anything else restores the current value. */
+function applySize(): void {
+  const n = Number(sizeText.value.trim());
+  const max = props.maxPageSize;
+  const tooMany = max !== undefined && n > max;
+  if (!Number.isSafeInteger(n) || n < 1 || tooMany) {
+    sizeText.value = String(pageSize.value);
+    if (tooMany) emit('notice', `Display can show at most ${fmt(max)} rows per page.`);
+    return;
+  }
+  sizeText.value = String(n);
+  if (n !== pageSize.value) pageSize.value = n;
+}
+
+const goId = useUiId('page-go');
+const goText = ref(String(page.value));
+watch(page, (p) => {
+  goText.value = String(p);
+});
+/** Any existing page directly; a page after the last restores the current one with a notice. */
+function go(target: number): void {
+  const tooFar = Number.isSafeInteger(target) && target > pageCount.value;
+  if (!Number.isSafeInteger(target) || target < 1 || tooFar) {
+    goText.value = String(page.value);
+    if (tooFar) emit('notice', `Page ${fmt(target)} doesn't exist. The last page is ${fmt(pageCount.value)}.`);
+    return;
+  }
+  goText.value = String(target);
+  if (target !== page.value) page.value = target;
+}
+</script>
+
+<template>
+  <div class="ui-pagination">
+    <div class="ui-pagination__size">
+      <label :for="sizeId">Display</label>
+      <input
+        :id="sizeId"
+        v-model="sizeText"
+        class="jv-input ui-pagination__size-input"
+        type="text"
+        inputmode="numeric"
+        :aria-describedby="`${sizeId}-hint`"
+        @keydown.enter.prevent="applySize"
+        @blur="applySize"
+      />
+      <span :id="`${sizeId}-hint`" class="jv-visually-hidden">{{ sizeHint }}</span>
+      <span class="ui-pagination__total" aria-live="polite">/ {{ fmt(total) }} result(s)</span>
+    </div>
+    <nav v-if="pageCount > 1" :aria-label="label" class="ui-pagination__nav">
+      <button
+        type="button"
+        class="ui-pagination__step ui-pagination__step--prev"
+        :disabled="page <= 1"
+        @click="go(page - 1)"
+      >
+        Prev<span class="jv-visually-hidden">ious page</span>
+      </button>
+      <label :for="goId" class="jv-visually-hidden">Go to page</label>
+      <input
+        :id="goId"
+        v-model="goText"
+        class="ui-pagination__go-input"
+        type="text"
+        inputmode="numeric"
+        @keydown.enter.prevent="go(Number(goText))"
+        @blur="go(Number(goText))"
+      />
+      <span class="ui-pagination__count">/ {{ fmt(pageCount) }}</span>
+      <button
+        type="button"
+        class="ui-pagination__step ui-pagination__step--next"
+        :disabled="page >= pageCount"
+        @click="go(page + 1)"
+      >
+        Next<span class="jv-visually-hidden"> page</span>
+      </button>
+    </nav>
+  </div>
+</template>
+
+<style scoped lang="scss">
+.ui-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jv-space-3) var(--jv-space-4);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--jv-space-4);
+  padding-top: var(--jv-space-4);
+  border-top: 1px solid var(--jv-color-border-subtle);
+  color: var(--jv-color-text-primary);
+}
+
+.ui-pagination__size,
+.ui-pagination__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jv-space-2);
+  align-items: center;
+}
+
+.ui-pagination__size {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+// legacy: a compact box between "Display" and the total, not a full-width field.
+.ui-pagination__size-input {
+  flex: none;
+  width: 120px;
+}
+
+.ui-pagination__nav {
+  margin-left: auto;
+}
+
+// legacy pagination-new: light bordered buttons; the enabled one in the link colour (legacy's lighter blue
+// fails contrast, so the accessible link token), the disabled one greyed.
+.ui-pagination__step {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--jv-space-3);
+  border: 1px solid var(--jv-color-text-link);
+  border-radius: var(--jv-radius-md);
+  background: var(--jv-color-bg-surface);
+  color: var(--jv-color-text-link);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--jv-color-bg-subtle);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--jv-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    border-color: var(--jv-color-border);
+    background: var(--jv-color-bg-subtle);
+    color: var(--jv-color-text-muted);
+    cursor: not-allowed;
+  }
+}
+
+// legacy .page-input: underlined, centred.
+.ui-pagination__go-input {
+  width: 72px;
+  padding: var(--jv-space-1) 0;
+  border: 0;
+  border-bottom: 1px solid var(--jv-color-border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+
+  &:focus-visible {
+    outline: 2px solid var(--jv-color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+</style>

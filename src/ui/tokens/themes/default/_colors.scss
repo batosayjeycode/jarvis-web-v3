@@ -1,0 +1,74 @@
+@use 'sass:list';
+// Default theme colours as runtime tokens. `:root` makes it the fallback when no data-theme is set.
+@use './variables' as v;
+
+:root,
+[data-theme='default'] {
+  color-scheme: light;
+
+  --jv-color-bg-app: #{v.$color-bg-app};
+  --jv-color-bg-surface: #{v.$color-bg-surface};
+  --jv-color-bg-subtle: #{v.$color-bg-subtle};
+  --jv-color-bg-muted: #{v.$color-bg-muted};
+  --jv-color-bg-page-bar: #{v.$color-bg-page-bar};
+  --jv-color-bg-row-hover: #{v.$color-bg-row-hover};
+  --jv-color-bg-input-focus: #{v.$color-bg-input-focus};
+  --jv-color-highlight: #{v.$color-highlight};
+  --jv-color-bg-overlay: #{v.$color-bg-overlay};
+
+  --jv-color-text-primary: #{v.$color-text-primary};
+  --jv-color-text-strong: #{v.$color-text-strong};
+  --jv-color-text-control: #{v.$color-text-control};
+  --jv-color-text-muted: #{v.$color-text-muted};
+  --jv-color-text-disabled: #{v.$color-text-disabled};
+  --jv-color-text-inverse: #{v.$color-text-inverse};
+  --jv-color-text-link: #{v.$color-text-link};
+  --jv-color-text-danger: #{v.$color-text-danger};
+  --jv-color-text-info: #{v.$color-text-info};
+  --jv-color-text-success: #{v.$color-text-success};
+  --jv-color-text-warning: #{v.$color-text-warning};
+
+  --jv-color-border: #{v.$color-border};
+  --jv-color-border-strong: #{v.$color-border-strong};
+  --jv-color-border-subtle: #{v.$color-border-subtle};
+  --jv-color-border-row: #{v.$color-border-row};
+  --jv-color-focus-ring: #{v.$color-focus-ring};
+
+  --jv-color-action-primary: #{v.$color-action-primary};
+  --jv-color-action-primary-hover: #{v.$color-action-primary-hover};
+  --jv-color-action-info: #{v.$color-action-info};
+  --jv-color-action-info-hover: #{v.$color-action-info-hover};
+  --jv-color-action-hover: #{v.$color-action-hover};
+  --jv-color-action-hover-border: #{v.$color-action-hover-border};
+
+  --jv-color-status-success: #{v.$color-success};
+  --jv-color-status-success-strong: #{v.$color-success-strong};
+  --jv-color-status-danger: #{v.$color-danger};
+  --jv-color-status-danger-strong: #{v.$color-danger-strong};
+  --jv-color-bg-danger-subtle: #{v.$color-bg-danger-subtle};
+  --jv-color-status-warning: #{v.$color-warning};
+  --jv-color-status-warning-strong: #{v.$color-warning-strong};
+  --jv-color-status-info: #{v.$color-info};
+  --jv-color-on-fill-dark: #{v.$color-on-fill-dark};
+
+  --jv-color-nav-bg: #{v.$color-nav-bg};
+  --jv-color-nav-bg-hover: #{v.$color-nav-bg-hover};
+  --jv-color-nav-brand-bg: #{v.$color-nav-brand-bg};
+  --jv-color-nav-icon-bg: #{v.$color-nav-icon-bg};
+  --jv-color-nav-text: #{v.$color-nav-text};
+  --jv-color-nav-text-active: #{v.$color-nav-text-active};
+
+  --jv-color-crumb: #{v.$color-crumb};
+  --jv-color-crumb-current: #{v.$color-crumb-current};
+  --jv-color-tab-inactive: #{v.$color-tab-inactive};
+  --jv-color-toast-bg: #{v.$color-toast-bg};
+
+  @each $tone, $pair in v.$heat {
+    --jv-color-heat-#{$tone}-bg: #{list.nth($pair, 1)};
+    --jv-color-heat-#{$tone}-fg: #{list.nth($pair, 2)};
+  }
+
+  --jv-shadow-sm: #{v.$shadow-sm};
+  --jv-shadow-panel: #{v.$shadow-panel};
+  --jv-shadow-inset-disabled: #{v.$shadow-inset-disabled};
+}
