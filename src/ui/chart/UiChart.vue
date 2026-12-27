@@ -129,19 +129,19 @@ const cellText = (row: { cells: Record<string, string> }, column: DataColumn): s
 
 <template>
   <figure ref="root" class="ui-chart">
-    <div class="ui-chart__bar">
-      <figcaption class="ui-chart__title">{{ title }}</figcaption>
-      <UiButton
-        v-if="!problem && !empty && !loading"
-        size="sm"
-        variant="ghost"
-        :aria-expanded="showTable"
-        :aria-controls="tableId"
-        @click="showTable = !showTable"
-      >
-        {{ showTable ? 'Hide table' : 'View as table' }}
-      </UiButton>
-    </div>
+    <!-- figcaption must be the figure's first (or last) child: the toggle is placed beside it (top right). -->
+    <figcaption class="ui-chart__title">{{ title }}</figcaption>
+    <UiButton
+      v-if="!problem && !empty && !loading"
+      class="ui-chart__toggle"
+      size="sm"
+      variant="ghost"
+      :aria-expanded="showTable"
+      :aria-controls="tableId"
+      @click="showTable = !showTable"
+    >
+      {{ showTable ? 'Hide table' : 'View as table' }}
+    </UiButton>
 
     <UiSkeleton v-if="loading" :height="height" />
     <p v-else-if="problem" class="ui-chart__message" role="alert">This chart can't be shown: {{ problem }}</p>
@@ -158,23 +158,28 @@ const cellText = (row: { cells: Record<string, string> }, column: DataColumn): s
 
 <style scoped lang="scss">
 .ui-chart {
-  margin: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--jv-space-2);
   min-width: 0;
+  margin: 0;
 }
 
-.ui-chart__bar {
+// Caption row is as tall as the toggle and leaves room for it on the right.
+.ui-chart__title {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--jv-space-2);
-}
-
-.ui-chart__title {
+  min-height: 32px;
+  padding-right: 8.5rem;
   font-weight: 600;
   color: var(--jv-color-text-primary);
+}
+
+.ui-chart__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 
 .ui-chart__plot {

@@ -64,6 +64,9 @@ describe('UiChart', () => {
   it('has a title and a text alternative; the drawing itself is hidden from assistive tech', async () => {
     const wrapper = await mountChart();
     expect(wrapper.find('figcaption').text()).toBe('Daily visitors');
+    // HTML allows figcaption only as the figure's first or last child (Vue warns otherwise).
+    expect(wrapper.element.tagName).toBe('FIGURE');
+    expect(wrapper.element.firstElementChild?.tagName).toBe('FIGCAPTION');
     const img = wrapper.find('[role="img"]');
     expect(img.attributes('aria-label')).toBe(
       'Daily visitors. Line chart, 2 series, 2 categories. Use "View as table" for the values.',
