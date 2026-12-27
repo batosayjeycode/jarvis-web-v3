@@ -66,7 +66,7 @@ fallback. Nobody produced a licence record, so v3 uses the fallback.
   that shows the same values with the same number format in `UiDataTable`.
 - Under `forced-colors` or `prefers-contrast: more`, fills get a texture (ECharts decal), so series can be told
   apart without colour. Animation is off under `prefers-reduced-motion`.
-- A legend appears only from two series up. Lines are 2 px with 8 px markers; bars have 4 px rounded tops and a surface gap.
+- A legend appears only from two series up. The chart measures its own width and reserves room for as many legend rows as the names wrap to, so the legend never covers the plot (added 2026-12-28 for Footfall's long store names). Lines are 2 px with 8 px markers; bars have 4 px rounded tops and a surface gap.
 
 ## Differences from the roadmap's P3-CHART-01 (open)
 

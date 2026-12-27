@@ -46,6 +46,8 @@ const theme = ref<ChartTheme | null>(null);
 const decal = ref(false);
 const reducedMotion = ref(false);
 const showTable = ref(false);
+const width = ref(0);
+let resizeObserver: ResizeObserver | null = null;
 const tableId = useId();
 
 function readTheme(el: HTMLElement): ChartTheme {
@@ -77,7 +79,16 @@ function onMediaChange(): void {
 }
 
 onMounted(() => {
-  if (root.value) theme.value = readTheme(root.value);
+  if (root.value) {
+    theme.value = readTheme(root.value);
+    width.value = root.value.clientWidth;
+    // The legend can wrap differently at a new width (layout only: the chart itself resizes on its own).
+    resizeObserver = new ResizeObserver((entries) => {
+      const w = Math.round(entries[0]?.contentRect.width ?? 0);
+      if (w && Math.abs(w - width.value) >= 16) width.value = w;
+    });
+    resizeObserver.observe(root.value);
+  }
   const contrast = { forced: false, more: false };
   watchMedia('(forced-colors: active)', (on) => {
     contrast.forced = on;
@@ -90,6 +101,8 @@ onMounted(() => {
   watchMedia('(prefers-reduced-motion: reduce)', (on) => (reducedMotion.value = on));
 });
 onBeforeUnmount(() => {
+  resizeObserver?.disconnect();
+  resizeObserver = null;
   for (const q of queries) q.list.removeEventListener('change', onMediaChange);
   queries.length = 0;
 });
@@ -102,6 +115,7 @@ const option = computed(() =>
         format: props.format,
         decal: decal.value,
         reducedMotion: reducedMotion.value,
+        width: width.value,
       })
     : null,
 );

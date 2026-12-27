@@ -16,7 +16,8 @@ import { countryTimezone } from '@/platform/country';
 import { todayIn } from '@/platform/format/date-presets';
 import { downloadCsv } from '@/platform/export';
 import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
-import { fetchBrands, fetchContribution, fetchStores, type StoreOption } from '../api/contribution';
+import { fetchStores, storesQueryKey, type StoreOption } from '@/features/resources';
+import { fetchBrands, fetchContribution } from '../api/contribution';
 import {
   defaultFilters,
   filtersFromQuery,
@@ -109,7 +110,7 @@ export function useContributionDashboard(): ContributionDashboard {
 
   // Option lists: supporting data, fetched once per country and kept for the session (legacy resourcesV2).
   const stores = useQuery({
-    queryKey: computed(() => ['resources', 'stores', country.value]),
+    queryKey: computed(() => storesQueryKey(country.value)),
     queryFn: ({ signal }) => fetchStores(session.http(), signal),
     enabled: computed(() => tab.value !== undefined),
     staleTime: Infinity,

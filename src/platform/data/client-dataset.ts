@@ -77,6 +77,8 @@ export interface ClientDataset<T> {
   setPage: (page: number) => void;
   setPageSize: (size: number) => void;
   setSort: (sort: ClientSort | null) => void;
+  /** Back to the initial view: no sort, the initial page size, page 1 (Reset). */
+  resetView: () => void;
 }
 
 /**
@@ -119,6 +121,11 @@ export function useClientDataset<T>(
     },
     setSort: (next) => {
       sort.value = next;
+      page.value = 1;
+    },
+    resetView: () => {
+      sort.value = null;
+      pageSize.value = options.pageSize ?? DEFAULT_PAGE_SIZE;
       page.value = 1;
     },
   };

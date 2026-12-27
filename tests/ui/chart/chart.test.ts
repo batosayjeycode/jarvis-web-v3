@@ -3,6 +3,7 @@ import {
   chartSummary,
   chartTable,
   defaultFormat,
+  legendRows,
   MAX_SERIES,
   specProblem,
   type ChartSpec,
@@ -100,6 +101,34 @@ describe('chartTable ("View as table")', () => {
   it('default format: thousands separators, at most two decimals', () => {
     expect(defaultFormat(1234567.891)).toBe('1,234,567.89');
     expect(defaultFormat(0)).toBe('0');
+  });
+});
+
+describe('legend layout: the plot starts below a wrapping legend', () => {
+  const names = [
+    '(Enter) Sociolla Pondok Indah (PIM)',
+    '(Exit) Sociolla Pondok Indah (PIM)',
+    '(Enter) Kokas',
+    '(Exit) Kokas',
+  ];
+
+  it('legendRows wraps items greedily within the width; unknown width is one row', () => {
+    expect(legendRows([], 800, 12)).toBe(0);
+    expect(legendRows(names, 0, 12)).toBe(1);
+    expect(legendRows(names, 2000, 12)).toBe(1);
+    expect(legendRows(names, 600, 12)).toBe(2);
+    expect(legendRows(names, 260, 12)).toBe(3); // the two short names share the last row
+    // An item wider than the chart still takes one row, never zero.
+    expect(legendRows(['x'.repeat(200)], 100, 12)).toBe(1);
+  });
+
+  it('the grid top and the pie box grow with the legend rows', () => {
+    const four: ChartSpec = { kind: 'bar', categories: ['a'], series: names.map((name) => ({ name, values: [1] })) };
+    expect(at(opt(four, { width: 2000 }), 'grid.top')).toBe(40);
+    expect(at(opt(four, { width: 260 }), 'grid.top')).toBe(3 * 24 + 16);
+    expect(at(opt({ ...four, series: four.series.slice(0, 1) }, { width: 260 }), 'grid.top')).toBe(16);
+    const slices: ChartSpec = { kind: 'pie', categories: names, series: [{ name: 'A', values: [1, 2, 3, 4] }] };
+    expect(at(opt(slices, { width: 260 }), 'series.0.top')).toBe(3 * 24);
   });
 });
 

@@ -111,6 +111,20 @@ describe('useClientDataset with useSearchQuery (rows held in memory)', () => {
     expect(table.page.value).toBe(1);
   });
 
+  it('resetView: no sort, the initial page size, page 1 (Reset), without fetching', async () => {
+    const { table, submit, fetches } = setup(makeRows(500));
+    await submit();
+    await flushPromises();
+    table.setSort({ key: 'qty', direction: 'desc' });
+    table.setPageSize(25);
+    table.setPage(4);
+    table.resetView();
+    expect(table.sort.value).toBeNull();
+    expect(table.pageSize.value).toBe(10);
+    expect(table.page.value).toBe(1);
+    expect(fetches()).toBe(1);
+  });
+
   it('holds and sorts a large dataset entirely in memory (200,000 rows)', async () => {
     const { table, submit } = setup(makeRows(200_000));
     await submit();

@@ -110,12 +110,41 @@ export function chartTable(spec: ChartSpec, format: ValueFormat = defaultFormat)
   };
 }
 
+const LEGEND_ICON = 12;
+const LEGEND_TEXT_GAP = 5;
+const LEGEND_ITEM_GAP = 10;
+const LEGEND_ROW = 24;
+
+/**
+ * Legend rows when the items wrap within `width` (px). Text width is estimated from the font size (no
+ * canvas needed); a wide item takes a row of its own. Unknown width (0) counts as one row.
+ */
+export function legendRows(names: readonly string[], width: number, fontSize: number): number {
+  if (names.length === 0) return 0;
+  if (width <= 0) return 1;
+  let rows = 1;
+  let used = 0;
+  for (const name of names) {
+    const item = LEGEND_ICON + LEGEND_TEXT_GAP + name.length * fontSize * 0.6;
+    const next = used === 0 ? item : used + LEGEND_ITEM_GAP + item;
+    if (next > width && used > 0) {
+      rows += 1;
+      used = item;
+    } else {
+      used = next;
+    }
+  }
+  return rows;
+}
+
 export interface OptionSettings {
   format?: ValueFormat;
   /** Texture on fills (forced colours / high contrast): identity without colour. */
   decal?: boolean;
   /** prefers-reduced-motion. */
   reducedMotion?: boolean;
+  /** The chart's width in px, so the plot starts below a wrapping legend (0 = unknown). */
+  width?: number;
 }
 
 /** The ECharts option for a valid spec (check `specProblem` first). */
@@ -124,6 +153,9 @@ export function buildOption(spec: ChartSpec, theme: ChartTheme, settings: Option
   const formatValue = (v: unknown): string => (typeof v === 'number' ? format(v) : '');
   const text = { fontFamily: theme.fontFamily, fontSize: theme.fontSize };
   const legendShown = spec.kind === 'pie' ? spec.categories.length >= 2 : spec.series.length >= 2;
+  const legendNames = spec.kind === 'pie' ? spec.categories : spec.series.map((s) => s.name);
+  // Space above the plot: the legend's rows, never overlapped by bars, slices or the top axis label.
+  const legendHeight = legendShown ? legendRows(legendNames, settings.width ?? 0, theme.fontSize) * LEGEND_ROW : 0;
 
   const common: EChartsCoreOption = {
     color: theme.series.slice(0, spec.kind === 'pie' ? spec.categories.length : spec.series.length),
@@ -137,8 +169,9 @@ export function buildOption(spec: ChartSpec, theme: ChartTheme, settings: Option
       top: 0,
       left: 0,
       icon: 'roundRect',
-      itemWidth: 12,
-      itemHeight: 12,
+      itemWidth: LEGEND_ICON,
+      itemHeight: LEGEND_ICON,
+      itemGap: LEGEND_ITEM_GAP,
       textStyle: { ...text, color: theme.text },
     },
     tooltip: {
@@ -161,7 +194,8 @@ export function buildOption(spec: ChartSpec, theme: ChartTheme, settings: Option
           name: s?.name ?? '',
           radius: ['45%', '70%'],
           percentPrecision: 1, // same as the table's Share column
-          center: ['50%', legendShown ? '55%' : '50%'],
+          // The pie lays out in the box below the legend.
+          top: legendHeight,
           itemStyle: { borderColor: theme.surface, borderWidth: 2, borderRadius: 4 },
           label: { ...text, color: theme.text, formatter: '{b}: {d}%' },
           labelLine: { lineStyle: { color: theme.axis } },
@@ -178,7 +212,7 @@ export function buildOption(spec: ChartSpec, theme: ChartTheme, settings: Option
     grid: {
       left: 8,
       right: 16,
-      top: legendShown ? 40 : 16,
+      top: legendHeight + 16,
       bottom: 8,
       outerBoundsMode: 'same',
       outerBoundsContain: 'axisLabel',

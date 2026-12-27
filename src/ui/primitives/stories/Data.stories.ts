@@ -52,6 +52,31 @@ export const Table: Story = {
   }),
 };
 
+// Header groups: a store name spans its Enter and Exit columns (Sinclair Footfall).
+const GROUPED: DataColumn[] = [
+  { key: 'date', label: 'Date' },
+  { key: 'enter_pi', label: 'Enter', align: 'end' },
+  { key: 'exit_pi', label: 'Exit', align: 'end' },
+  { key: 'enter_kk', label: 'Enter', align: 'end' },
+  { key: 'exit_kk', label: 'Exit', align: 'end' },
+];
+export const TableHeaderGroups: Story = {
+  render: () => () =>
+    h(UiDataTable<{ id: string; date: string; enter_pi: string; exit_pi: string; enter_kk: string; exit_kk: string }>, {
+      columns: GROUPED,
+      headerGroups: [
+        { label: '', span: 1 },
+        { label: 'Pondok Indah', span: 2 },
+        { label: 'Kota Kasablanka', span: 2 },
+      ],
+      rows: [
+        { id: '1', date: '01/Nov/2026', enter_pi: '1.204', exit_pi: '1.180', enter_kk: '980', exit_kk: '975' },
+        { id: '2', date: '02/Nov/2026', enter_pi: '1.310', exit_pi: '1.296', enter_kk: '1.020', exit_kk: '1.011' },
+      ],
+      caption: 'Footfall per store',
+    }),
+};
+
 export const TableLoading: Story = {
   render: () => () => h(UiDataTable<Row>, { columns: COLUMNS, rows: [], caption: 'Orders by store', loading: true }),
 };

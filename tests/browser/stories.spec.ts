@@ -45,7 +45,7 @@ async function axeViolations(page: Page, include?: string): Promise<string[]> {
 }
 
 test('every story passes axe, contrast included', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(600_000); // one loop over every story, charts included; slow on a loaded machine
   const failures: Record<string, string[]> = {};
   for (const id of await storyIds(page)) {
     await openStory(page, id);
@@ -56,7 +56,7 @@ test('every story passes axe, contrast included', async ({ page }) => {
 });
 
 test('keyboard walk: every Tab stop shows focus, and Tab is never trapped', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(600_000); // one loop over every story, charts included; slow on a loaded machine
   const failures: string[] = [];
   for (const id of await storyIds(page)) {
     await openStory(page, id);

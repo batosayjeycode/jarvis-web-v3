@@ -6,6 +6,7 @@ import { contributionDashboardView } from '@/features/contribution-dashboard';
 import { sameStoreSalesGrowthView } from '@/features/same-store-sales-growth';
 import { socoProductView } from '@/features/soco-product';
 import { productWishlistView } from '@/features/product-wishlist';
+import { sinclairFootfallView } from '@/features/sinclair-footfall';
 import table from './route-table.generated.json';
 
 export interface Breadcrumb {
@@ -31,6 +32,7 @@ const REBUILT: Readonly<Record<string, () => Promise<RouteComponent>>> = {
   SameStoreSalesGrowth: sameStoreSalesGrowthView,
   SocoProduct: socoProductView,
   B2CProductWishlist: productWishlistView,
+  SinclairFootfall: sinclairFootfallView,
 };
 
 interface TableRoute {

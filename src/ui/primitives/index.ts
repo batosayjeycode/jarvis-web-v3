@@ -44,7 +44,7 @@ export { default as UiHighlight } from './UiHighlight.vue';
 export { highlightParts, type HighlightPart } from './highlight';
 export type { MultiOption, TreeValueMode } from './multi-select';
 export { default as UiDataTable } from './UiDataTable.vue';
-export { nextSort, stickyOffsets, type DataColumn, type DataSort } from './data-table';
+export { nextSort, stickyOffsets, type DataColumn, type DataHeaderGroup, type DataSort } from './data-table';
 export { default as UiTagsInput } from './UiTagsInput.vue';
 export { default as UiPagination } from './UiPagination.vue';
 export { default as UiLoadProgress } from './UiLoadProgress.vue';

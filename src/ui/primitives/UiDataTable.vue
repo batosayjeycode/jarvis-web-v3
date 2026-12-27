@@ -6,7 +6,7 @@
 import { computed } from 'vue';
 import UiIcon from './UiIcon.vue';
 import UiSkeleton from './UiSkeleton.vue';
-import { nextSort, stickyOffsets, type DataColumn, type DataSort } from './data-table';
+import { nextSort, stickyOffsets, type DataColumn, type DataHeaderGroup, type DataSort } from './data-table';
 
 const sort = defineModel<DataSort | null>('sort', { default: null });
 const props = withDefaults(
@@ -14,6 +14,8 @@ const props = withDefaults(
     columns: readonly DataColumn[];
     rows: readonly R[];
     footRows?: readonly R[];
+    /** A header row above the column labels; spans must add up to the number of columns. */
+    headerGroups?: readonly DataHeaderGroup[];
     /** Names the table and its scroll region. */
     caption: string;
     loading?: boolean;
@@ -23,7 +25,7 @@ const props = withDefaults(
     /** Extra class for a body/footer cell (e.g. a colour band that fills the cell). */
     cellClass?: (row: R, column: DataColumn) => string | undefined;
   }>(),
-  { footRows: () => [], loading: false, skeletonRows: 5 },
+  { footRows: () => [], headerGroups: () => [], loading: false, skeletonRows: 5 },
 );
 defineSlots<{
   cell?: (props: { row: R; column: DataColumn; text: string; foot: boolean }) => unknown;
@@ -71,7 +73,16 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
             caption
           }}
         </caption>
+        <template v-if="headerGroups.length">
+          <colgroup v-for="(group, g) in headerGroups" :key="`cg${g}`" :span="group.span"></colgroup>
+        </template>
         <thead>
+          <tr v-if="headerGroups.length" class="ui-table__groups">
+            <template v-for="(group, g) in headerGroups" :key="`g${g}`">
+              <td v-if="!group.label" :colspan="group.span"></td>
+              <th v-else scope="colgroup" :colspan="group.span" class="ui-table__group">{{ group.label }}</th>
+            </template>
+          </tr>
           <tr>
             <th
               v-for="(column, i) in columns"
@@ -266,6 +277,11 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
   @include bp.up(tablet) {
     box-shadow: inset -1px 0 0 var(--jv-color-border);
   }
+}
+
+.ui-table__group {
+  text-align: center;
+  border-bottom: 1px solid var(--jv-color-border-row);
 }
 
 thead .ui-table__cell--sticky,

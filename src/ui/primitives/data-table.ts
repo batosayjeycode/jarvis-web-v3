@@ -12,6 +12,13 @@ export interface DataColumn {
   width?: number;
 }
 
+/** A top header cell spanning `span` leaf columns (e.g. a store over its Enter and Exit columns). */
+export interface DataHeaderGroup {
+  /** Empty for columns that have no group (e.g. the Date column). */
+  label: string;
+  span: number;
+}
+
 export interface DataSort {
   key: string;
   direction: 'asc' | 'desc';
