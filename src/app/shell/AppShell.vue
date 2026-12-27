@@ -99,19 +99,27 @@ watch(
       @focusout="onFocusOut"
     >
       <div class="jv-shell__panel">
-        <RouterLink to="/" class="jv-shell__side-brand" aria-label="Sociolla Jarvis home">
-          <img class="jv-shell__wordmark" src="/img/sociolla-logo-white.png" alt="" height="25" />
-          <img class="jv-shell__mark" src="/img/sociolla-mark-white.png" alt="" width="26" height="26" />
-        </RouterLink>
+        <div class="jv-shell__side-brand">
+          <RouterLink to="/" class="jv-shell__home" aria-label="Sociolla Jarvis home">
+            <img class="jv-shell__wordmark" src="/img/sociolla-logo-white.png" alt="" height="25" />
+            <img class="jv-shell__mark" src="/img/sociolla-mark-white.png" alt="" width="26" height="26" />
+          </RouterLink>
+          <!-- Only on the open sidebar: hidden (and out of the tab order) on the icon rail. -->
+          <button
+            v-if="isDesktop"
+            type="button"
+            class="jv-shell__pin"
+            :class="{ 'is-pinned': pinned }"
+            :aria-pressed="pinned"
+            aria-label="Pin sidebar"
+            :title="pinned ? 'Unpin sidebar: collapse to icons' : 'Pin sidebar: keep it open'"
+            @click="togglePin"
+          >
+            <UiIcon name="pin" :size="18" />
+          </button>
+        </div>
         <div class="jv-shell__nav">
-          <AppSidebar
-            :items="session.sidebar"
-            :collapsed="isDesktop && !expanded"
-            :pinnable="isDesktop"
-            :pinned="pinned"
-            @navigate="drawerOpen = false"
-            @toggle-pin="togglePin"
-          />
+          <AppSidebar :items="session.sidebar" :collapsed="isDesktop && !expanded" @navigate="drawerOpen = false" />
         </div>
       </div>
     </aside>
@@ -265,7 +273,8 @@ watch(
   }
 }
 
-// Sidebar brand (desktop): the wordmark when open, the mark on the icon rail; they cross-fade.
+// Sidebar brand row (desktop): home link (wordmark when open, mark on the icon rail; they cross-fade) and the
+// pin button, shown only while the sidebar is open.
 .jv-shell__side-brand {
   position: relative;
   display: none;
@@ -275,6 +284,15 @@ watch(
 
   @include bp.up(laptop) {
     display: block;
+  }
+}
+
+.jv-shell__home {
+  position: absolute;
+  inset: 0 64px 0 0;
+
+  .jv-shell__sidebar:not(.is-expanded) & {
+    inset: 0;
   }
 
   img {
@@ -286,6 +304,60 @@ watch(
 
   &:focus-visible {
     outline-offset: -2px;
+  }
+}
+
+.jv-shell__pin {
+  position: absolute;
+  top: 50%;
+  right: var(--jv-space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jv-radius-md);
+  background: none;
+  color: var(--jv-color-nav-text);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    opacity var(--jv-motion-base),
+    visibility 0s,
+    background-color var(--jv-motion-fast),
+    color var(--jv-motion-fast);
+
+  .ui-icon {
+    transform: rotate(45deg);
+    transition: transform var(--jv-motion-base);
+  }
+
+  &:hover {
+    background: var(--jv-color-nav-bg-hover);
+    color: var(--jv-color-nav-text-active);
+  }
+
+  &.is-pinned {
+    color: var(--jv-color-nav-text-active);
+
+    .ui-icon {
+      transform: none;
+    }
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+
+  // Hidden on the rail: fades out, then leaves the tab order and the accessibility tree.
+  .jv-shell__sidebar:not(.is-expanded) & {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--jv-motion-base),
+      visibility 0s linear var(--jv-motion-base);
   }
 }
 
@@ -316,7 +388,9 @@ watch(
 @media (prefers-reduced-motion: reduce) {
   .jv-shell__sidebar,
   .jv-shell__panel,
-  .jv-shell__side-brand img {
+  .jv-shell__home img,
+  .jv-shell__pin,
+  .jv-shell__pin .ui-icon {
     transition: none;
   }
 }

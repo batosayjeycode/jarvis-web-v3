@@ -11,11 +11,8 @@ import { UiIcon } from '@/ui/primitives';
 defineProps<{
   items: readonly MenuNode[];
   collapsed?: boolean;
-  /** Shows the pin button (desktop only; the drawer below laptop has none). */
-  pinnable?: boolean;
-  pinned?: boolean;
 }>();
-const emit = defineEmits<{ navigate: []; togglePin: [] }>();
+const emit = defineEmits<{ navigate: [] }>();
 
 const route = useRoute();
 const open = reactive<Record<string, boolean>>({});
@@ -31,20 +28,6 @@ const toggle = (key: string): void => {
 
 <template>
   <nav class="jv-sidebar" :class="{ 'is-collapsed': collapsed }" aria-label="Main">
-    <div v-if="pinnable" class="jv-sidebar__bar">
-      <button
-        type="button"
-        class="jv-sidebar__pin"
-        :class="{ 'is-pinned': pinned }"
-        :aria-pressed="!!pinned"
-        aria-label="Pin sidebar"
-        :title="pinned ? 'Unpin sidebar: collapse to icons' : 'Pin sidebar: keep it open'"
-        @click="emit('togglePin')"
-      >
-        <UiIcon name="pin" :size="18" />
-        <span class="jv-sidebar__pin-label" aria-hidden="true">{{ pinned ? 'Pinned' : 'Pin' }}</span>
-      </button>
-    </div>
     <ul class="jv-sidebar__list">
       <li v-for="menu in items" :key="menu.name">
         <RouterLink
@@ -126,55 +109,6 @@ const toggle = (key: string): void => {
   background: var(--jv-color-nav-bg);
 }
 
-.jv-sidebar__bar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: var(--jv-space-1);
-}
-
-.jv-sidebar__pin {
-  display: inline-flex;
-  gap: var(--jv-space-2);
-  align-items: center;
-  justify-content: center;
-  min-width: 48px;
-  height: 36px;
-  padding: 0 var(--jv-space-3);
-  border: 0;
-  border-radius: var(--jv-radius-md);
-  background: none;
-  color: var(--jv-color-nav-text);
-  font-size: var(--jv-font-size-sm);
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color var(--jv-motion-fast),
-    color var(--jv-motion-fast);
-
-  .ui-icon {
-    flex: none;
-    transition: transform var(--jv-motion-base);
-    transform: rotate(45deg);
-  }
-
-  &:hover {
-    background: var(--jv-color-nav-bg-hover);
-    color: var(--jv-color-nav-text-active);
-  }
-
-  &.is-pinned {
-    color: var(--jv-color-nav-text-active);
-
-    .ui-icon {
-      transform: none;
-    }
-  }
-
-  &:focus-visible {
-    outline-offset: -2px;
-  }
-}
-
 .jv-sidebar__list {
   margin: 0;
   padding: 0;
@@ -247,32 +181,18 @@ const toggle = (key: string): void => {
   transition: opacity var(--jv-motion-base);
 }
 
-// Icon rail: labels fade out but stay readable by assistive tech; the pin label and chevrons too.
+// Icon rail: labels and chevrons fade out but stay readable by assistive tech.
 .is-collapsed {
   .jv-sidebar__label,
   .jv-sidebar__chevron {
     opacity: 0;
-  }
-
-  .jv-sidebar__pin-label {
-    display: none;
-  }
-
-  .jv-sidebar__bar {
-    justify-content: flex-start;
-  }
-
-  .jv-sidebar__pin {
-    padding: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .jv-sidebar__label,
   .jv-sidebar__chevron,
-  .jv-sidebar__link,
-  .jv-sidebar__pin,
-  .jv-sidebar__pin .ui-icon {
+  .jv-sidebar__link {
     transition: none;
   }
 }

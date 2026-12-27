@@ -18,7 +18,7 @@ const open = (stored?: 'true' | 'false') =>
 
 const aside = (w: VueWrapper) => w.get('aside.jv-shell__sidebar');
 const nav = (w: VueWrapper) => w.get('nav.jv-sidebar');
-const pin = (w: VueWrapper) => w.get('button.jv-sidebar__pin');
+const pin = (w: VueWrapper) => w.get('button.jv-shell__pin');
 const collapsed = (w: VueWrapper): boolean => nav(w).classes().includes('is-collapsed');
 
 afterEach(() => {
@@ -52,6 +52,9 @@ describe('pin', () => {
     expect(collapsed(wrapper)).toBe(false);
     expect(pin(wrapper).attributes('aria-pressed')).toBe('true');
     expect(pin(wrapper).attributes('aria-label')).toBe('Pin sidebar');
+    // In the logo row at the top, not in the menu list (CSS hides it while the sidebar is collapsed).
+    expect(pin(wrapper).element.closest('.jv-shell__side-brand')).not.toBeNull();
+    expect(nav(wrapper).find('button[aria-label="Pin sidebar"]').exists()).toBe(false);
   });
 
   it('unpinning collapses to the icon rail, saves the choice, and hides open groups', async () => {
@@ -98,7 +101,7 @@ describe('below laptop width (drawer)', () => {
     try {
       const { wrapper } = await open('false');
       expect(collapsed(wrapper)).toBe(false);
-      expect(wrapper.find('button.jv-sidebar__pin').exists()).toBe(false);
+      expect(wrapper.find('button.jv-shell__pin').exists()).toBe(false);
     } finally {
       vi.unstubAllGlobals();
     }
@@ -173,7 +176,7 @@ describe('unpinned: opens on hover or keyboard focus', () => {
 describe('logo', () => {
   it('sits at the top of the sidebar: wordmark and rail mark, one home link', async () => {
     const { wrapper } = await open();
-    const brand = aside(wrapper).get('a.jv-shell__side-brand');
+    const brand = aside(wrapper).get('a.jv-shell__home');
     expect(brand.attributes('href')).toBe('/');
     expect(brand.attributes('aria-label')).toBe('Sociolla Jarvis home');
     const imgs = brand.findAll('img');
