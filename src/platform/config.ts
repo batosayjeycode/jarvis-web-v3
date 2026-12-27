@@ -1,4 +1,5 @@
-import { z } from 'zod';
+// zod/mini: this file is on the start-up path, and the full zod build roughly doubles the entry chunk.
+import { z } from 'zod/mini';
 import {
   CHUNK_SIZE_VAR,
   LoadingConfigError,
@@ -10,12 +11,12 @@ import {
 const envSchema = z.object({
   VITE_API_BASE_URL: z.url(),
   VITE_SSO_BROKER_URL: z.url(),
-  VITE_API_MODE: z.enum(['real', 'mock']).default('real'),
+  VITE_API_MODE: z._default(z.enum(['real', 'mock']), 'real'),
   /** Origin of the legacy app for routes not rebuilt yet; '' = same origin (coexistence behind nginx). */
-  VITE_LEGACY_APP_URL: z.union([z.literal(''), z.url()]).default(''),
+  VITE_LEGACY_APP_URL: z._default(z.union([z.literal(''), z.url()]), ''),
   /** Records per request (ADR-015), default 10000. DATA_LOAD_THRESHOLD is retired and reported if set. */
-  [THRESHOLD_VAR]: z.unknown().optional(),
-  [CHUNK_SIZE_VAR]: z.unknown().optional(),
+  [THRESHOLD_VAR]: z.optional(z.unknown()),
+  [CHUNK_SIZE_VAR]: z.optional(z.unknown()),
 });
 
 export type AppConfig = Omit<z.infer<typeof envSchema>, typeof THRESHOLD_VAR | typeof CHUNK_SIZE_VAR> & {

@@ -28,7 +28,7 @@ async function submit(): Promise<void> {
       </div>
     </div>
     <main class="jv-login__panel">
-      <img src="/img/reporting-service.png" alt="Reporting service" class="jv-login__logo" width="150" />
+      <img src="/img/reporting-service.png" alt="Reporting service" class="jv-login__logo" width="150" height="80" />
       <form class="jv-login__form" @submit.prevent="submit">
         <UiFormField label="Email / Username">
           <UiInput v-model="username" name="username" autocomplete="username" required />
