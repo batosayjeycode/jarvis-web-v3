@@ -67,6 +67,16 @@ $color-nav-bg: #22262e; // $colorprimmary
 $color-nav-bg-hover: #383e4b; // lighten($colorprimmary, 10%)
 $color-nav-brand-bg: #1f2229; // a.nav-brand
 $color-nav-icon-bg: #1a1d23; // i.icon-menu
+
+// Home hero (v3 only): the sidebar ink deepening into the brand purple, lit by chart blue and pink.
+$hero-ink: #1b1e27;
+$hero-ink-2: #2a2650;
+$hero-brand: $color-action-primary;
+$hero-lilac: #b9b4ff;
+$hero-pink: #ee7fac; // chart series 5
+$hero-blue: #257de0; // chart series 1
+$hero-live: #4ade80; // "live" dot
+$hero-text: #fff;
 $color-nav-text: #8890a0;
 $color-nav-text-active: #a3a9b5; // legacy kept #8890a0 on the hover bg (3.3:1)
 
@@ -110,6 +120,7 @@ $space-6: 32px;
 $radius-sm: 2px; // controls
 $radius-md: 4px; // panels
 $radius-lg: 6px; // boxes, popovers
+$radius-xl: 16px; // hero panels (home)
 
 $shadow-sm:
   0 1px 3px rgba(0, 0, 0, 0.12),

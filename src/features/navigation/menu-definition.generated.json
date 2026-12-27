@@ -18,13 +18,15 @@
           "route": "/all-sociolla/search-report",
           "show": false,
           "visibleCountry": "all",
-          "roleKey": ["all-sociolla.keyword-log-trend:read"]
+          "roleKey": ["all-sociolla.keyword-log-trend:read"],
+          "dashboard": true
         },
         {
           "name": "Financial Report",
           "route": "/all-sociolla/financial-report",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": false,
           "tabMenu": [
             {
               "name": "GP Report",
@@ -63,6 +65,7 @@
           "route": "/all-sociolla/export-report",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": false,
           "exportListMenu": [
             {
               "name": "User Purchase Certain Brand",
@@ -128,6 +131,7 @@
           "route": "/b2c-sociolla/sales-new?section=sales-operation-dashboard",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": false,
           "tabMenu": [
             {
               "name": "Sales Operation Dashboard",
@@ -190,6 +194,7 @@
           "route": "/b2c-sociolla/promotion-management-new",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": false,
           "tabMenu": [
             {
               "name": "Voucher Usage",
@@ -252,6 +257,7 @@
           "route": "/b2c-sociolla/analysis-tool-new",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": false,
           "tabMenu": [
             {
               "name": "KPI Tracker",
@@ -290,6 +296,7 @@
           "route": "/b2c-sociolla/daily-tracker",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": false,
           "tabMenu": [
             {
               "name": "Summary",
@@ -310,28 +317,32 @@
           "route": "/b2c-sociolla/demand-conversion",
           "show": false,
           "visibleCountry": "all",
-          "roleKey": ["b2c-sociolla.demand-conversion:read"]
+          "roleKey": ["b2c-sociolla.demand-conversion:read"],
+          "dashboard": false
         },
         {
           "name": "Product Wishlist",
           "route": "/b2c-sociolla/product-wishlist",
           "show": false,
           "visibleCountry": "all",
-          "roleKey": ["b2c-sociolla.product-wishlist:read"]
+          "roleKey": ["b2c-sociolla.product-wishlist:read"],
+          "dashboard": false
         },
         {
           "name": "Customer View",
           "route": "/b2c-sociolla/customer-view",
           "show": false,
           "visibleCountry": "all",
-          "roleKey": ["b2c-sociolla.customer-view:read"]
+          "roleKey": ["b2c-sociolla.customer-view:read"],
+          "dashboard": false
         },
         {
           "name": "User Tracker",
           "route": "/b2c-sociolla/user-tracker",
           "show": false,
           "visibleCountry": "all",
-          "roleKey": ["b2c-sociolla.user-tracker:read"]
+          "roleKey": ["b2c-sociolla.user-tracker:read"],
+          "dashboard": false
         }
       ]
     },
@@ -345,6 +356,7 @@
           "route": "/b2b-sociolla/sales",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": true,
           "tabMenu": [
             {
               "name": "Sales Operation Dashboard",
@@ -383,6 +395,7 @@
           "route": "/b2b-sociolla/analysis-tool",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": false,
           "tabMenu": [
             {
               "name": "SKU Sold Assortment",
@@ -416,7 +429,8 @@
           "route": "/soco/dashboard",
           "show": false,
           "visibleCountry": "all",
-          "roleKey": ["soco.dashboard-widget:read"]
+          "roleKey": ["soco.dashboard-widget:read"],
+          "dashboard": true
         },
         {
           "name": "Review",
@@ -437,6 +451,7 @@
           "route": "/soco/user-info",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": false,
           "tabMenu": [
             {
               "name": "User registered",
@@ -457,6 +472,7 @@
           "route": "/soco/analytics-tools",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": false,
           "tabMenu": [
             {
               "name": "Qr Barcode Usage",
@@ -495,6 +511,7 @@
           "route": "/soco/social-listening",
           "show": false,
           "visibleCountry": "",
+          "dashboard": false,
           "tabMenu": [
             {
               "name": "Brand",
@@ -521,6 +538,7 @@
           "route": "/soco/product",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": false,
           "tabMenu": [
             {
               "name": "Dashboard",
@@ -542,6 +560,7 @@
           "route": "/sinclair/dashboard",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": true,
           "tabMenu": [
             {
               "name": "Dashboard",
@@ -556,13 +575,15 @@
           "route": "/sinclair/footfall",
           "show": false,
           "visibleCountry": "all",
-          "roleKey": ["sinclair.footfall:read"]
+          "roleKey": ["sinclair.footfall:read"],
+          "dashboard": true
         },
         {
           "name": "Quick Register Conversion",
           "route": "/sinclair/quick-register-conversion?section=detailed",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": true,
           "tabMenu": [
             {
               "name": "Detailed",
@@ -583,6 +604,7 @@
           "route": "/sinclair/satisfaction-rates",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": true,
           "tabMenu": [
             {
               "name": "Detail",
@@ -603,6 +625,7 @@
           "route": "/sinclair/contribution-dashboard",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": true,
           "tabMenu": [
             {
               "name": "Category",
@@ -623,6 +646,7 @@
           "route": "/sinclair/same-store-sales-growth",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": true,
           "tabMenu": [
             {
               "name": "SSSG Rule",
@@ -644,6 +668,7 @@
           "route": "/inventory/inventory-management",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": true,
           "tabMenu": [
             {
               "name": "Current Stock",
@@ -700,6 +725,7 @@
           "route": "/inventory/product-sourcing-rule",
           "show": false,
           "visibleCountry": "all",
+          "dashboard": true,
           "tabMenu": [
             {
               "name": "Product Sourcing Rule",

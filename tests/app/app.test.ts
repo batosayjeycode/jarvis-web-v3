@@ -19,7 +19,7 @@ describe('app boot', () => {
     expect(session.state.loggedin).toBe(true);
     expect(session.state.activeCountry).toBe('vn');
     expect(router.currentRoute.value.name).toBe('home');
-    expect(wrapper.text()).toContain('Vue 3 rebuild in progress');
+    expect(wrapper.find('.jv-home__title').text()).toMatch(/^Good (morning|afternoon|evening)/);
     expect(wrapper.find('form').exists()).toBe(false);
   });
 

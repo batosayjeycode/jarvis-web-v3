@@ -22,6 +22,8 @@ const config = {
 export interface StartOptions {
   storedUser?: object;
   meSession?: object;
+  /** Extra user fields in the /auth/me answer (profile name, role, address...). */
+  meUser?: object;
   forceChange?: boolean;
   /** Other localStorage entries present at start, e.g. UI preferences. */
   storage?: Record<string, string>;
@@ -83,7 +85,7 @@ export async function start(path: string, opts: StartOptions = {}): Promise<Star
       config: c,
       data:
         c.url === '/auth/me'
-          ? { data: { user: { id: 1, email: 'u@example.test' }, session: opts.meSession } }
+          ? { data: { user: { id: 1, email: 'u@example.test', ...opts.meUser }, session: opts.meSession } }
           : (opts.respond?.(c) ?? { data: false }),
     });
   };

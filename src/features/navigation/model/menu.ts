@@ -22,6 +22,8 @@ export interface MenuNode {
   readonly tabMenu?: readonly MenuAccessEntry[];
   readonly exportListMenu?: readonly MenuAccessEntry[];
   readonly childrens?: readonly MenuNode[];
+  /** Legacy `dashboard`: listed as a shortcut tile on the home page. */
+  readonly dashboard?: boolean;
 }
 
 export interface MenuShortcut {
@@ -30,6 +32,11 @@ export interface MenuShortcut {
   icon: string | undefined;
   /** The parent's name (legacy `shorcutName`); null for top-level items. */
   parent: string | null;
+  /** The top-level menu it sits under (itself for a top-level item), and that menu's legacy icon. */
+  section: string;
+  sectionIcon: string | undefined;
+  /** Legacy `dashboard` flag: a home page shortcut tile. */
+  dashboard: boolean;
 }
 
 /** Step A: country visibility. Skipped for id. `visibleCountry` is required outside id. */
@@ -99,19 +106,27 @@ export function buildSidebar(
 /** Shown leaves, flattened for the shortcut/search list; icons fall back to the parent's. */
 export function buildShortcuts(sidebar: readonly MenuNode[]): MenuShortcut[] {
   const out: MenuShortcut[] = [];
-  const push = (node: MenuNode, parent: MenuNode | null): void => {
+  const push = (node: MenuNode, parent: MenuNode | null, top: MenuNode): void => {
     if (node.route && node.show) {
       // Top-level items keep their own icon; nested ones fall back to shortcutIcon, then the parent's.
       const icon = parent ? (node.icon ?? node.shortcutIcon ?? parent.icon) : node.icon;
-      out.push({ name: node.name, route: node.route, icon, parent: parent?.name ?? null });
+      out.push({
+        name: node.name,
+        route: node.route,
+        icon,
+        parent: parent?.name ?? null,
+        section: top.name,
+        sectionIcon: top.icon,
+        dashboard: node.dashboard === true,
+      });
     }
   };
   for (const item of sidebar) {
-    if (item.route && item.show) push(item, null);
+    if (item.route && item.show) push(item, null, item);
     else if (item.childrens?.length) {
       for (const child of item.childrens) {
-        push(child, item);
-        for (const grandChild of child.childrens ?? []) push(grandChild, child);
+        push(child, item, item);
+        for (const grandChild of child.childrens ?? []) push(grandChild, child, item);
       }
     }
   }
