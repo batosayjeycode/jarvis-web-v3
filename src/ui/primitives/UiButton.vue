@@ -6,7 +6,7 @@ import type { IconName } from './icons';
 import UiIcon from './UiIcon.vue';
 import UiSpinner from './UiSpinner.vue';
 
-export type ButtonVariant = 'default' | 'primary' | 'info' | 'success' | 'warning' | 'danger' | 'ghost';
+export type ButtonVariant = 'default' | 'primary' | 'outline' | 'info' | 'success' | 'warning' | 'danger' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const props = withDefaults(

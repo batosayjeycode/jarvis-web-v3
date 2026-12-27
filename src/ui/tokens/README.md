@@ -44,6 +44,27 @@ colours are a design decision, and an unreviewed dark palette would be shipped u
 | Password reveal                  | eye icon                                      | "Show / Hide" text button                                                                                   | no icon font                           |
 | Toast                            | vue-toasted                                   | own region, same position, 2s duration and look                                                             |                                        |
 
-**Known exception:** the input border stays legacy `#e5e5e5` (1.3:1, below WCAG 1.4.11). A darker
-border (≥ `#949494`) needs design approval. The test pins the exception so that changing it is a
-deliberate decision.
+## Design system (2026-12 refresh)
+
+A calmer, enterprise look: neutral greys, one brand accent, hairline borders, soft elevation. Same
+components, props and behaviour; only the look changed.
+
+| Area              | Before                                     | Now                                                                                                                      |
+| ----------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Scale             | 14px body, 2-6px radius                    | 13px controls, radius 4 / 6 / 10 / 14 (modal), headings weight 600 with slight negative tracking                         |
+| Controls          | mixed 28-38px                              | one height token: `--jv-control-height` 36px (sm 30, lg 44); fields, selects and buttons align                           |
+| Buttons           | solid colour per variant, orange secondary | default = white secondary; primary brand fill; `outline`, `ghost`, soft `info`/`success`/`warning` tints; solid `danger` |
+| Fields            | 1px border, 1px focus ring                 | `--jv-color-border-input`, darker on hover, brand border plus a 3px soft ring on focus                                   |
+| Page              | page-specific headers                      | `UiPageHeader` (title, description, actions) inside `.jv-page` (16px rhythm)                                             |
+| Panels and cards  | box shadow, no border                      | 1px border, radius 10, faint shadow                                                                                      |
+| Tables            | zebra rows                                 | subtle header band, hairline rows, hover tint; busy bar in brand colour                                                  |
+| Pagination        | link-blue outlined buttons                 | compact neutral Prev/Next with chevrons, boxed page and size fields                                                      |
+| Popovers, menus   | shadow only                                | 1px border plus `--jv-shadow-popover`, short pop-in                                                                      |
+| Tooltips, tags    | square                                     | small dark tooltip with fade; pill tags                                                                                  |
+| Empty/error state | bare icon                                  | icon in a tinted disc (brand / danger)                                                                                   |
+
+**Known exception:** borders stay below WCAG 1.4.11's 3:1, as in legacy. `--jv-color-border`
+(`#e3e6eb`, 1.25:1) and the new field border `--jv-color-border-input` (`#cdd2da`, 1.5:1) are
+decorative hairlines; fields are also identified by their visible label, and the hover border
+(`#a9b0bc`, 2.2:1) and focus border (`#5d598d`, 6.4:1) are stronger. A ≥3:1 field border
+(≥ `#949494`) needs design approval. The test pins `color-border` so changing it is a deliberate decision.

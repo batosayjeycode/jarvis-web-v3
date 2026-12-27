@@ -18,7 +18,7 @@ withDefaults(defineProps<{ label: string; disabled?: boolean }>(), { disabled: f
   gap: var(--jv-space-2);
   align-items: center;
   min-height: 24px;
-  color: var(--jv-color-text);
+  color: var(--jv-color-text-strong);
   cursor: pointer;
 }
 

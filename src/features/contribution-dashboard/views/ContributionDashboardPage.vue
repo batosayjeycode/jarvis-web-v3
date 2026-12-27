@@ -2,7 +2,7 @@
 // Contribution Dashboard (legacy /sinclair/contribution-dashboard). Layout and composition only;
 // rules live in ../model, state in ../composables. See ../README.md.
 import { computed } from 'vue';
-import { UiCard, UiEmptyState, UiErrorState, UiTabs, type TabItem } from '@/ui/primitives';
+import { UiCard, UiEmptyState, UiErrorState, UiTabs, type TabItem, UiPageHeader, UiIcon } from '@/ui/primitives';
 import ContributionFilters from '../components/ContributionFilters.vue';
 import ContributionTable from '../components/ContributionTable.vue';
 import { useContributionDashboard } from '../composables/useContributionDashboard';
@@ -47,13 +47,15 @@ const isEmptyResult = computed(() => page.table.value !== null && page.table.val
 </script>
 
 <template>
-  <div class="contribution-page">
-    <div class="contribution-page__head">
-      <h1 class="contribution-page__title">Contribution Dashboard</h1>
-      <RouterLink v-if="page.canConfigure.value && configLink" :to="configLink" class="jv-button jv-button--warning">
-        Config Permission
-      </RouterLink>
-    </div>
+  <div class="contribution-page jv-page">
+    <UiPageHeader title="Contribution Dashboard" description="Each store's share of the top-selling items.">
+      <template v-if="page.canConfigure.value && configLink" #actions>
+        <RouterLink :to="configLink" class="jv-button">
+          <UiIcon name="cogs" :size="16" />
+          Config Permission
+        </RouterLink>
+      </template>
+    </UiPageHeader>
 
     <p v-if="!page.tab.value" class="contribution-page__none">
       You don't have access to any Contribution Dashboard tab.
@@ -125,20 +127,6 @@ const isEmptyResult = computed(() => page.table.value !== null && page.table.val
 </template>
 
 <style scoped lang="scss">
-.contribution-page__head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--jv-space-2);
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--jv-space-3);
-}
-
-.contribution-page__title {
-  margin: 0;
-  font-size: var(--jv-font-size-h4);
-}
-
 .contribution-page__panel {
   margin-top: var(--jv-space-3);
 }

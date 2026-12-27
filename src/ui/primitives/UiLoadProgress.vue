@@ -48,14 +48,13 @@ const text = computed(() => `Loaded ${fmt(props.loaded)} of ${fmt(props.total)} 
 .ui-load-progress__track {
   height: 6px;
   overflow: hidden;
-  border-radius: var(--jv-radius-sm);
-  background: var(--jv-color-bg-subtle);
-  box-shadow: inset 0 0 0 1px var(--jv-color-border);
+  border-radius: 999px;
+  background: var(--jv-color-bg-muted);
 }
 
 .ui-load-progress__bar {
   height: 100%;
-  background: var(--jv-color-action-info);
+  background: var(--jv-color-action-primary);
   transition: width 0.2s ease-out;
 
   @media (prefers-reduced-motion: reduce) {

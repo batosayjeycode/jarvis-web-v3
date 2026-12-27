@@ -62,7 +62,7 @@ const { onKeydown, onBackdrop } = useOverlay(toRef(open), panel, { persistent: (
   flex-direction: column;
   max-width: 100%;
   background: var(--jv-color-bg-surface);
-  box-shadow: var(--jv-shadow-sm);
+  box-shadow: var(--jv-shadow-modal);
 
   &--right {
     right: 0;

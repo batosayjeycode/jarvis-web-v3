@@ -93,5 +93,7 @@ const { onKeydown, onBackdrop } = useOverlay(toRef(open), panel, {
   display: flex;
   gap: var(--jv-space-2);
   justify-content: flex-end;
+  padding-top: var(--jv-space-4);
+  border-top: 1px solid var(--jv-color-border-subtle);
 }
 </style>

@@ -6,13 +6,13 @@
 // legacy value is noted next to it ("legacy: …"); see ../../README.md → Differences from legacy.
 
 // ---- surfaces ---------------------------------------------------------------------------------
-$color-bg-app: #f0f0f0; // .content-router-dashboard
+$color-bg-app: #f4f5f7; // page background (legacy #f0f0f0; v3 cool light grey)
 $color-bg-surface: #ffffff; // .panel, .box, header
-$color-bg-subtle: #fcfdfe; // even table rows, .panel__footer
-$color-bg-muted: #f2f2f2; // disabled controls
+$color-bg-subtle: #f8f9fb; // table header, panel footer, quiet hover fills (legacy #fcfdfe)
+$color-bg-muted: #f1f2f4; // disabled controls
 $color-bg-page-bar: #ffffff; // breadcrumb bar (legacy #e4e6e7; v3 white bar with a hairline edge)
-$color-bg-row-hover: #e5f2ff; // tr:hover
-$color-bg-input-focus: #fefbe2; // .form-control:focus
+$color-bg-row-hover: #f4f3fb; // row / option hover: a whisper of the brand lilac (legacy #e5f2ff)
+$color-bg-input-focus: #ffffff; // focused field stays white (legacy yellow #fefbe2)
 // Charts (ADR-005, ECharts). Categorical slots in this fixed, colour-blind-safe order (validated: worst
 // adjacent CVD ΔE 11.8, normal-vision ΔE 20.5 on white). Slots 2–5 are under 3:1 on white, so every chart
 // keeps its "View as table" and labels (relief rule). Series take slots in order and are never cycled:
@@ -21,13 +21,14 @@ $chart-series: (#257de0, #f47230, #00b894, #f2a600, #ee7fac, #008a17, #6a4ce2, #
 $chart-grid: #e7e7e7; // gridline hairline
 $chart-axis: #c2c2c2; // baseline / axis line
 $color-highlight: #ffff00; // mark (legacy `mark { background: #ff0 }`): search matches in results
-$color-bg-overlay: rgba(0, 0, 0, 0.5); // .modal-mask
+$color-bg-overlay: rgba(17, 19, 28, 0.45); // modal / drawer backdrop
 
 // ---- text ---------------------------------------------------------------------------------------
-$color-text-primary: #495b62; // body
-$color-text-strong: #21292c; // headings
-$color-text-control: #555555; // .button, inputs
-$color-text-muted: #666666; // legacy: #979797 (2.9:1); passes on white, page grey and page bar
+$color-text-primary: #434956; // body (legacy #495b62)
+$color-text-strong: #1c2028; // headings, values (legacy #21292c)
+$color-text-control: #2f3440; // control text (legacy #555555)
+$color-text-muted: #636a77; // legacy: #979797 (2.9:1); passes on white, page grey and page bar
+$color-text-placeholder: #737985; // 4.6:1 on white
 $color-text-disabled: #999999; // disabled controls (exempt from contrast rules)
 $color-text-inverse: #ffffff;
 $color-text-success: #4a7525; // success text/icons (the legacy green fill is 2.3:1 on white)
@@ -37,11 +38,13 @@ $color-text-danger: #b8423e; // error text on light tints (legacy: red)
 $color-text-link: #0075a1; // legacy: #00aff0 (2.5:1); passes on surface and app background
 
 // ---- borders ------------------------------------------------------------------------------------
-$color-border: #e5e5e5; // .form-control (1.3:1: legacy kept, see README)
-$color-border-strong: #cccccc; // .button
-$color-border-subtle: #eeeeee; // .panel__heading
-$color-border-row: #eaedef; // tbody tr
-$color-focus-ring: #008abd; // legacy hover/focus border (3.9:1)
+$color-border: #e3e6eb; // dividers, card edges (1.3:1, see README)
+$color-border-strong: #d0d4db; // secondary buttons, checkboxes
+$color-border-subtle: #eceef2; // inner dividers
+$color-border-row: #eef0f3; // table row dividers
+$color-border-input: #cdd2da; // text fields and field-like triggers (see README: below 3:1)
+$color-border-hover: #a9b0bc; // field / secondary button hover
+$color-focus-ring: #5d598d; // brand purple (legacy #008abd); 6.6:1 on white
 
 // ---- actions (legacy button variants) -----------------------------------------------------------
 $color-action-primary: #5d598d; // .btn-primary / .btn-purple
@@ -83,10 +86,10 @@ $color-nav-text-active: #a3a9b5; // legacy kept #8890a0 on the hover bg (3.3:1)
 // ---- page bar (breadcrumbs) ---------------------------------------------------------------------
 $color-crumb: #65676b; // legacy: #7b7d82 (3.3:1)
 $color-crumb-current: $color-text-strong; // legacy blue #0090d9 (2.8:1); v3 dark ink
-$color-tab-inactive: #626c70; // legacy: rgba(73, 91, 98, 0.7) ≈ #7f8c91 (2.9:1)
+$color-tab-inactive: #5c6370; // legacy: rgba(73, 91, 98, 0.7) ≈ #7f8c91 (2.9:1)
 
 // ---- toast (vue-toasted default look) -----------------------------------------------------------
-$color-toast-bg: #353535;
+$color-toast-bg: #1f232b; // tooltips (dark ink)
 
 // ---- typography ---------------------------------------------------------------------------------
 // Font policy: only free-licence families. Legacy body text is Roboto (Apache-2.0, Google Fonts),
@@ -99,15 +102,17 @@ $font-family-base:
   'Noto Sans',
   sans-serif;
 $font-size-base: 14px; // 0.875em of 16px
-$font-size-sm: 12px;
-$font-size-xs: 11px; // breadcrumbs
-$line-height-base: 1.45;
-$letter-spacing-base: 0.01em;
-$font-size-h5: 18px;
-$font-size-h4: 22px;
-$font-size-h3: 27px;
-$font-size-h2: 31px;
-$font-size-h1: 44px;
+$font-size-sm: 13px; // labels, table headers, secondary text (legacy 12px)
+$font-size-xs: 12px; // captions, badges (legacy 11px)
+$line-height-base: 1.5;
+$letter-spacing-base: 0;
+$font-size-title: 22px; // page title
+$font-size-h5: 16px; // card, modal and empty-state titles (legacy 18px)
+$font-size-h4: 20px;
+$font-size-h3: 24px;
+$font-size-h2: 28px;
+$font-size-h1: 36px;
+$font-weight-heading: 600;
 
 // ---- spacing (4 px base), radius, elevation ----------------------------------------------------
 $space-1: 4px;
@@ -117,17 +122,30 @@ $space-4: 16px;
 $space-5: 24px;
 $space-6: 32px;
 
-$radius-sm: 2px; // controls
-$radius-md: 4px; // panels
-$radius-lg: 6px; // boxes, popovers
+$radius-xs: 4px; // checkboxes, inline chips
+$radius-sm: 6px; // controls: buttons, fields, menu items (legacy 2px)
+$radius-md: 10px; // cards, panels (legacy 4px)
+$radius-lg: 10px; // popovers, menus (legacy 6px)
+$radius-modal: 14px; // dialogs, drawers
 $radius-xl: 16px; // hero panels (home)
 
+// Control sizes: one height for every button, field and field-like trigger.
+$control-height: 36px; // legacy 35px buttons / 38px fields
+$control-height-sm: 30px;
+$control-height-lg: 44px;
+
+// Elevation: soft, cool, low. Cards sit on a hairline border with almost no shadow; only floating layers lift.
+$shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05); // buttons, fields
 $shadow-sm:
-  0 1px 3px rgba(0, 0, 0, 0.12),
-  0 1px 2px rgba(0, 0, 0, 0.24); // b_sh_def
-$shadow-panel: rgba(0, 0, 0, 0.1) 0 2px 0; // .panel
+  0 1px 2px rgba(16, 24, 40, 0.06),
+  0 1px 3px rgba(16, 24, 40, 0.1); // raised boxes (legacy b_sh_def)
+$shadow-panel: 0 1px 2px rgba(16, 24, 40, 0.04); // cards (legacy hard 2px bottom edge)
+$shadow-popover:
+  0 12px 32px -8px rgba(16, 24, 40, 0.18),
+  0 4px 8px -4px rgba(16, 24, 40, 0.06); // menus, popovers, pickers
+$shadow-modal: 0 24px 64px -12px rgba(16, 24, 40, 0.3); // dialogs, drawers
 $shadow-overlay: 4px 0 16px rgba(0, 0, 0, 0.3); // unpinned sidebar opened over the page
-$shadow-inset-disabled: #e6e6e6 0 -2px 0 inset;
+$shadow-inset-disabled: none; // legacy #e6e6e6 0 -2px 0 inset
 
 // ---- heat bands (Contribution Dashboard: distance from the Grand Total) -------------------------
 // Legacy hues kept. Text (and two backgrounds) adjusted for AA: legacy #656565 on the light bands and

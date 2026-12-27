@@ -15,6 +15,8 @@ import {
   UiPagination,
   type DataColumn,
   type DataSort,
+  UiPageHeader,
+  UiIcon,
 } from '@/ui/primitives';
 import SocoProductFilters from '../components/SocoProductFilters.vue';
 import { MENU_NAME, useSocoProduct } from '../composables/useSocoProduct';
@@ -82,13 +84,15 @@ const text = (row: SocoRow, column: DataColumn): string => cellText(row, column.
 </script>
 
 <template>
-  <div class="soco-product">
-    <div class="soco-product__head">
-      <h1 class="soco-product__title">SOCO Product</h1>
-      <RouterLink v-if="page.canConfigure.value" :to="configLink" class="jv-button jv-button--warning">
-        Config Permission
-      </RouterLink>
-    </div>
+  <div class="soco-product jv-page">
+    <UiPageHeader title="SOCO Product" description="Products with their channels, reviews and tag levels.">
+      <template v-if="page.canConfigure.value" #actions>
+        <RouterLink :to="configLink" class="jv-button">
+          <UiIcon name="cogs" :size="16" />
+          Config Permission
+        </RouterLink>
+      </template>
+    </UiPageHeader>
 
     <p v-if="!page.canRead.value" class="soco-product__none">You don't have access to SOCO products.</p>
     <UiCard v-else>
@@ -207,20 +211,6 @@ const text = (row: SocoRow, column: DataColumn): string => cellText(row, column.
 </template>
 
 <style scoped lang="scss">
-.soco-product__head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--jv-space-2);
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--jv-space-3);
-}
-
-.soco-product__title {
-  margin: 0;
-  font-size: var(--jv-font-size-h4);
-}
-
 .soco-product__rule {
   margin: var(--jv-space-4) 0;
   border: 0;

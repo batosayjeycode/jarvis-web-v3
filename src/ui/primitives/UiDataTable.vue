@@ -79,7 +79,7 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
         <thead>
           <tr v-if="headerGroups.length" class="ui-table__groups">
             <template v-for="(group, g) in headerGroups" :key="`g${g}`">
-              <td v-if="!group.label" :colspan="group.span"></td>
+              <td v-if="!group.label" :colspan="group.span" class="ui-table__group-gap"></td>
               <th v-else scope="colgroup" :colspan="group.span" class="ui-table__group">{{ group.label }}</th>
             </template>
           </tr>
@@ -193,7 +193,7 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
     position: absolute;
     width: 30%;
     height: 100%;
-    background: var(--jv-color-action-info);
+    background: var(--jv-color-action-primary);
     animation: ui-table-busy 1.2s ease-in-out infinite;
   }
 }
@@ -239,10 +239,6 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
     background: var(--jv-color-bg-surface);
   }
 
-  tbody > tr:nth-child(even) > * {
-    background: var(--jv-color-bg-subtle);
-  }
-
   tbody > tr:hover > * {
     background: var(--jv-color-bg-row-hover);
   }
@@ -251,6 +247,15 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
   tfoot td {
     font-weight: 600;
   }
+}
+
+// The header band has softly rounded top corners.
+.ui-table__table thead tr:first-child > :first-child {
+  border-top-left-radius: var(--jv-radius-sm);
+}
+
+.ui-table__table thead tr:first-child > :last-child {
+  border-top-right-radius: var(--jv-radius-sm);
 }
 
 .ui-table__cell--end {
@@ -279,6 +284,10 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
   }
 }
 
+.ui-table__group-gap {
+  background: var(--jv-color-bg-subtle);
+}
+
 .ui-table__group {
   text-align: center;
   border-bottom: 1px solid var(--jv-color-border-row);
@@ -287,6 +296,7 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
 thead .ui-table__cell--sticky,
 thead .ui-table__cell--sticky-first {
   z-index: 2;
+  background: var(--jv-color-bg-subtle);
 }
 
 .ui-table__sort {
@@ -302,8 +312,14 @@ thead .ui-table__cell--sticky-first {
   cursor: pointer;
 }
 
+.ui-table__sort {
+  &:hover {
+    color: var(--jv-color-text-strong);
+  }
+}
+
 .ui-table__sort-idle {
-  opacity: 0.45;
+  opacity: 0.35;
 }
 
 .ui-table__empty {

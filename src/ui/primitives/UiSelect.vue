@@ -104,12 +104,12 @@ const groups = computed(() => {
   gap: var(--jv-space-2);
   align-items: center;
   justify-content: space-between;
-  min-height: 38px;
+  min-height: var(--jv-control-height);
   text-align: left;
   cursor: pointer;
 
   &--sm {
-    min-height: 28px;
+    min-height: var(--jv-control-height-sm);
     padding-top: var(--jv-space-1);
     padding-bottom: var(--jv-space-1);
   }
@@ -136,9 +136,11 @@ const groups = computed(() => {
   min-width: var(--reka-select-trigger-width);
   max-height: min(320px, var(--reka-select-content-available-height));
   overflow: hidden;
+  border: 1px solid var(--jv-color-border);
   border-radius: var(--jv-radius-lg);
   background: var(--jv-color-bg-surface);
-  box-shadow: var(--jv-shadow-sm);
+  box-shadow: var(--jv-shadow-popover);
+  animation: jv-pop var(--jv-motion-fast) ease-out;
 }
 
 .ui-select__viewport {

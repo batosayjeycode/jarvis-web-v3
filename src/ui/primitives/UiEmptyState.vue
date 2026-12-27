@@ -12,7 +12,9 @@ const emit = defineEmits<{ 'clear-filters': [] }>();
 
 <template>
   <div class="jv-state" role="status">
-    <UiIcon :name="variant === 'no-match' ? 'filter' : 'info'" :size="32" />
+    <span class="ui-state__icon" aria-hidden="true">
+      <UiIcon :name="variant === 'no-match' ? 'filter' : 'info'" :size="22" />
+    </span>
     <p class="jv-state__title">
       {{ title ?? (variant === 'no-match' ? 'No results match your filters' : 'No data yet') }}
     </p>
@@ -23,6 +25,18 @@ const emit = defineEmits<{ 'clear-filters': [] }>();
 </template>
 
 <style scoped lang="scss">
+.ui-state__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--jv-space-1);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--jv-color-action-primary) 10%, var(--jv-color-bg-surface));
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--jv-color-action-primary) 5%, transparent);
+  color: var(--jv-color-action-primary);
+}
+
 .ui-state__text {
   max-width: 48ch;
   margin: 0;

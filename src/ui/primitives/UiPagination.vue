@@ -4,6 +4,7 @@
 // page decides what a change means (ADR-015).
 import { computed, ref, watch } from 'vue';
 import { useUiId } from './composables/useId';
+import UiIcon from './UiIcon.vue';
 
 const page = defineModel<number>('page', { required: true });
 const pageSize = defineModel<number>('pageSize', { required: true });
@@ -91,13 +92,13 @@ function go(target: number): void {
         :disabled="page <= 1"
         @click="go(page - 1)"
       >
-        Prev<span class="jv-visually-hidden">ious page</span>
+        <UiIcon name="chevron-left" :size="14" />Prev<span class="jv-visually-hidden">ious page</span>
       </button>
       <label :for="goId" class="jv-visually-hidden">Go to page</label>
       <input
         :id="goId"
         v-model="goText"
-        class="ui-pagination__go-input"
+        class="jv-input ui-pagination__go-input"
         type="text"
         inputmode="numeric"
         @keydown.enter.prevent="go(Number(goText))"
@@ -110,7 +111,7 @@ function go(target: number): void {
         :disabled="page >= pageCount"
         @click="go(page + 1)"
       >
-        Next<span class="jv-visually-hidden"> page</span>
+        Next<span class="jv-visually-hidden"> page</span><UiIcon name="chevron-right" :size="14" />
       </button>
     </nav>
   </div>
@@ -123,10 +124,11 @@ function go(target: number): void {
   gap: var(--jv-space-3) var(--jv-space-4);
   align-items: center;
   justify-content: space-between;
-  margin-top: var(--jv-space-4);
-  padding-top: var(--jv-space-4);
+  margin-top: var(--jv-space-3);
+  padding-top: var(--jv-space-3);
   border-top: 1px solid var(--jv-color-border-subtle);
-  color: var(--jv-color-text-primary);
+  color: var(--jv-color-text-muted);
+  font-size: var(--jv-font-size-sm);
 }
 
 .ui-pagination__size,
@@ -142,61 +144,69 @@ function go(target: number): void {
   white-space: nowrap;
 }
 
-// legacy: a compact box between "Display" and the total, not a full-width field.
-.ui-pagination__size-input {
+// Compact boxed fields, centred numbers.
+.ui-pagination__size-input,
+.ui-pagination__go-input {
   flex: none;
-  width: 120px;
+  min-height: var(--jv-control-height-sm);
+  padding: 0 var(--jv-space-2);
+  font-size: var(--jv-font-size-sm);
+  text-align: center;
+}
+
+.ui-pagination__size-input {
+  width: 64px;
+}
+
+.ui-pagination__go-input {
+  width: 52px;
 }
 
 .ui-pagination__nav {
+  gap: 6px;
   margin-left: auto;
 }
 
-// legacy pagination-new: light bordered buttons; the enabled one in the link colour (legacy's lighter blue
-// fails contrast, so the accessible link token), the disabled one greyed.
-.ui-pagination__step {
-  min-width: 36px;
-  height: 36px;
-  padding: 0 var(--jv-space-3);
-  border: 1px solid var(--jv-color-text-link);
-  border-radius: var(--jv-radius-md);
-  background: var(--jv-color-bg-surface);
-  color: var(--jv-color-text-link);
-  font: inherit;
-  cursor: pointer;
+.ui-pagination__count {
+  margin-right: 2px;
+}
 
-  &:hover:not(:disabled) {
-    background: var(--jv-color-bg-subtle);
+.ui-pagination__step {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  height: var(--jv-control-height-sm);
+  padding: 0 10px;
+  border: 1px solid var(--jv-color-border-strong);
+  border-radius: var(--jv-radius-sm);
+  background: var(--jv-color-bg-surface);
+  box-shadow: var(--jv-shadow-xs);
+  color: var(--jv-color-text-strong);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--jv-motion-fast),
+    border-color var(--jv-motion-fast);
+
+  &--prev {
+    padding-left: 6px;
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--jv-color-focus-ring);
-    outline-offset: 2px;
+  &--next {
+    padding-right: 6px;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--jv-color-border-hover);
+    background: var(--jv-color-bg-subtle);
   }
 
   &:disabled {
-    border-color: var(--jv-color-border);
-    background: var(--jv-color-bg-subtle);
+    box-shadow: none;
     color: var(--jv-color-text-muted);
     cursor: not-allowed;
-  }
-}
-
-// legacy .page-input: underlined, centred.
-.ui-pagination__go-input {
-  width: 72px;
-  padding: var(--jv-space-1) 0;
-  border: 0;
-  border-bottom: 1px solid var(--jv-color-border-strong);
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: center;
-
-  &:focus-visible {
-    outline: 2px solid var(--jv-color-focus-ring);
-    outline-offset: 2px;
+    opacity: 0.55;
   }
 }
 </style>

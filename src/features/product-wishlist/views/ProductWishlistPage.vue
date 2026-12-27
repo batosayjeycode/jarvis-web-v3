@@ -13,6 +13,8 @@ import {
   UiPagination,
   type DataColumn,
   type DataSort,
+  UiPageHeader,
+  UiIcon,
 } from '@/ui/primitives';
 import ProductWishlistFilters from '../components/ProductWishlistFilters.vue';
 import { MENU_NAME, useProductWishlist } from '../composables/useProductWishlist';
@@ -77,13 +79,15 @@ const text = (row: WishlistRow, column: DataColumn): string => cellText(row, col
 </script>
 
 <template>
-  <div class="product-wishlist">
-    <div class="product-wishlist__head">
-      <h1 class="product-wishlist__title">Product Wishlist</h1>
-      <RouterLink v-if="page.canConfigure.value" :to="configLink" class="jv-button jv-button--warning">
-        Config Permission
-      </RouterLink>
-    </div>
+  <div class="product-wishlist jv-page">
+    <UiPageHeader title="Product Wishlist" description="How often each product variant was wishlisted.">
+      <template v-if="page.canConfigure.value" #actions>
+        <RouterLink :to="configLink" class="jv-button">
+          <UiIcon name="cogs" :size="16" />
+          Config Permission
+        </RouterLink>
+      </template>
+    </UiPageHeader>
 
     <p v-if="!page.canRead.value" class="product-wishlist__none">You don't have access to product wishlists.</p>
     <UiCard v-else>
@@ -181,20 +185,6 @@ const text = (row: WishlistRow, column: DataColumn): string => cellText(row, col
 </template>
 
 <style scoped lang="scss">
-.product-wishlist__head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--jv-space-2);
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--jv-space-3);
-}
-
-.product-wishlist__title {
-  margin: 0;
-  font-size: var(--jv-font-size-h4);
-}
-
 .product-wishlist__rule {
   margin: var(--jv-space-4) 0;
   border: 0;

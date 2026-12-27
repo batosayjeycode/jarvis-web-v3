@@ -12,6 +12,8 @@ import {
   UiSkeleton,
   type DataColumn,
   type DataSort,
+  UiPageHeader,
+  UiIcon,
 } from '@/ui/primitives';
 import { UiChart } from '@/ui/chart';
 import { formatPrice } from '@/platform/format/number';
@@ -65,13 +67,15 @@ const format = (v: number): string => formatPrice(v);
 </script>
 
 <template>
-  <div class="footfall">
-    <div class="footfall__head">
-      <h1 class="footfall__title">Footfall</h1>
-      <RouterLink v-if="page.canConfigure.value" :to="configLink" class="jv-button jv-button--warning">
-        Config Permission
-      </RouterLink>
-    </div>
+  <div class="footfall jv-page">
+    <UiPageHeader title="Footfall" description="Visitors entering and leaving each store over time.">
+      <template v-if="page.canConfigure.value" #actions>
+        <RouterLink :to="configLink" class="jv-button">
+          <UiIcon name="cogs" :size="16" />
+          Config Permission
+        </RouterLink>
+      </template>
+    </UiPageHeader>
 
     <p v-if="!page.canRead.value" class="footfall__none">You don't have access to footfall.</p>
     <UiCard v-else>
@@ -165,20 +169,6 @@ const format = (v: number): string => formatPrice(v);
 
 <style scoped lang="scss">
 @use '@/ui/tokens/breakpoints' as bp;
-
-.footfall__head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--jv-space-2);
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--jv-space-3);
-}
-
-.footfall__title {
-  margin: 0;
-  font-size: var(--jv-font-size-h4);
-}
 
 .footfall__rule {
   margin: var(--jv-space-4) 0;

@@ -1,102 +1,169 @@
 // Shared component classes (BEM, `jv-` prefix). Theme-agnostic: CSS custom properties only, so
 // every theme reuses this partial (see a non-default theme's _components.scss: one @forward).
-// Ported from legacy sass/components: button, form, panel, table, modal, dropdown, tabs, badge.
-// The Vue primitives in ui/primitives (P1-UI-*) render these classes.
+// Class names and variants come from legacy sass/components (button, form, panel, table, modal, dropdown, tabs,
+// badge); the v3 look is a quieter system: one control height, hairline borders, low elevation, soft tints for
+// secondary emphasis and a brand-purple focus ring. The Vue primitives in ui/primitives render these classes.
 
-// ---- button (legacy .button + btn-* variants) ---------------------------------------------------
+// ---- motion helpers -----------------------------------------------------------------------------
+@keyframes jv-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+@keyframes jv-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+// ---- button -------------------------------------------------------------------------------------
+// default = secondary (white, hairline border); primary = brand fill; outline = brand outline; info = soft brand
+// tint; success / warning = soft status tints; danger = destructive fill; ghost = no chrome.
 .jv-button {
   position: relative;
   display: inline-flex;
-  gap: var(--jv-space-2);
+  gap: 6px;
   align-items: center;
   justify-content: center;
-  height: 35px;
-  padding: var(--jv-space-2) var(--jv-space-3);
+  height: var(--jv-control-height);
+  padding: 0 14px;
   border: 1px solid var(--jv-color-border-strong);
   border-radius: var(--jv-radius-sm);
   background: var(--jv-color-bg-surface);
-  color: var(--jv-color-text-control);
-  cursor: pointer;
+  box-shadow: var(--jv-shadow-xs);
+  color: var(--jv-color-text-strong);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
   transition:
     background-color var(--jv-motion-fast),
-    border-color var(--jv-motion-fast);
+    border-color var(--jv-motion-fast),
+    box-shadow var(--jv-motion-fast),
+    color var(--jv-motion-fast),
+    transform var(--jv-motion-fast);
 
-  &:hover {
-    border-color: var(--jv-color-action-hover-border);
-    background: var(--jv-color-action-hover);
-    color: var(--jv-color-text-inverse);
+  &:where(:not(:disabled, [aria-disabled='true'])) {
+    &:hover {
+      border-color: var(--jv-color-border-hover);
+      background: var(--jv-color-bg-subtle);
+      text-decoration: none;
+    }
+
+    &:active {
+      background: var(--jv-color-bg-muted);
+      transform: translateY(0.5px);
+    }
   }
 
   &:disabled,
   &[aria-disabled='true'] {
-    border-color: var(--jv-color-text-disabled);
-    background: var(--jv-color-bg-muted);
-    box-shadow: var(--jv-shadow-inset-disabled);
-    color: var(--jv-color-text-disabled);
+    box-shadow: none;
     cursor: not-allowed;
+    opacity: 0.5;
   }
 
   &--primary {
     border-color: var(--jv-color-action-primary);
     background: var(--jv-color-action-primary);
+    box-shadow:
+      var(--jv-shadow-xs),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
     color: var(--jv-color-text-inverse);
 
-    &:hover {
+    &:where(:not(:disabled, [aria-disabled='true'])):hover,
+    &:where(:not(:disabled, [aria-disabled='true'])):active {
       border-color: var(--jv-color-action-primary-hover);
       background: var(--jv-color-action-primary-hover);
     }
   }
 
-  &--info {
-    border-color: var(--jv-color-action-info-hover);
-    background: var(--jv-color-action-info);
-    color: var(--jv-color-text-inverse);
+  &--outline {
+    border-color: color-mix(in srgb, var(--jv-color-action-primary) 55%, transparent);
+    background: transparent;
+    box-shadow: none;
+    color: var(--jv-color-action-primary);
 
-    &:hover {
-      border-color: var(--jv-color-action-info-hover);
-      background: var(--jv-color-action-info-hover);
+    &:where(:not(:disabled, [aria-disabled='true'])):hover,
+    &:where(:not(:disabled, [aria-disabled='true'])):active {
+      border-color: var(--jv-color-action-primary);
+      background: color-mix(in srgb, var(--jv-color-action-primary) 8%, transparent);
+    }
+  }
+
+  &--info {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--jv-color-action-primary) 10%, var(--jv-color-bg-surface));
+    box-shadow: none;
+    color: var(--jv-color-action-primary);
+
+    &:where(:not(:disabled, [aria-disabled='true'])):hover,
+    &:where(:not(:disabled, [aria-disabled='true'])):active {
+      border-color: transparent;
+      background: color-mix(in srgb, var(--jv-color-action-primary) 17%, var(--jv-color-bg-surface));
     }
   }
 
   &--success {
-    border-color: var(--jv-color-status-success-strong);
-    background: var(--jv-color-status-success);
-    color: var(--jv-color-on-fill-dark);
+    border-color: color-mix(in srgb, var(--jv-color-status-success) 55%, var(--jv-color-bg-surface));
+    background: color-mix(in srgb, var(--jv-color-status-success) 18%, var(--jv-color-bg-surface));
+    box-shadow: none;
+    color: var(--jv-color-text-success);
 
-    &:hover {
+    &:where(:not(:disabled, [aria-disabled='true'])):hover,
+    &:where(:not(:disabled, [aria-disabled='true'])):active {
       border-color: var(--jv-color-status-success-strong);
-      background: var(--jv-color-status-success-strong);
-      color: var(--jv-color-on-fill-dark);
+      background: color-mix(in srgb, var(--jv-color-status-success) 28%, var(--jv-color-bg-surface));
     }
   }
 
   &--warning {
-    border-color: var(--jv-color-status-warning-strong);
-    background: var(--jv-color-status-warning);
-    color: var(--jv-color-on-fill-dark);
+    border-color: color-mix(in srgb, var(--jv-color-status-warning) 60%, var(--jv-color-bg-surface));
+    background: color-mix(in srgb, var(--jv-color-status-warning) 18%, var(--jv-color-bg-surface));
+    box-shadow: none;
+    color: var(--jv-color-text-warning);
 
-    &:hover {
+    &:where(:not(:disabled, [aria-disabled='true'])):hover,
+    &:where(:not(:disabled, [aria-disabled='true'])):active {
       border-color: var(--jv-color-status-warning-strong);
-      background: var(--jv-color-status-warning-strong);
-      color: var(--jv-color-on-fill-dark);
+      background: color-mix(in srgb, var(--jv-color-status-warning) 28%, var(--jv-color-bg-surface));
     }
   }
 
   &--danger {
-    border-color: var(--jv-color-status-danger-strong);
+    border-color: var(--jv-color-status-danger);
     background: var(--jv-color-status-danger);
     color: var(--jv-color-text-inverse);
 
-    &:hover {
+    &:where(:not(:disabled, [aria-disabled='true'])):hover,
+    &:where(:not(:disabled, [aria-disabled='true'])):active {
       border-color: var(--jv-color-status-danger-strong);
       background: var(--jv-color-status-danger-strong);
     }
   }
 
+  &--ghost {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+
+    &:where(:not(:disabled, [aria-disabled='true'])):hover,
+    &:where(:not(:disabled, [aria-disabled='true'])):active {
+      border-color: transparent;
+      background: var(--jv-color-bg-row-hover);
+      color: inherit;
+    }
+  }
+
   &--sm {
-    height: 28px;
-    padding: var(--jv-space-1) var(--jv-space-2);
+    gap: var(--jv-space-1);
+    height: var(--jv-control-height-sm);
+    padding: 0 10px;
     font-size: var(--jv-font-size-sm);
   }
 
@@ -106,31 +173,22 @@
 
   &--large {
     min-width: 120px;
-    height: 44px;
+    height: var(--jv-control-height-lg);
+    padding: 0 20px;
     font-size: var(--jv-font-size-h5);
-  }
-
-  &--ghost {
-    border-color: transparent;
-    background: transparent;
-    color: inherit;
-
-    &:hover {
-      border-color: transparent;
-      background: var(--jv-color-bg-row-hover);
-      color: inherit;
-    }
   }
 }
 
-// ---- form controls (legacy .form-control) -------------------------------------------------------
+// ---- form controls ------------------------------------------------------------------------------
 .jv-field {
   display: grid;
-  gap: var(--jv-space-1);
+  gap: 6px;
+  align-content: start;
 
   &__label {
-    color: var(--jv-color-text-primary);
+    color: var(--jv-color-text-strong);
     font-size: var(--jv-font-size-sm);
+    font-weight: 500;
   }
 
   &__error {
@@ -139,100 +197,146 @@
   }
 }
 
+// Text fields and field-like triggers (select, multi-select, date range) share this look.
 .jv-input {
   width: 100%;
-  padding: 9px var(--jv-space-3);
-  border: 1px solid var(--jv-color-border);
+  padding: 7px var(--jv-space-3);
+  border: 1px solid var(--jv-color-border-input);
   border-radius: var(--jv-radius-sm);
   background: var(--jv-color-bg-surface);
+  box-shadow: var(--jv-shadow-xs);
   color: var(--jv-color-text-control);
+  transition:
+    border-color var(--jv-motion-fast),
+    box-shadow var(--jv-motion-fast),
+    background-color var(--jv-motion-fast);
 
-  &:focus {
-    border-color: var(--jv-color-focus-ring);
-    background: var(--jv-color-bg-input-focus);
-    outline: 0;
+  // Single-line controls are exactly one control height, so fields, selects and buttons in a row line up.
+  &:is(input, select) {
+    height: var(--jv-control-height);
+    padding-block: 0;
   }
 
-  // Legacy shows only a 1px border colour change; v3 adds a 1px ring (2px in total) so keyboard
-  // focus is visible on text fields and on button triggers (select, multi-select, date range).
+  &:is(button) {
+    min-height: var(--jv-control-height);
+  }
+
+  &:hover:not(:focus, :focus-within, :disabled) {
+    border-color: var(--jv-color-border-hover);
+  }
+
+  // Any focus (mouse or keyboard) shows the brand edge and a soft ring; the global outline is replaced.
+  &:focus,
   &:focus-visible,
-  // Chromium moves focus into a date input's day/month/year segments, so the input itself never
-  // matches :focus-visible; give it the same ring whenever it has focus.
+  &:focus-within,
   &[type='date']:focus {
-    box-shadow: 0 0 0 1px var(--jv-color-focus-ring);
+    border-color: var(--jv-color-focus-ring);
+    background: var(--jv-color-bg-input-focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--jv-color-focus-ring) 18%, transparent);
+    outline: 0;
   }
 
   &:disabled {
     background: var(--jv-color-bg-muted);
+    box-shadow: none;
     color: var(--jv-color-text-disabled);
+    cursor: not-allowed;
   }
 
   &[aria-invalid='true'] {
     border-color: var(--jv-color-status-danger);
+
+    &:focus,
+    &:focus-visible {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--jv-color-status-danger) 18%, transparent);
+    }
   }
 }
 
-// ---- panel / card (legacy .panel, .box) ---------------------------------------------------------
+// ---- page frame ---------------------------------------------------------------------------------
+// A page: header (UiPageHeader), then its sections, evenly spaced.
+.jv-page {
+  display: grid;
+  gap: var(--jv-space-4);
+  min-width: 0;
+
+  > * {
+    min-width: 0;
+    margin: 0;
+  }
+}
+
+// ---- panel / card -------------------------------------------------------------------------------
 .jv-panel {
-  margin-bottom: 20px;
-  padding: var(--jv-space-1);
-  border: 1px solid var(--jv-color-border-subtle);
+  margin-bottom: var(--jv-space-4);
+  border: 1px solid var(--jv-color-border);
   border-radius: var(--jv-radius-md);
   background: var(--jv-color-bg-surface);
   box-shadow: var(--jv-shadow-panel);
 
+  .jv-page > & {
+    margin-bottom: 0;
+  }
+
   &__heading {
-    padding: var(--jv-space-3) var(--jv-space-4);
+    padding: 14px 20px;
     border-bottom: 1px solid var(--jv-color-border-subtle);
-    color: var(--jv-color-text-control);
+    color: var(--jv-color-text-strong);
   }
 
   &__body {
-    padding: var(--jv-space-3) var(--jv-space-4) 20px;
+    padding: 20px;
+
+    @media (max-width: 767px) {
+      padding: var(--jv-space-4);
+    }
   }
 
   &__footer {
-    margin: 0 calc(var(--jv-space-1) * -1) calc(var(--jv-space-1) * -1);
-    padding: 10px 15px;
+    padding: var(--jv-space-3) 20px;
     border-top: 1px solid var(--jv-color-border-subtle);
+    border-radius: 0 0 var(--jv-radius-md) var(--jv-radius-md);
     background: var(--jv-color-bg-subtle);
   }
 }
 
 .jv-box {
   padding: var(--jv-space-4);
-  border-radius: var(--jv-radius-lg);
+  border: 1px solid var(--jv-color-border);
+  border-radius: var(--jv-radius-md);
   background: var(--jv-color-bg-surface);
   box-shadow: var(--jv-shadow-sm);
 }
 
-// ---- table (legacy .table) ----------------------------------------------------------------------
+// ---- table --------------------------------------------------------------------------------------
+// Quiet header on a light band, hairline row dividers, no zebra; the hover tint follows the pointer.
 .jv-table {
   width: 100%;
   border-collapse: collapse;
 
   th,
   td {
-    padding: var(--jv-space-2) var(--jv-space-3);
+    padding: 10px 14px;
     text-align: left;
   }
 
-  th {
-    vertical-align: top;
-    color: var(--jv-color-text-strong);
+  thead th {
+    border-bottom: 1px solid var(--jv-color-border);
+    background: var(--jv-color-bg-subtle);
+    color: var(--jv-color-text-muted);
+    font-size: var(--jv-font-size-sm);
     font-weight: 600;
+    vertical-align: bottom;
+    white-space: nowrap;
   }
 
   td {
+    color: var(--jv-color-text-strong);
     vertical-align: middle;
   }
 
   tbody tr {
     border-bottom: 1px solid var(--jv-color-border-row);
-  }
-
-  tbody tr:nth-child(even) td {
-    background: var(--jv-color-bg-subtle);
   }
 
   tbody tr:hover td {
@@ -245,121 +349,148 @@
   }
 }
 
-// ---- modal (legacy .modal-mask + .box) ----------------------------------------------------------
+// ---- modal --------------------------------------------------------------------------------------
 .jv-modal {
   position: fixed;
   inset: 0;
   z-index: var(--jv-z-modal);
   display: grid;
   place-items: start center;
-  padding-top: 72px;
+  padding: 10vh var(--jv-space-4) var(--jv-space-4);
   background: var(--jv-color-bg-overlay);
+  backdrop-filter: blur(2px);
+  animation: jv-fade var(--jv-motion-base) ease;
 
   &__dialog {
-    width: min(100% - 2rem, var(--jv-modal-width, 400px));
+    width: min(100%, var(--jv-modal-width, 420px));
     padding: var(--jv-space-5);
-    border-radius: var(--jv-radius-lg);
+    border-radius: var(--jv-radius-modal);
     background: var(--jv-color-bg-surface);
-    box-shadow: var(--jv-shadow-sm);
+    box-shadow: var(--jv-shadow-modal);
+    animation: jv-pop var(--jv-motion-base) cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   &__title {
     margin: 0 0 var(--jv-space-2);
     color: var(--jv-color-text-strong);
     font-size: var(--jv-font-size-h5);
+    font-weight: 600;
   }
 }
 
-// ---- dropdown menu (legacy .ava-hover-wrp, dropdown) --------------------------------------------
+// ---- dropdown menu ------------------------------------------------------------------------------
 .jv-menu {
   position: absolute;
   z-index: var(--jv-z-dropdown);
   display: grid;
+  gap: 2px;
   min-width: max-content;
   margin: 0;
-  padding: var(--jv-space-2);
+  padding: 6px;
+  border: 1px solid var(--jv-color-border);
   border-radius: var(--jv-radius-lg);
   background: var(--jv-color-bg-surface);
-  box-shadow: var(--jv-shadow-sm);
+  box-shadow: var(--jv-shadow-popover);
   list-style: none;
+  animation: jv-pop var(--jv-motion-fast) ease-out;
 
   &__item {
     display: flex;
     gap: var(--jv-space-2);
     align-items: center;
     width: 100%;
-    padding: var(--jv-space-2) var(--jv-space-3);
+    min-height: 34px;
+    padding: 6px 10px;
     border: 0;
     border-radius: var(--jv-radius-sm);
     background: none;
     color: var(--jv-color-text-strong);
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
+    transition: background-color var(--jv-motion-fast);
 
-    &:hover,
+    &:hover {
+      background: var(--jv-color-bg-subtle);
+      text-decoration: none;
+    }
+
     &[aria-current='true'] {
       background: var(--jv-color-bg-row-hover);
-      text-decoration: none;
+      color: var(--jv-color-action-primary);
+      font-weight: 600;
     }
   }
 }
 
-// ---- tabs (legacy .nav-tabs) --------------------------------------------------------------------
+// ---- tabs ---------------------------------------------------------------------------------------
+// Underline tabs: sentence case, the selected one in ink with a brand bar.
 .jv-tabs {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--jv-space-5);
   margin: 0;
   padding: 0;
+  border-bottom: 1px solid var(--jv-color-border);
   list-style: none;
 
   &__tab {
-    padding: 15px 20px;
-    border: 1px solid transparent;
-    border-radius: 3px 3px 0 0;
+    margin-bottom: -1px;
+    padding: 10px 2px;
+    border: 0;
+    border-bottom: 2px solid transparent;
     background: none;
     color: var(--jv-color-tab-inactive);
-    font-size: var(--jv-font-size-sm);
-    text-transform: uppercase;
+    font-weight: 500;
     cursor: pointer;
+    transition:
+      color var(--jv-motion-fast),
+      border-color var(--jv-motion-fast);
+
+    &:hover {
+      color: var(--jv-color-text-strong);
+    }
 
     &[aria-selected='true'] {
-      border-color: var(--jv-color-border-subtle);
-      border-bottom-color: var(--jv-color-bg-surface);
-      background: var(--jv-color-bg-surface);
-      color: var(--jv-color-text-primary);
+      border-bottom-color: var(--jv-color-action-primary);
+      color: var(--jv-color-text-strong);
     }
   }
 }
 
-// ---- badge ------------------------------------------------------------------------------------
+// ---- badge --------------------------------------------------------------------------------------
 .jv-badge {
   display: inline-flex;
+  gap: var(--jv-space-1);
   align-items: center;
-  padding: 2px var(--jv-space-2);
-  border-radius: 10px;
+  min-height: 22px;
+  padding: 0 var(--jv-space-2);
+  border-radius: 999px;
   background: var(--jv-color-bg-muted);
-  color: var(--jv-color-text-strong);
-  font-size: var(--jv-font-size-sm);
+  color: var(--jv-color-text-primary);
+  font-size: var(--jv-font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
 
   &--success {
-    background: var(--jv-color-status-success);
-    color: var(--jv-color-on-fill-dark);
+    background: color-mix(in srgb, var(--jv-color-status-success) 22%, var(--jv-color-bg-surface));
+    color: var(--jv-color-text-success);
   }
 
   &--warning {
-    background: var(--jv-color-status-warning);
-    color: var(--jv-color-on-fill-dark);
+    background: color-mix(in srgb, var(--jv-color-status-warning) 24%, var(--jv-color-bg-surface));
+    color: var(--jv-color-text-warning);
   }
 
   &--danger {
-    background: var(--jv-color-status-danger);
-    color: var(--jv-color-text-inverse);
+    background: var(--jv-color-bg-danger-subtle);
+    color: var(--jv-color-text-danger);
   }
 }
 
-// ---- loading / empty / error ------------------------------------------------------------------
+// ---- loading / empty / error --------------------------------------------------------------------
 .jv-skeleton {
-  border-radius: var(--jv-radius-sm);
+  border-radius: var(--jv-radius-xs);
   background: linear-gradient(
     90deg,
     var(--jv-color-bg-muted) 25%,
@@ -380,7 +511,7 @@
   display: grid;
   gap: var(--jv-space-2);
   justify-items: center;
-  padding: var(--jv-space-6) var(--jv-space-4);
+  padding: 40px var(--jv-space-4);
   color: var(--jv-color-text-muted);
   text-align: center;
 
@@ -388,5 +519,6 @@
     margin: 0;
     color: var(--jv-color-text-strong);
     font-size: var(--jv-font-size-h5);
+    font-weight: 600;
   }
 }

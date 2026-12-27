@@ -28,10 +28,11 @@ const emit = defineEmits<{ remove: [] }>();
   display: inline-flex;
   gap: var(--jv-space-1);
   align-items: center;
-  padding: 2px var(--jv-space-2);
-  border: 1px solid var(--jv-color-border-strong);
-  border-radius: var(--jv-radius-sm);
-  background: var(--jv-color-bg-surface);
+  min-height: 26px;
+  padding: 0 4px 0 10px;
+  border: 1px solid var(--jv-color-border);
+  border-radius: 999px;
+  background: var(--jv-color-bg-subtle);
   color: var(--jv-color-text-strong);
   font-size: var(--jv-font-size-sm);
 }
@@ -43,9 +44,9 @@ const emit = defineEmits<{ remove: [] }>();
   height: 18px;
   padding: 0;
   border: 0;
-  border-radius: var(--jv-radius-sm);
+  border-radius: 50%;
   background: none;
-  color: var(--jv-color-text-control);
+  color: var(--jv-color-text-muted);
   cursor: pointer;
 
   &:hover {

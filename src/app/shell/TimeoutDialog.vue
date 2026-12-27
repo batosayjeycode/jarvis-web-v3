@@ -17,7 +17,7 @@ const open = computed({
   <UiModal v-model:open="open" title="Oops.." size="sm" role="alertdialog">
     <p class="jv-timeout__text">Etl Job is Running / Got Timeout Exception, Please try again</p>
     <template #footer>
-      <UiButton variant="info" size="lg" data-autofocus @click="session.requestRetry()">Try Again</UiButton>
+      <UiButton variant="primary" size="lg" data-autofocus @click="session.requestRetry()">Try Again</UiButton>
     </template>
   </UiModal>
 </template>

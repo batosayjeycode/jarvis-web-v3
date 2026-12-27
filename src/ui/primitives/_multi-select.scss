@@ -4,7 +4,7 @@
   gap: var(--jv-space-2);
   align-items: center;
   justify-content: space-between;
-  min-height: 38px;
+  min-height: var(--jv-control-height);
   text-align: left;
   cursor: pointer;
 
@@ -30,9 +30,11 @@
   width: max(var(--reka-popover-trigger-width), 280px);
   max-width: calc(100vw - 2rem);
   padding: var(--jv-space-2);
+  border: 1px solid var(--jv-color-border);
   border-radius: var(--jv-radius-lg);
   background: var(--jv-color-bg-surface);
-  box-shadow: var(--jv-shadow-sm);
+  box-shadow: var(--jv-shadow-popover);
+  animation: jv-pop var(--jv-motion-fast) ease-out;
 }
 
 .ui-ms__toolbar {
@@ -96,8 +98,8 @@
   place-items: center;
   width: 16px;
   height: 16px;
-  border: 1px solid var(--jv-color-text-control);
-  border-radius: var(--jv-radius-sm);
+  border: 1px solid var(--jv-color-border-hover);
+  border-radius: var(--jv-radius-xs);
   color: var(--jv-color-text-inverse);
 
   &[data-state='checked'],

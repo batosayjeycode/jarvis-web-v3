@@ -237,12 +237,6 @@ $white: var(--jv-hero-text);
   @return color-mix(in srgb, #{$color} #{$amount}, transparent);
 }
 
-.jv-home {
-  @include bp.down(laptop) {
-    padding: var(--jv-space-3);
-  }
-}
-
 // ---------------------------------------------------------------- hero
 .jv-home__hero {
   position: relative;

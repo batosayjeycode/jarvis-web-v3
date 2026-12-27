@@ -7,7 +7,10 @@ const meta = {
   component: UiButton,
   args: { variant: 'default', size: 'md', loading: false, disabled: false },
   argTypes: {
-    variant: { control: 'select', options: ['default', 'primary', 'info', 'success', 'warning', 'danger', 'ghost'] },
+    variant: {
+      control: 'select',
+      options: ['default', 'primary', 'outline', 'info', 'success', 'warning', 'danger', 'ghost'],
+    },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },
   render: (args) => ({ setup: () => () => h(UiButton, args, () => 'Save') }),
@@ -26,7 +29,7 @@ export const AllVariants: Story = {
       h(
         'div',
         { style: 'display:flex;gap:8px;flex-wrap:wrap' },
-        (['default', 'primary', 'info', 'success', 'warning', 'danger', 'ghost'] as const).map((variant) =>
+        (['default', 'primary', 'outline', 'info', 'success', 'warning', 'danger', 'ghost'] as const).map((variant) =>
           h(UiButton, { variant }, () => variant),
         ),
       ),

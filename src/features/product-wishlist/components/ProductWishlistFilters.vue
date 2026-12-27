@@ -42,7 +42,7 @@ const keyword = computed<string>({
     </div>
     <div class="wishlist-filters__actions">
       <UiButton type="submit" variant="primary" icon="search" :loading="searching">Search</UiButton>
-      <UiButton type="button" variant="warning" @click="emit('reset')">Reset</UiButton>
+      <UiButton type="button" icon="refresh" @click="emit('reset')">Reset</UiButton>
       <UiButton
         v-if="canExport"
         type="button"

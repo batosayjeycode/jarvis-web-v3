@@ -31,9 +31,11 @@ withDefaults(defineProps<{ title?: string; side?: 'top' | 'right' | 'bottom' | '
   z-index: var(--jv-z-dropdown);
   max-width: calc(100vw - 2rem);
   padding: var(--jv-space-4);
+  border: 1px solid var(--jv-color-border);
   border-radius: var(--jv-radius-lg);
   background: var(--jv-color-bg-surface);
-  box-shadow: var(--jv-shadow-sm);
+  box-shadow: var(--jv-shadow-popover);
+  animation: jv-pop var(--jv-motion-fast) ease-out;
 }
 
 .ui-popover__header {

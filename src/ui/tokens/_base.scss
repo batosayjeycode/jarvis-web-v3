@@ -36,7 +36,8 @@ h3,
 h4,
 h5 {
   margin: 10px 0;
-  font-weight: 400;
+  font-weight: var(--jv-font-weight-heading);
+  letter-spacing: -0.01em;
   color: var(--jv-color-text-strong);
 }
 
@@ -90,6 +91,18 @@ textarea {
 img,
 svg {
   vertical-align: middle;
+}
+
+::placeholder {
+  color: var(--jv-color-text-placeholder);
+  opacity: 1;
+}
+
+// Numbers line up in tables, KPIs and counters.
+body {
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 // Keyboard focus is always visible (legacy removed outlines).

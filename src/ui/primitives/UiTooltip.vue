@@ -24,10 +24,14 @@ withDefaults(defineProps<{ content: string; side?: 'top' | 'right' | 'bottom' | 
 .ui-tooltip {
   z-index: var(--jv-z-toast);
   max-width: 280px;
-  padding: var(--jv-space-1) var(--jv-space-2);
+  padding: 6px 10px;
   border-radius: var(--jv-radius-sm);
   background: var(--jv-color-toast-bg);
+  box-shadow: var(--jv-shadow-popover);
   color: var(--jv-color-text-inverse);
-  font-size: var(--jv-font-size-sm);
+  font-size: var(--jv-font-size-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  animation: jv-fade var(--jv-motion-fast) ease-out;
 }
 </style>

@@ -57,14 +57,9 @@ function update(value: unknown): void {
   flex-wrap: wrap;
   gap: var(--jv-space-1);
   align-items: center;
-  min-height: 38px;
-  padding: var(--jv-space-1) var(--jv-space-2);
+  min-height: var(--jv-control-height);
+  padding: 3px var(--jv-space-2) 3px var(--jv-space-3);
   cursor: text;
-
-  &:focus-within {
-    border-color: var(--jv-color-focus-ring);
-    box-shadow: 0 0 0 1px var(--jv-color-focus-ring);
-  }
 
   &--disabled {
     background: var(--jv-color-bg-muted);
@@ -76,8 +71,10 @@ function update(value: unknown): void {
   display: inline-flex;
   gap: 2px;
   align-items: center;
-  padding: 2px 2px 2px var(--jv-space-2);
-  border-radius: var(--jv-radius-sm);
+  min-height: 26px;
+  padding: 0 2px 0 var(--jv-space-2);
+  border: 1px solid var(--jv-color-border);
+  border-radius: var(--jv-radius-xs);
   background: var(--jv-color-bg-subtle);
   color: var(--jv-color-text-strong);
   font-size: var(--jv-font-size-sm);
@@ -107,14 +104,15 @@ function update(value: unknown): void {
 .ui-tags__input {
   flex: 1;
   min-width: 120px;
-  padding: 4px 0;
+  height: 28px;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--jv-color-text-control);
   outline: 0;
 
   &::placeholder {
-    color: var(--jv-color-text-muted);
+    color: var(--jv-color-text-placeholder);
   }
 }
 </style>

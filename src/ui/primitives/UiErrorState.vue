@@ -14,7 +14,7 @@ const copy = computed(() => errorCopy(props.status));
 
 <template>
   <div class="jv-state" role="alert">
-    <UiIcon name="alert-circle" :size="32" class="ui-error__icon" />
+    <span class="ui-error__icon" aria-hidden="true"><UiIcon name="alert-circle" :size="22" /></span>
     <p class="jv-state__title">{{ title ?? copy.title }}</p>
     <p class="ui-error__text">{{ description ?? copy.description }}</p>
     <UiButton v-if="copy.retry" icon="refresh" @click="emit('retry')">Try again</UiButton>
@@ -23,6 +23,14 @@ const copy = computed(() => errorCopy(props.status));
 
 <style scoped lang="scss">
 .ui-error__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--jv-space-1);
+  border-radius: 50%;
+  background: var(--jv-color-bg-danger-subtle);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--jv-color-status-danger) 6%, transparent);
   color: var(--jv-color-text-danger);
 }
 

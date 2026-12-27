@@ -26,6 +26,7 @@
   --jv-color-text-strong: #{v.$color-text-strong};
   --jv-color-text-control: #{v.$color-text-control};
   --jv-color-text-muted: #{v.$color-text-muted};
+  --jv-color-text-placeholder: #{v.$color-text-placeholder};
   --jv-color-text-disabled: #{v.$color-text-disabled};
   --jv-color-text-inverse: #{v.$color-text-inverse};
   --jv-color-text-link: #{v.$color-text-link};
@@ -38,6 +39,8 @@
   --jv-color-border-strong: #{v.$color-border-strong};
   --jv-color-border-subtle: #{v.$color-border-subtle};
   --jv-color-border-row: #{v.$color-border-row};
+  --jv-color-border-input: #{v.$color-border-input};
+  --jv-color-border-hover: #{v.$color-border-hover};
   --jv-color-focus-ring: #{v.$color-focus-ring};
 
   --jv-color-action-primary: #{v.$color-action-primary};
@@ -82,7 +85,10 @@
     --jv-color-heat-#{$tone}-fg: #{list.nth($pair, 2)};
   }
 
+  --jv-shadow-xs: #{v.$shadow-xs};
   --jv-shadow-sm: #{v.$shadow-sm};
+  --jv-shadow-popover: #{v.$shadow-popover};
+  --jv-shadow-modal: #{v.$shadow-modal};
   --jv-shadow-panel: #{v.$shadow-panel};
   --jv-shadow-overlay: #{v.$shadow-overlay};
   --jv-shadow-inset-disabled: #{v.$shadow-inset-disabled};

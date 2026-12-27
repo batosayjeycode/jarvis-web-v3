@@ -13,6 +13,8 @@ import {
   UiPagination,
   type DataColumn,
   type DataSort,
+  UiPageHeader,
+  UiIcon,
 } from '@/ui/primitives';
 import SssgFilters from '../components/SssgFilters.vue';
 import SssgRefine from '../components/SssgRefine.vue';
@@ -91,13 +93,15 @@ const text = (row: SssgRow, column: DataColumn): string => cellText(row, column.
 </script>
 
 <template>
-  <div class="sssg-page">
-    <div class="sssg-page__head">
-      <h1 class="sssg-page__title">Same Store Sales Growth (SSSG)</h1>
-      <RouterLink v-if="page.canConfigure.value" :to="configLink" class="jv-button jv-button--warning">
-        Config Permission
-      </RouterLink>
-    </div>
+  <div class="sssg-page jv-page">
+    <UiPageHeader title="Same Store Sales Growth (SSSG)" description="Comp-store status of each store, year by year.">
+      <template v-if="page.canConfigure.value" #actions>
+        <RouterLink :to="configLink" class="jv-button">
+          <UiIcon name="cogs" :size="16" />
+          Config Permission
+        </RouterLink>
+      </template>
+    </UiPageHeader>
 
     <p v-if="!page.canRead.value" class="sssg-page__none">You don't have access to the SSSG rules.</p>
     <UiCard v-else class="sssg-page__panel">
@@ -217,20 +221,6 @@ const text = (row: SssgRow, column: DataColumn): string => cellText(row, column.
 </template>
 
 <style scoped lang="scss">
-.sssg-page__head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--jv-space-2);
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--jv-space-3);
-}
-
-.sssg-page__title {
-  margin: 0;
-  font-size: var(--jv-font-size-h4);
-}
-
 .sssg-page__section {
   margin: 0 0 var(--jv-space-3);
   font-size: var(--jv-font-size-h5);

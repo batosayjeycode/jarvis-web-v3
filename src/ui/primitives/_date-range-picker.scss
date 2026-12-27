@@ -5,7 +5,7 @@
   display: flex;
   gap: var(--jv-space-2);
   align-items: center;
-  min-height: 38px;
+  min-height: var(--jv-control-height);
   text-align: left;
   cursor: pointer;
 
@@ -38,9 +38,11 @@
   max-width: calc(100vw - 1rem);
   max-height: calc(var(--reka-popover-content-available-height) - 8px);
   overflow: auto;
+  border: 1px solid var(--jv-color-border);
   border-radius: var(--jv-radius-lg);
   background: var(--jv-color-bg-surface);
-  box-shadow: var(--jv-shadow-sm);
+  box-shadow: var(--jv-shadow-popover);
+  animation: jv-pop var(--jv-motion-fast) ease-out;
 }
 
 .ui-drp__body {
@@ -134,12 +136,14 @@
   place-items: center;
   width: 36px;
   height: 32px;
+  border-radius: var(--jv-radius-sm);
   color: var(--jv-color-text-strong);
   cursor: pointer;
   outline: 0;
+  transition: background-color var(--jv-motion-fast);
 
   &:hover {
-    background: var(--jv-color-bg-row-hover);
+    background: var(--jv-color-bg-muted);
   }
 
   &:focus-visible {
@@ -157,13 +161,16 @@
     text-decoration: underline;
   }
 
+  // Days inside the range: a soft brand band (square edges so the band reads as one strip).
   &[data-highlighted],
   &[data-selected] {
-    background: var(--jv-color-bg-input-focus);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--jv-color-action-primary) 12%, var(--jv-color-bg-surface));
   }
 
   &[data-selection-start],
   &[data-selection-end] {
+    border-radius: var(--jv-radius-sm);
     background: var(--jv-color-action-primary);
     color: var(--jv-color-text-inverse);
   }

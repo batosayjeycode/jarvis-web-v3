@@ -10,6 +10,8 @@
   --jv-font-size-xs: #{v.$font-size-xs};
   --jv-line-height-base: #{v.$line-height-base};
   --jv-letter-spacing-base: #{v.$letter-spacing-base};
+  --jv-font-size-title: #{v.$font-size-title};
+  --jv-font-weight-heading: #{v.$font-weight-heading};
   --jv-font-size-h1: #{v.$font-size-h1};
   --jv-font-size-h2: #{v.$font-size-h2};
   --jv-font-size-h3: #{v.$font-size-h3};
@@ -23,10 +25,16 @@
   --jv-space-5: #{v.$space-5};
   --jv-space-6: #{v.$space-6};
 
+  --jv-radius-xs: #{v.$radius-xs};
   --jv-radius-sm: #{v.$radius-sm};
   --jv-radius-md: #{v.$radius-md};
   --jv-radius-lg: #{v.$radius-lg};
+  --jv-radius-modal: #{v.$radius-modal};
   --jv-radius-xl: #{v.$radius-xl};
+
+  --jv-control-height: #{v.$control-height};
+  --jv-control-height-sm: #{v.$control-height-sm};
+  --jv-control-height-lg: #{v.$control-height-lg};
 
   --jv-header-height: #{v.$header-height};
   --jv-sidebar-width: #{v.$sidebar-width};

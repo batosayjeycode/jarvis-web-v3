@@ -409,8 +409,13 @@ watch(
     outline: 0;
   }
 
+  // Same breathing room on every page: 12px on phones and tablets (legacy 0), 16px laptop, 24px desktop.
   @include bp.down(laptop) {
-    padding: 0;
+    padding: var(--jv-space-3);
+  }
+
+  @include bp.up(desktop) {
+    padding: var(--jv-space-5);
   }
 }
 </style>
