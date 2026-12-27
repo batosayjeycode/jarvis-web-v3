@@ -84,12 +84,8 @@ async function submit(): Promise<void> {
 
     <main class="jv-login__panel">
       <div class="jv-login__card">
-        <p class="jv-login__kicker">
-          <img src="/img/sociolla-mark-white.png" alt="" width="16" height="16" />
-          <span>Sociolla Jarvis</span>
-        </p>
         <h1 class="jv-login__title">Welcome back</h1>
-        <p class="jv-login__lead">Sign in to Jarvis, the Sociolla reporting service.</p>
+        <p class="jv-login__lead">Sign in to continue to your reports and dashboards.</p>
 
         <form class="jv-login__form" @submit.prevent="submit">
           <UiFormField label="Email / Username">
@@ -124,7 +120,10 @@ async function submit(): Promise<void> {
           </UiButton>
         </form>
 
-        <p class="jv-login__help">Trouble signing in? Contact your Jarvis administrator.</p>
+        <p class="jv-login__help">
+          <UiIcon name="info" class="jv-login__help-icon" />
+          <span>Trouble signing in? Contact your Jarvis administrator.</span>
+        </p>
       </div>
     </main>
   </div>
@@ -401,6 +400,27 @@ $white: var(--jv-hero-text);
   place-items: center;
   padding: var(--jv-space-5);
 
+  // Soft brand glow behind the card (desktop; below laptop the dark page already frames it).
+  &::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: min(560px, 90%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 40%, fade($lilac, 45%), transparent 60%),
+      radial-gradient(circle at 70% 65%, fade($pink, 30%), transparent 60%);
+    content: '';
+    filter: blur(40px);
+    transform: translate(-50%, -50%);
+
+    @include bp.down(laptop) {
+      display: none;
+    }
+  }
+
   @include bp.down(laptop) {
     place-items: start center;
     padding: 0 var(--jv-space-4) var(--jv-space-6);
@@ -408,60 +428,49 @@ $white: var(--jv-hero-text);
 }
 
 .jv-login__card {
+  position: relative;
   width: 100%;
   max-width: 440px;
-  padding: 40px;
-  border: 1px solid var(--jv-color-border);
-  border-radius: var(--jv-radius-xl);
-  background: var(--jv-color-bg-surface);
+  padding: 44px 40px 32px;
+  overflow: hidden;
+  // Gradient hairline edge: white fill on the padding box, a lilac-to-pink gradient on the border box.
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(var(--jv-color-bg-surface), var(--jv-color-bg-surface)) padding-box,
+    linear-gradient(140deg, fade($lilac, 90%), fade($white, 0%) 40%, fade($white, 0%) 60%, fade($pink, 70%)) border-box;
   box-shadow:
     0 1px 2px fade($ink, 6%),
-    0 24px 60px -28px fade($ink-2, 35%);
+    0 12px 24px -12px fade($ink-2, 18%),
+    0 40px 80px -40px fade($ink-2, 45%);
+
+  // Brand accent along the top edge.
+  &::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, #{$ink-2}, #{$brand} 35%, #{$lilac} 70%, #{$pink});
+    content: '';
+  }
 
   @include bp.down(laptop) {
     max-width: 460px;
-    padding: var(--jv-space-5);
-    border-color: transparent;
+    padding: 36px var(--jv-space-5) var(--jv-space-5);
     box-shadow: 0 30px 70px -30px fade($ink, 90%);
   }
 
   @include bp.down(tablet) {
-    padding: var(--jv-space-4);
-  }
-}
-
-.jv-login__kicker {
-  display: inline-flex;
-  gap: var(--jv-space-2);
-  align-items: center;
-  margin: 0 0 var(--jv-space-3);
-  padding: 4px 14px 4px 4px;
-  border: 1px solid fade($brand, 22%);
-  border-radius: 999px;
-  background: linear-gradient(90deg, fade($lilac, 22%), fade($pink, 12%));
-  box-shadow: 0 6px 16px -10px fade($brand, 60%);
-  color: $ink-2;
-  font-size: var(--jv-font-size-sm);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-
-  // The white mark on a brand-gradient disc.
-  img {
-    box-sizing: content-box;
-    padding: 6px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #{$ink-2}, #{$brand});
-    box-shadow: 0 4px 10px -4px fade($brand, 80%);
+    padding: 32px var(--jv-space-4) var(--jv-space-4);
   }
 }
 
 .jv-login__title {
   margin: 0;
   color: var(--jv-color-text-strong);
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 .jv-login__lead {
@@ -479,20 +488,24 @@ $white: var(--jv-hero-text);
   position: relative;
   display: block;
 
+  // Softly filled until focused, then white with a brand edge and glow.
   :deep(.jv-input) {
-    height: 44px;
-    padding-left: 40px;
-    border-radius: 10px;
+    height: 46px;
+    padding-left: 42px;
+    border-color: fade($brand, 22%);
+    border-radius: 12px;
+    background: fade($lilac, 9%);
     transition:
       border-color var(--jv-motion-fast),
       box-shadow var(--jv-motion-fast),
       background-color var(--jv-motion-fast);
 
     &:hover:not(:focus) {
-      border-color: var(--jv-color-border-strong);
+      border-color: fade($brand, 45%);
     }
 
     &:focus {
+      border-color: $brand;
       background: var(--jv-color-bg-surface);
       box-shadow: 0 0 0 4px fade($brand, 16%);
     }
@@ -506,7 +519,7 @@ $white: var(--jv-hero-text);
 .jv-login__control-icon {
   position: absolute;
   top: 50%;
-  left: 13px;
+  left: 14px;
   z-index: 1;
   color: var(--jv-color-text-muted);
   pointer-events: none;
@@ -548,10 +561,20 @@ $white: var(--jv-hero-text);
 }
 
 .jv-login__help {
+  display: flex;
+  gap: var(--jv-space-2);
+  align-items: center;
+  justify-content: center;
   margin: var(--jv-space-5) 0 0;
+  padding-top: var(--jv-space-4);
+  border-top: 1px solid var(--jv-color-border);
   color: var(--jv-color-text-muted);
   font-size: var(--jv-font-size-xs);
-  text-align: center;
+}
+
+.jv-login__help-icon {
+  flex: none;
+  color: $brand;
 }
 
 // ---- Motion ------------------------------------------------------------------------------------------------------
