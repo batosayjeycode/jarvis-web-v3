@@ -163,6 +163,7 @@ $white: var(--jv-hero-text);
     grid-template-columns: 1fr;
     gap: 0;
     padding: 0;
+    overflow: clip; // the drifting glows reach past the edges; without this, mobile browsers widen the page
     background: linear-gradient(160deg, #{$ink} 0%, #{$ink-2} 50%, #{$brand} 140%);
     isolation: isolate;
   }

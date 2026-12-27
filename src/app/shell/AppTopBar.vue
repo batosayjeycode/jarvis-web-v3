@@ -56,7 +56,7 @@ async function chooseCountry(code: string): Promise<void> {
           :aria-expanded="openMenu === 'country'"
           @click="toggle('country')"
         >
-          <UiIcon name="globe" />
+          <UiIcon name="globe" class="jv-topbar__globe" />
           <span>{{ activeCountryName }}</span>
           <UiIcon name="chevron-down" class="jv-topbar__caret" />
         </button>
@@ -120,18 +120,29 @@ async function chooseCountry(code: string): Promise<void> {
   flex: 1;
   gap: var(--jv-space-4);
   align-items: center;
+  min-width: 0; // may shrink to the space beside the logo instead of widening the page
   height: 100%;
   padding: 0 var(--jv-space-5);
+  background: var(--jv-color-bg-page-bar);
 
   @include bp.down(laptop) {
     padding: 0 var(--jv-space-3);
   }
-  background: var(--jv-color-bg-page-bar);
+
+  // Very narrow phones: the logo, country and account buttons fill the bar; the breadcrumb has no room.
+  @media (width < 400px) {
+    gap: var(--jv-space-2);
+    padding: 0 var(--jv-space-2);
+  }
 }
 
 .jv-topbar__crumbs {
   flex: 1;
   min-width: 0;
+
+  @media (width < 400px) {
+    display: none;
+  }
 
   ol {
     display: flex;
@@ -165,6 +176,8 @@ async function chooseCountry(code: string): Promise<void> {
 
 .jv-topbar__actions {
   display: flex;
+  flex: none;
+  margin-left: auto; // stays right-aligned when the breadcrumb is hidden
   gap: var(--jv-space-2);
   align-items: center;
 }
@@ -205,6 +218,12 @@ async function chooseCountry(code: string): Promise<void> {
   &:focus-visible {
     outline: 2px solid var(--jv-color-focus-ring);
     outline-offset: 2px;
+  }
+}
+
+.jv-topbar__globe {
+  @media (width < 400px) {
+    display: none;
   }
 }
 

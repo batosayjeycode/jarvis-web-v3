@@ -32,15 +32,14 @@ const emit = defineEmits<{ dismiss: [id: number] }>();
 <style scoped lang="scss">
 .ui-toasts {
   position: fixed;
-  top: var(--jv-space-4);
-  left: 50%;
+  // Spans the viewport with a margin on each side; the cards centre inside it (no shrink-to-fit + translate, which
+  // mobile browsers resolve differently).
+  inset: var(--jv-space-4) var(--jv-space-4) auto;
   z-index: var(--jv-z-toast);
   display: grid;
+  grid-template-columns: minmax(0, 1fr); // the column never grows past the viewport, whatever the message
   gap: var(--jv-space-2);
   justify-items: center;
-  width: max-content;
-  max-width: calc(100vw - 2 * var(--jv-space-4));
-  transform: translateX(-50%);
   pointer-events: none; // only the cards take clicks, not the gaps around them
 }
 
@@ -70,15 +69,18 @@ const emit = defineEmits<{ dismiss: [id: number] }>();
     --ui-toast-tone: var(--jv-color-status-danger);
   }
 
-  @media (width < 480px) {
+  // Phones: every toast takes the full width between the margins, so they line up edge to edge.
+  @media (width < 576px) {
+    justify-self: stretch;
     min-width: 0;
-    width: 100%;
+    max-width: none;
   }
 }
 
 .ui-toasts__message {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere; // long e-mail addresses or URLs wrap instead of widening the toast
 }
 
 // Solid status disc (dark tick on green, white mark on red) inside a soft halo of the same tone.
