@@ -10,7 +10,7 @@ $color-bg-app: #f0f0f0; // .content-router-dashboard
 $color-bg-surface: #ffffff; // .panel, .box, header
 $color-bg-subtle: #fcfdfe; // even table rows, .panel__footer
 $color-bg-muted: #f2f2f2; // disabled controls
-$color-bg-page-bar: #e4e6e7; // breadcrumb bar
+$color-bg-page-bar: #ffffff; // breadcrumb bar (legacy #e4e6e7; v3 white bar with a hairline edge)
 $color-bg-row-hover: #e5f2ff; // tr:hover
 $color-bg-input-focus: #fefbe2; // .form-control:focus
 // Charts (ADR-005, ECharts). Categorical slots in this fixed, colour-blind-safe order (validated: worst
@@ -82,7 +82,7 @@ $color-nav-text-active: #a3a9b5; // legacy kept #8890a0 on the hover bg (3.3:1)
 
 // ---- page bar (breadcrumbs) ---------------------------------------------------------------------
 $color-crumb: #65676b; // legacy: #7b7d82 (3.3:1)
-$color-crumb-current: #006da4; // legacy: #0090d9 (2.8:1)
+$color-crumb-current: $color-text-strong; // legacy blue #0090d9 (2.8:1); v3 dark ink
 $color-tab-inactive: #626c70; // legacy: rgba(73, 91, 98, 0.7) ≈ #7f8c91 (2.9:1)
 
 // ---- toast (vue-toasted default look) -----------------------------------------------------------

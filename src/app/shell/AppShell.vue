@@ -174,7 +174,10 @@ watch(
   flex: none;
   height: var(--jv-header-height);
   background: var(--jv-color-bg-surface);
-  box-shadow: var(--jv-shadow-sm);
+  // Hairline edge plus a faint, wide shadow (v3; legacy used the card shadow).
+  box-shadow:
+    0 1px 0 var(--jv-color-border),
+    0 6px 16px -12px color-mix(in srgb, var(--jv-color-text-strong) 25%, transparent);
 }
 
 // Header brand: always below laptop width; on desktop only when there is no sidebar (forced password change).
