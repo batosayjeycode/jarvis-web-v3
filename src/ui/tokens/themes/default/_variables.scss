@@ -13,6 +13,13 @@ $color-bg-muted: #f2f2f2; // disabled controls
 $color-bg-page-bar: #e4e6e7; // breadcrumb bar
 $color-bg-row-hover: #e5f2ff; // tr:hover
 $color-bg-input-focus: #fefbe2; // .form-control:focus
+// Charts (ADR-005, ECharts). Categorical slots in this fixed, colour-blind-safe order (validated: worst
+// adjacent CVD ΔE 11.8, normal-vision ΔE 20.5 on white). Slots 2–5 are under 3:1 on white, so every chart
+// keeps its "View as table" and labels (relief rule). Series take slots in order and are never cycled:
+// a ninth series folds into "Other".
+$chart-series: (#257de0, #f47230, #00b894, #f2a600, #ee7fac, #008a17, #6a4ce2, #ec4647);
+$chart-grid: #e7e7e7; // gridline hairline
+$chart-axis: #c2c2c2; // baseline / axis line
 $color-highlight: #ffff00; // mark (legacy `mark { background: #ff0 }`): search matches in results
 $color-bg-overlay: rgba(0, 0, 0, 0.5); // .modal-mask
 

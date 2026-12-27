@@ -1,0 +1,177 @@
+<script setup lang="ts">
+// Chart (roadmap P3-CHART-01, ADR-005: ECharts + vue-echarts). ECharts loads in its own chunk the first
+// time a chart is shown. Colours come from the theme tokens (`--jv-chart-*`), so series keep the same
+// fixed slots on every page. Every chart has a text alternative and a "View as table" toggle with the
+// same values; under forced colours or high contrast the fills get a texture, so identity never rests
+// on colour alone. vue-echarts disposes the instance on unmount and resizes it (throttled 100 ms).
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, useId } from 'vue';
+import UiButton from '../primitives/UiButton.vue';
+import UiDataTable from '../primitives/UiDataTable.vue';
+import UiErrorState from '../primitives/UiErrorState.vue';
+import UiSkeleton from '../primitives/UiSkeleton.vue';
+import type { DataColumn } from '../primitives/data-table';
+import {
+  buildOption,
+  chartSummary,
+  chartTable,
+  defaultFormat,
+  MAX_SERIES,
+  specProblem,
+  type ChartSpec,
+  type ChartTheme,
+  type ValueFormat,
+} from './chart';
+
+const props = withDefaults(
+  defineProps<{
+    spec: ChartSpec;
+    /** Names the chart (its accessible name and the table caption). */
+    title: string;
+    /** CSS height of the plot. */
+    height?: string;
+    format?: ValueFormat;
+    loading?: boolean;
+  }>(),
+  { height: '320px', format: defaultFormat, loading: false },
+);
+
+const VChart = defineAsyncComponent({
+  loader: () => import('./echarts').then((m) => m.default),
+  loadingComponent: UiSkeleton,
+  errorComponent: UiErrorState,
+});
+
+const root = ref<HTMLElement | null>(null);
+const theme = ref<ChartTheme | null>(null);
+const decal = ref(false);
+const reducedMotion = ref(false);
+const showTable = ref(false);
+const tableId = useId();
+
+function readTheme(el: HTMLElement): ChartTheme {
+  const css = getComputedStyle(el);
+  const token = (name: string): string => css.getPropertyValue(name).trim();
+  return {
+    series: Array.from({ length: MAX_SERIES }, (_, i) => token(`--jv-chart-${String(i + 1)}`)),
+    text: token('--jv-color-text-primary'),
+    muted: token('--jv-color-text-muted'),
+    grid: token('--jv-chart-grid'),
+    axis: token('--jv-chart-axis'),
+    surface: token('--jv-color-bg-surface'),
+    fontFamily: token('--jv-font-family-base'),
+    fontSize: Number.parseFloat(token('--jv-font-size-sm')) || 12,
+  };
+}
+
+const queries: { list: MediaQueryList; set: (on: boolean) => void }[] = [];
+function watchMedia(query: string, set: (on: boolean) => void): void {
+  if (typeof window.matchMedia !== 'function') return;
+  const list = window.matchMedia(query);
+  set(list.matches);
+  const entry = { list, set };
+  list.addEventListener('change', onMediaChange);
+  queries.push(entry);
+}
+function onMediaChange(): void {
+  for (const q of queries) q.set(q.list.matches);
+}
+
+onMounted(() => {
+  if (root.value) theme.value = readTheme(root.value);
+  const contrast = { forced: false, more: false };
+  watchMedia('(forced-colors: active)', (on) => {
+    contrast.forced = on;
+    decal.value = contrast.forced || contrast.more;
+  });
+  watchMedia('(prefers-contrast: more)', (on) => {
+    contrast.more = on;
+    decal.value = contrast.forced || contrast.more;
+  });
+  watchMedia('(prefers-reduced-motion: reduce)', (on) => (reducedMotion.value = on));
+});
+onBeforeUnmount(() => {
+  for (const q of queries) q.list.removeEventListener('change', onMediaChange);
+  queries.length = 0;
+});
+
+const problem = computed(() => specProblem(props.spec));
+const empty = computed(() => !problem.value && props.spec.categories.length === 0);
+const option = computed(() =>
+  theme.value && !problem.value
+    ? buildOption(props.spec, theme.value, {
+        format: props.format,
+        decal: decal.value,
+        reducedMotion: reducedMotion.value,
+      })
+    : null,
+);
+const summary = computed(() => `${props.title}. ${chartSummary(props.spec)}`);
+const table = computed(() => chartTable(props.spec, props.format));
+const tableColumns = computed<DataColumn[]>(() =>
+  table.value.columns.map((c) => ({ key: c.key, label: c.label, align: c.numeric ? 'end' : 'start' })),
+);
+const cellText = (row: { cells: Record<string, string> }, column: DataColumn): string => row.cells[column.key] ?? '';
+</script>
+
+<template>
+  <figure ref="root" class="ui-chart">
+    <div class="ui-chart__bar">
+      <figcaption class="ui-chart__title">{{ title }}</figcaption>
+      <UiButton
+        v-if="!problem && !empty && !loading"
+        size="sm"
+        variant="ghost"
+        :aria-expanded="showTable"
+        :aria-controls="tableId"
+        @click="showTable = !showTable"
+      >
+        {{ showTable ? 'Hide table' : 'View as table' }}
+      </UiButton>
+    </div>
+
+    <UiSkeleton v-if="loading" :height="height" />
+    <p v-else-if="problem" class="ui-chart__message" role="alert">This chart can't be shown: {{ problem }}</p>
+    <p v-else-if="empty" class="ui-chart__message">No data to show.</p>
+    <div v-else class="ui-chart__plot" role="img" :aria-label="summary" :style="{ height }">
+      <VChart v-if="option" :option="option" :autoresize="{ throttle: 100 }" aria-hidden="true" />
+    </div>
+
+    <div v-if="showTable && !problem && !empty && !loading" :id="tableId" class="ui-chart__table">
+      <UiDataTable :caption="title" :columns="tableColumns" :rows="table.rows" :cell-text="cellText" />
+    </div>
+  </figure>
+</template>
+
+<style scoped lang="scss">
+.ui-chart {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jv-space-2);
+  min-width: 0;
+}
+
+.ui-chart__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jv-space-2);
+}
+
+.ui-chart__title {
+  font-weight: 600;
+  color: var(--jv-color-text-primary);
+}
+
+.ui-chart__plot {
+  width: 100%;
+  min-width: 0;
+}
+
+.ui-chart__message {
+  margin: 0;
+  padding: var(--jv-space-5) 0;
+  color: var(--jv-color-text-muted);
+  text-align: center;
+}
+</style>

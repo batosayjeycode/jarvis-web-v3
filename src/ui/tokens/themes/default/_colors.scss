@@ -14,6 +14,12 @@
   --jv-color-bg-row-hover: #{v.$color-bg-row-hover};
   --jv-color-bg-input-focus: #{v.$color-bg-input-focus};
   --jv-color-highlight: #{v.$color-highlight};
+
+  @each $color in v.$chart-series {
+    --jv-chart-#{list.index(v.$chart-series, $color)}: #{$color};
+  }
+  --jv-chart-grid: #{v.$chart-grid};
+  --jv-chart-axis: #{v.$chart-axis};
   --jv-color-bg-overlay: #{v.$color-bg-overlay};
 
   --jv-color-text-primary: #{v.$color-text-primary};

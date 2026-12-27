@@ -96,6 +96,24 @@ const PAIRS: [string, string, number][] = [
   ['color-focus-ring', 'color-bg-app', 3],
 ];
 
+describe('chart tokens (ADR-005)', () => {
+  // The order is validated as a whole (colour-blind adjacent pairs); changing one slot means re-running the
+  // dataviz palette validator, not just editing a hex.
+  const VALIDATED = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+
+  it('emits the eight categorical slots in the validated order, plus grid and axis', () => {
+    expect(VALIDATED.map((_, i) => token(`chart-${String(i + 1)}`))).toEqual(VALIDATED);
+    expect(tokens['--jv-chart-9']).toBeUndefined();
+    expect(token('chart-grid')).toBe('#e7e7e7');
+    expect(token('chart-axis')).toBe('#c2c2c2');
+  });
+
+  it('slots under 3:1 on the surface are exactly the ones the relief rule covers (2–5)', () => {
+    const low = VALIDATED.filter((c) => contrast(c, token('color-bg-surface')) < 3);
+    expect(low).toEqual(VALIDATED.slice(1, 5));
+  });
+});
+
 describe('contrast (WCAG AA)', () => {
   it.each(PAIRS)('%s on %s ≥ %s', (fg, bg, min) => {
     expect(contrast(token(fg), token(bg))).toBeGreaterThanOrEqual(min);
