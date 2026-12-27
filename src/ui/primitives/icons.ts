@@ -35,6 +35,32 @@ export const ICONS = {
   trash: ['M5 7h14', 'M10 7V4h4v3', 'M7 7l1 13h8l1-13'],
   edit: ['M4 20h4L19 9l-4-4L4 16z', 'M13 7l4 4'],
   more: ['M5 12h.01', 'M12 12h.01', 'M19 12h.01'],
+  // Sidebar menus (stand-ins for the legacy Font Awesome Pro names, which v3 does not ship).
+  home: ['M3 11l9-7 9 7', 'M5 10v10h5v-6h4v6h5V10'],
+  'list-box': ['M4 4h16v16H4z', 'M8 9h8', 'M8 13h8', 'M8 17h5'],
+  'person-sign': ['M7 8a3 3 0 100-6 3 3 0 000 6z', 'M2 21v-5a5 5 0 0110 0v5', 'M14 4h8v7h-8z', 'M18 11v10'],
+  briefcase: ['M3 8h18v12H3z', 'M8 8V5h8v3', 'M3 13h18'],
+  web: [
+    'M12 3v18',
+    'M3 12h18',
+    'M5.6 5.6l12.8 12.8',
+    'M18.4 5.6L5.6 18.4',
+    'M12 7l3.5 1.5L17 12l-1.5 3.5L12 17l-3.5-1.5L7 12l1.5-3.5z',
+  ],
+  camera: ['M3 8h4l2-3h6l2 3h4v12H3z', 'M12 17a4 4 0 100-8 4 4 0 000 8z'],
+  boxes: ['M3 13h8v8H3z', 'M13 13h8v8h-8z', 'M8 3h8v8H8z'],
+  cart: ['M3 4h2l2.5 11h11L21 7H6.2', 'M9 20h.01', 'M18 20h.01'],
+  cogs: [
+    'M12 15a3 3 0 100-6 3 3 0 000 6z',
+    'M12 2v3',
+    'M12 19v3',
+    'M2 12h3',
+    'M19 12h3',
+    'M4.9 4.9L7 7',
+    'M17 17l2.1 2.1',
+    'M4.9 19.1L7 17',
+    'M17 7l2.1-2.1',
+  ],
 } as const satisfies Record<string, readonly string[]>;
 
 export type IconName = keyof typeof ICONS;

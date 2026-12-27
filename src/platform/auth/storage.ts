@@ -100,6 +100,23 @@ export function createAuthStorage({
 export const isSessionStorageKey = (key: string | null): boolean =>
   key === null || key === STORAGE_KEYS.user || key === STORAGE_KEYS.country;
 
+/** v3-only UI preferences: device-wide, kept across logins (not session data, so logout leaves them). */
+const SIDEBAR_PINNED_KEY = 'JARVIS_V3_SIDEBAR_PINNED';
+export const preferenceStorage = {
+  /** null when never set. */
+  getSidebarPinned: (storage: Pick<Storage, 'getItem'> = window.localStorage): boolean | null => {
+    const raw = storage.getItem(SIDEBAR_PINNED_KEY);
+    return raw === 'true' ? true : raw === 'false' ? false : null;
+  },
+  setSidebarPinned: (pinned: boolean, storage: Pick<Storage, 'setItem'> = window.localStorage): void => {
+    try {
+      storage.setItem(SIDEBAR_PINNED_KEY, String(pinned));
+    } catch {
+      // Storage full or blocked: the choice still applies until the page reloads.
+    }
+  },
+};
+
 /** Per-tab flags (sessionStorage), e.g. the one-time reload after a stale chunk. Not shared with legacy. */
 export const tabStorage: Pick<Storage, 'getItem' | 'setItem'> = {
   getItem: (key) => sessionStorage.getItem(key),

@@ -23,6 +23,8 @@ export interface StartOptions {
   storedUser?: object;
   meSession?: object;
   forceChange?: boolean;
+  /** Other localStorage entries present at start, e.g. UI preferences. */
+  storage?: Record<string, string>;
   /** Response body for any other request; `undefined` falls back to `{ data: false }`. */
   respond?: (c: InternalAxiosRequestConfig) => unknown;
   /** Reject a request with this HTTP status instead of answering it. */
@@ -44,6 +46,7 @@ export async function start(path: string, opts: StartOptions = {}): Promise<Star
   localStorage.clear();
   if (opts.storedUser) localStorage.setItem('USER', JSON.stringify(opts.storedUser));
   if (opts.forceChange) localStorage.setItem('IS_FORCE_PASSWORD_CHANGE', 'true');
+  for (const [k, v] of Object.entries(opts.storage ?? {})) localStorage.setItem(k, v);
   const requests: InternalAxiosRequestConfig[] = [];
   const pinia = createPinia();
   const queryClient = createAppQueryClient();
