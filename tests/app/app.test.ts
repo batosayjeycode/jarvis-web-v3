@@ -100,6 +100,17 @@ describe('app boot', () => {
     expect(session.retrySignal).toEqual({ action: 'getData', seq: 1 });
   });
 
+  it('a retired page (Heatmap) has no route: its URL shows Page not found, never the legacy app', async () => {
+    const { wrapper, router } = await start('/sinclair/heatmap', {
+      storedUser: { id: 1, token: 't' },
+      meSession: { ...sessionNamed('admin'), country_code: [{ code: 'id' }] },
+    });
+    await flushPromises();
+    expect(router.currentRoute.value.name).toBe('notFound');
+    expect(router.currentRoute.value.meta.legacy).toBeUndefined();
+    expect(wrapper.text()).toContain('Page not found');
+  });
+
   it('routes not rebuilt are marked legacy; redirects keep the query', async () => {
     const { router } = await start('/');
     expect(router.resolve('/all-sociolla/search-report').meta.legacy).toBe(true);

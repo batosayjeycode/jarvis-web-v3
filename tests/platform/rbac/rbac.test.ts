@@ -65,9 +65,16 @@ describe('hasAccess matches legacy (rbac.has-access.json)', () => {
 
 describe('route guard matches legacy once the session is known (rbac.route-guards.json)', () => {
   const byKey = new Map(routeTable.routes.map((r) => [`${r.path}|${r.name ?? ''}`, r]));
+  // Retired pages (product decision) have no v3 route at all, whatever the session.
+  const retired = new Set(routeTable.retired.map((r) => `${r.path}|${r.name}`));
   for (const [sessionName, rows] of Object.entries(guards.guards)) {
     it.each(rows)(`${sessionName}: $path`, (row) => {
-      const route = byKey.get(`${row.path}|${row.name ?? ''}`);
+      const key = `${row.path}|${row.name ?? ''}`;
+      if (retired.has(key)) {
+        expect(byKey.has(key), 'a retired route must not be in the route table').toBe(false);
+        return;
+      }
+      const route = byKey.get(key);
       expect(route, 'route missing from route-table.generated.json').toBeDefined();
       const allowed = canEnterRoute(route?.permission as PermissionPair[] | null, sessionNamed(sessionName));
       expect(allowed ? 'next()' : { path: '/404' }).toEqual(row.menusLoaded);

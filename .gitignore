@@ -1,4 +1,6 @@
 # jarvis-web-v3 (its own repository; the jarvis-dockerize root repo also ignores this folder).
+# No "!" re-include rules: this folder also sits inside the public jarvis-dockerize repo, whose root
+# .gitignore ignores it. A negation here overrides that and would publish the file there.
 
 # Dependencies
 node_modules/
@@ -20,10 +22,14 @@ playwright/.cache/
 .eslintcache
 .stylelintcache
 
-# Environment: only .env.example is committed. Local values (API URLs, keys) stay on the machine.
+# Environment: only .env.example is committed (already tracked). Local values stay on the machine.
 .env
-.env.*
-!.env.example
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+.env.mock
 *.local
 
 # Logs
@@ -34,8 +40,7 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/*
-!.vscode/extensions.json
+.vscode/
 *.swp
 
 # Internal notes for jarvis-api: they describe backend vulnerabilities (e.g. SQL injection) that may not
