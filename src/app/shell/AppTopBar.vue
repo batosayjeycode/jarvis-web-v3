@@ -51,13 +51,14 @@ async function chooseCountry(code: string): Promise<void> {
       <div v-if="session.countries.length" class="jv-topbar__popover">
         <button
           type="button"
-          class="jv-button"
+          class="jv-topbar__country"
           aria-haspopup="menu"
           :aria-expanded="openMenu === 'country'"
           @click="toggle('country')"
         >
-          <UiIcon name="chevron-down" />
+          <UiIcon name="globe" />
           <span>{{ activeCountryName }}</span>
+          <UiIcon name="chevron-down" class="jv-topbar__caret" />
         </button>
         <ul v-if="openMenu === 'country'" class="jv-menu jv-topbar__menu" role="menu">
           <li v-for="c in session.countries" :key="c.code" role="none">
@@ -83,7 +84,7 @@ async function chooseCountry(code: string): Promise<void> {
           :aria-label="`Account menu for ${userName}`"
           @click="toggle('user')"
         >
-          <img v-if="avatarUrl" :src="avatarUrl" alt="" width="40" height="40" />
+          <img v-if="avatarUrl" :src="avatarUrl" alt="" width="32" height="32" />
           <UiIcon v-else name="user" />
         </button>
         <ul v-if="openMenu === 'user'" class="jv-menu jv-topbar__menu" role="menu">
@@ -112,13 +113,19 @@ async function chooseCountry(code: string): Promise<void> {
 </template>
 
 <style scoped lang="scss">
+@use '@/ui/tokens/breakpoints' as bp;
+
 .jv-topbar {
   display: flex;
   flex: 1;
   gap: var(--jv-space-4);
   align-items: center;
   height: 100%;
-  padding: 0 var(--jv-space-4);
+  padding: 0 var(--jv-space-5);
+
+  @include bp.down(laptop) {
+    padding: 0 var(--jv-space-3);
+  }
   background: var(--jv-color-bg-page-bar);
 }
 
@@ -158,7 +165,7 @@ async function chooseCountry(code: string): Promise<void> {
 
 .jv-topbar__actions {
   display: flex;
-  gap: var(--jv-space-4);
+  gap: var(--jv-space-2);
   align-items: center;
 }
 
@@ -171,14 +178,53 @@ async function chooseCountry(code: string): Promise<void> {
   right: 0;
 }
 
+.jv-topbar__country {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--jv-color-border);
+  border-radius: 999px;
+  background: var(--jv-color-bg-surface);
+  color: var(--jv-color-text-control);
+  font: inherit;
+  font-size: var(--jv-font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--jv-motion-fast),
+    border-color var(--jv-motion-fast);
+
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: var(--jv-color-border-strong);
+    background: var(--jv-color-bg-subtle);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--jv-color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.jv-topbar__caret {
+  opacity: 0.6;
+  transition: transform var(--jv-motion-fast);
+
+  [aria-expanded='true'] > & {
+    transform: rotate(180deg);
+  }
+}
+
 .jv-topbar__avatar {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   overflow: hidden;
-  border: 0;
+  border: 1px solid var(--jv-color-border);
   border-radius: 50%;
   background: var(--jv-color-bg-surface);
   color: var(--jv-color-text-control);

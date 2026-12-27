@@ -35,6 +35,7 @@ export const ICONS = {
   trash: ['M5 7h14', 'M10 7V4h4v3', 'M7 7l1 13h8l1-13'],
   edit: ['M4 20h4L19 9l-4-4L4 16z', 'M13 7l4 4'],
   more: ['M5 12h.01', 'M12 12h.01', 'M19 12h.01'],
+  globe: ['M12 21a9 9 0 100-18 9 9 0 000 18z', 'M3 12h18', 'M12 3a14 14 0 010 18', 'M12 3a14 14 0 000 18'],
   // Sidebar menus (stand-ins for the legacy Font Awesome Pro names, which v3 does not ship).
   home: ['M3 11l9-7 9 7', 'M5 10v10h5v-6h4v6h5V10'],
   'list-box': ['M4 4h16v16H4z', 'M8 9h8', 'M8 13h8', 'M8 17h5'],
