@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// Toast live region: errors are role=alert, successes role=status. Top-centre like legacy.
+// Toast live region: errors are role=alert, successes role=status. Top-centre like legacy; v3 draws them as light
+// cards (status icon in a tinted halo, dark text) that slide in and fade out.
 import type { Toast } from './toast';
 import UiIcon from './UiIcon.vue';
 
@@ -8,7 +9,7 @@ const emit = defineEmits<{ dismiss: [id: number] }>();
 </script>
 
 <template>
-  <div class="ui-toasts">
+  <TransitionGroup tag="div" name="ui-toast" class="ui-toasts">
     <div
       v-for="t in toasts"
       :key="t.id"
@@ -25,7 +26,7 @@ const emit = defineEmits<{ dismiss: [id: number] }>();
         <UiIcon name="close" :size="14" />
       </button>
     </div>
-  </div>
+  </TransitionGroup>
 </template>
 
 <style scoped lang="scss">
@@ -36,49 +37,127 @@ const emit = defineEmits<{ dismiss: [id: number] }>();
   z-index: var(--jv-z-toast);
   display: grid;
   gap: var(--jv-space-2);
+  justify-items: center;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--jv-space-4));
   transform: translateX(-50%);
+  pointer-events: none; // only the cards take clicks, not the gaps around them
 }
 
 .ui-toasts__item {
+  --ui-toast-tone: var(--jv-color-status-success);
+
   display: flex;
   gap: var(--jv-space-3);
   align-items: center;
-  min-width: 280px;
-  max-width: min(90vw, 560px);
-  padding: var(--jv-space-3) var(--jv-space-4);
-  border-radius: var(--jv-radius-lg);
-  background: var(--jv-color-toast-bg);
-  box-shadow: var(--jv-shadow-sm);
-  color: var(--jv-color-text-inverse);
+  min-width: 300px;
+  max-width: min(100%, 520px);
+  padding: 10px 8px 10px 12px;
+  border: 1px solid var(--jv-color-border);
+  border-radius: 14px;
+  background: var(--jv-color-bg-surface);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--jv-color-text-strong) 6%, transparent),
+    0 12px 32px -12px color-mix(in srgb, var(--jv-color-text-strong) 28%, transparent);
+  color: var(--jv-color-text-strong);
+  font-size: var(--jv-font-size-sm);
+  font-weight: 500;
+  line-height: 1.4;
   white-space: pre-line;
+  pointer-events: auto;
+
+  &--error {
+    --ui-toast-tone: var(--jv-color-status-danger);
+  }
+
+  @media (width < 480px) {
+    min-width: 0;
+    width: 100%;
+  }
 }
 
 .ui-toasts__message {
   flex: 1;
+  min-width: 0;
 }
 
+// Solid status disc (dark tick on green, white mark on red) inside a soft halo of the same tone.
 .ui-toasts__mark {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: var(--jv-color-status-success);
+  background: var(--ui-toast-tone);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ui-toast-tone) 18%, transparent);
   color: var(--jv-color-on-fill-dark);
+  margin-inline: 4px 2px;
 
   .ui-toasts__item--error & {
-    background: var(--jv-color-status-danger);
     color: var(--jv-color-text-inverse);
   }
 }
 
 .ui-toasts__close {
   display: grid;
+  flex: none;
   place-items: center;
-  padding: var(--jv-space-1);
+  width: 28px;
+  height: 28px;
   border: 0;
+  border-radius: 8px;
   background: none;
-  color: inherit;
+  color: var(--jv-color-text-muted);
   cursor: pointer;
+  transition:
+    background-color var(--jv-motion-fast),
+    color var(--jv-motion-fast);
+
+  &:hover {
+    background: var(--jv-color-bg-subtle);
+    color: var(--jv-color-text-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--jv-color-focus-ring);
+    outline-offset: 1px;
+  }
+}
+
+// Enter: drop in from above; leave: fade and shrink.
+.ui-toast-enter-active {
+  transition:
+    opacity 220ms ease,
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ui-toast-leave-active {
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.ui-toast-enter-from {
+  opacity: 0;
+  transform: translateY(-12px) scale(0.98);
+}
+
+.ui-toast-leave-to {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-toast-enter-active,
+  .ui-toast-leave-active {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ui-toasts__item {
+    border-color: CanvasText;
+  }
 }
 </style>
