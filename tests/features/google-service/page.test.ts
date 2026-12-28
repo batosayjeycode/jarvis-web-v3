@@ -105,6 +105,8 @@ interface Opts {
   incompatible?: { dimensions?: string[]; metrics?: string[]; compatible?: boolean };
   fail?: StartOptions['fail'];
   strategy?: StartOptions['loadingStrategy'];
+  /** Holds the matching requests until the promise settles (to see a loading state). */
+  hold?: (c: InternalAxiosRequestConfig) => Promise<void> | undefined;
 }
 async function open(path: string, opts: Opts = {}) {
   vi.useFakeTimers({ now: NOW, toFake: ['Date'] });
@@ -113,111 +115,116 @@ async function open(path: string, opts: Opts = {}) {
     storedUser: { id: 1, token: 't' },
     meSession: sessionWith(opts.perms ?? ALL_TABS),
     respond: (c: InternalAxiosRequestConfig) => {
-      const p = (c.params ?? {}) as Record<string, unknown>;
-      if (isExportRequest(c)) return queuedExport('Report.csv');
-      if (c.url === '/v2/check-permission') return { success: true };
-      if (c.url === `${GA}properties`) return { success: true, data: PROPERTIES };
-      if (c.url === '/analytics/influencer-list/')
-        return { success: true, data: { data: traffic(opts.trafficRows ?? 12) } };
-      if (c.url === '/analytics/internal-promotion-views')
-        return {
-          success: true,
-          data: [
-            { date: '20261201', internalPromotionViews: '40' },
-            { date: '20261202', internalPromotionViews: '60' },
-          ],
-        };
-      if (c.url === '/analytics/internal-promotion-list')
-        return {
-          success: true,
-          data: {
-            data: [
-              {
-                internal_promotion_name: 'Banner A',
-                views: '200',
-                clicks: '10',
-                ctr: '5',
-                items_purchased: '3',
-                transaction_revenue: '300000',
-              },
-              {
-                internal_promotion_name: 'Banner B',
-                views: '100',
-                clicks: '20',
-                ctr: '20',
-                items_purchased: '1',
-                transaction_revenue: '100000',
-              },
-            ],
-          },
-        };
-      if (c.url === `${GA}visitors-pageviews`)
-        return { success: true, data: [{ date: '20261201', pageviews: '90', visitors: '30' }] };
-      if (c.url === `${GA}most-visited-pages`) {
-        const total = opts.mostVisited ?? 3;
-        const skip = Number(p.skip ?? 0);
-        const limit = Number(p.limit ?? 10);
-        return {
-          success: true,
-          data: { data: pages(Math.max(0, Math.min(limit, total - skip)), skip), recordsTotal: total },
-        };
-      }
-      if (c.url === `${GA}top-browsers`)
-        return {
-          success: true,
-          data: {
-            data: [
-              { browser: 'Safari', sessions: '5' },
-              { browser: 'Chrome', sessions: '50' },
-            ],
-            recordsTotal: 2,
-          },
-        };
-      if (c.url === `${GA}top-operating-systems`)
-        return { success: true, data: { data: [{ operating_system: 'iOS', sessions: '7' }], recordsTotal: 1 } };
-      if (c.url === `${GA}top-mobile-devices`)
-        return {
-          success: true,
-          data: { data: [{ brand: 'Apple', model: 'iPhone', info: 'Apple iPhone', sessions: '9' }], recordsTotal: 1 },
-        };
-      if (c.url === `${GA}metadata`) return { success: true, data: METADATA };
-      if (c.url === `${GA}compatibility`) {
-        const inc = opts.incompatible ?? {};
-        return {
-          success: true,
-          data: {
-            is_compatible: inc.compatible ?? true,
-            incompatible_dimensions: inc.dimensions ?? [],
-            incompatible_metrics: inc.metrics ?? [],
-          },
-        };
-      }
-      if (c.url === `${GA}data-generator`)
-        return {
-          success: true,
-          data: {
-            data: [
-              { date: '20261201', activeUsers: '1234', bounceRate: '0.5123' },
-              { date: '20261202', activeUsers: '99', bounceRate: '0.25' },
-            ],
-            recordsTotal: 2,
-          },
-        };
-      if (c.url === '/saved-query' && c.method === 'get') return { success: true, data: saved };
-      if (c.url === '/saved-query' && c.method === 'post') return { success: true, data: {} };
-      if (c.url?.startsWith('/saved-query/') && c.method === 'delete') {
-        const id = c.url.split('/').pop();
-        saved.splice(
-          saved.findIndex((q) => q._id === id),
-          1,
-        );
-        return { success: true };
-      }
-      return undefined;
+      const body = answer(c);
+      const hold = opts.hold?.(c);
+      return hold ? hold.then(() => body) : body;
     },
     ...(opts.fail ? { fail: opts.fail } : {}),
     ...(opts.strategy ? { loadingStrategy: opts.strategy } : {}),
   });
+  function answer(c: InternalAxiosRequestConfig): unknown {
+    const p = (c.params ?? {}) as Record<string, unknown>;
+    if (isExportRequest(c)) return queuedExport('Report.csv');
+    if (c.url === '/v2/check-permission') return { success: true };
+    if (c.url === `${GA}properties`) return { success: true, data: PROPERTIES };
+    if (c.url === '/analytics/influencer-list/')
+      return { success: true, data: { data: traffic(opts.trafficRows ?? 12) } };
+    if (c.url === '/analytics/internal-promotion-views')
+      return {
+        success: true,
+        data: [
+          { date: '20261201', internalPromotionViews: '40' },
+          { date: '20261202', internalPromotionViews: '60' },
+        ],
+      };
+    if (c.url === '/analytics/internal-promotion-list')
+      return {
+        success: true,
+        data: {
+          data: [
+            {
+              internal_promotion_name: 'Banner A',
+              views: '200',
+              clicks: '10',
+              ctr: '5',
+              items_purchased: '3',
+              transaction_revenue: '300000',
+            },
+            {
+              internal_promotion_name: 'Banner B',
+              views: '100',
+              clicks: '20',
+              ctr: '20',
+              items_purchased: '1',
+              transaction_revenue: '100000',
+            },
+          ],
+        },
+      };
+    if (c.url === `${GA}visitors-pageviews`)
+      return { success: true, data: [{ date: '20261201', pageviews: '90', visitors: '30' }] };
+    if (c.url === `${GA}most-visited-pages`) {
+      const total = opts.mostVisited ?? 3;
+      const skip = Number(p.skip ?? 0);
+      const limit = Number(p.limit ?? 10);
+      return {
+        success: true,
+        data: { data: pages(Math.max(0, Math.min(limit, total - skip)), skip), recordsTotal: total },
+      };
+    }
+    if (c.url === `${GA}top-browsers`)
+      return {
+        success: true,
+        data: {
+          data: [
+            { browser: 'Safari', sessions: '5' },
+            { browser: 'Chrome', sessions: '50' },
+          ],
+          recordsTotal: 2,
+        },
+      };
+    if (c.url === `${GA}top-operating-systems`)
+      return { success: true, data: { data: [{ operating_system: 'iOS', sessions: '7' }], recordsTotal: 1 } };
+    if (c.url === `${GA}top-mobile-devices`)
+      return {
+        success: true,
+        data: { data: [{ brand: 'Apple', model: 'iPhone', info: 'Apple iPhone', sessions: '9' }], recordsTotal: 1 },
+      };
+    if (c.url === `${GA}metadata`) return { success: true, data: METADATA };
+    if (c.url === `${GA}compatibility`) {
+      const inc = opts.incompatible ?? {};
+      return {
+        success: true,
+        data: {
+          is_compatible: inc.compatible ?? true,
+          incompatible_dimensions: inc.dimensions ?? [],
+          incompatible_metrics: inc.metrics ?? [],
+        },
+      };
+    }
+    if (c.url === `${GA}data-generator`)
+      return {
+        success: true,
+        data: {
+          data: [
+            { date: '20261201', activeUsers: '1234', bounceRate: '0.5123' },
+            { date: '20261202', activeUsers: '99', bounceRate: '0.25' },
+          ],
+          recordsTotal: 2,
+        },
+      };
+    if (c.url === '/saved-query' && c.method === 'get') return { success: true, data: saved };
+    if (c.url === '/saved-query' && c.method === 'post') return { success: true, data: {} };
+    if (c.url?.startsWith('/saved-query/') && c.method === 'delete') {
+      const id = c.url.split('/').pop();
+      saved.splice(
+        saved.findIndex((q) => q._id === id),
+        1,
+      );
+      return { success: true };
+    }
+    return undefined;
+  }
   await flushPromises();
   await flushPromises();
   const calls = (url: string) => app.requests.filter((r) => r.url === url && !isExportRequest(r));
@@ -622,6 +629,67 @@ describe('Data Generator: Saved Query', () => {
       keywords: 'serum',
     });
     expect(tableIn(wrapper, 'Data analytics').exists()).toBe(true);
+  });
+
+  it('Apply Search shows loading on the clicked row only; the other rows and Delete stay as they are', async () => {
+    let release = (): void => undefined;
+    const gate = new Promise<void>((r) => (release = r));
+    const { wrapper } = await open(URL, { hold: (c) => (c.url === `${GA}metadata` ? gate : undefined) });
+    await press(wrapper, 'Search');
+    const actions = () =>
+      tableIn(wrapper, 'Saved queries')
+        .findAll('tbody tr')
+        .map((r) => r.findAll('button').map((b) => `${b.text()}:${b.attributes('aria-busy') ?? ''}`));
+    await must(
+      tableIn(wrapper, 'Saved queries')
+        .findAll('button')
+        .find((b) => b.text() === 'Apply Search'),
+    ).trigger('click');
+    await settle();
+    expect(actions()).toEqual([
+      ['Apply Search:true', 'Delete:'],
+      ['Apply Search:', 'Delete:'],
+    ]);
+    release();
+    await settle();
+  });
+
+  it('Delete shows loading on its own row and in the dialog only, while it runs', async () => {
+    let release = (): void => undefined;
+    const gate = new Promise<void>((r) => (release = r));
+    const { wrapper, requests } = await open(URL, {
+      hold: (c) => (c.method === 'delete' ? gate : undefined),
+    });
+    await press(wrapper, 'Search');
+    const rows = () => tableIn(wrapper, 'Saved queries').findAll('tbody tr');
+    await must(
+      must(rows()[1])
+        .findAll('button')
+        .find((b) => b.text() === 'Delete'),
+    ).trigger('click');
+    await settle();
+    const dialog = must(document.querySelector('[role="alertdialog"], .jv-modal'));
+    must([...dialog.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Delete')).click();
+    await settle();
+    const busy = rows().map((r) => r.findAll('button').map((b) => b.attributes('aria-busy') ?? ''));
+    expect(busy).toEqual([
+      ['', ''],
+      ['', 'true'],
+    ]);
+    expect(
+      must([...dialog.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Delete')).getAttribute(
+        'aria-busy',
+      ),
+    ).toBe('true');
+    release();
+    await settle();
+    expect(requests.some((r) => r.method === 'delete' && r.url === '/saved-query/m2')).toBe(true);
+    expect(rows()).toHaveLength(1);
+    expect(
+      rows()[0]
+        ?.findAll('button')
+        .map((b) => b.attributes('aria-busy') ?? ''),
+    ).toEqual(['', '']);
   });
 
   it('a Universal Analytics query cannot be applied', async () => {

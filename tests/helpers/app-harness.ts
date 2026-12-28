@@ -85,16 +85,18 @@ export async function start(path: string, opts: StartOptions = {}): Promise<Star
       });
       return Promise.reject(error);
     }
-    return Promise.resolve({
+    // `respond` may return a promise, to hold a request pending (e.g. to see a loading state).
+    const body: unknown =
+      c.url === '/auth/me'
+        ? { data: { user: { id: 1, email: 'u@example.test', ...opts.meUser }, session: opts.meSession } }
+        : opts.respond?.(c);
+    return Promise.resolve(body).then((data) => ({
       status: 200,
       statusText: 'OK',
       headers: {},
       config: c,
-      data:
-        c.url === '/auth/me'
-          ? { data: { user: { id: 1, email: 'u@example.test', ...opts.meUser }, session: opts.meSession } }
-          : (opts.respond?.(c) ?? { data: false }),
-    });
+      data: data ?? { data: false },
+    }));
   };
   session.http().defaults.adapter = adapter;
   installGuards(router, session);

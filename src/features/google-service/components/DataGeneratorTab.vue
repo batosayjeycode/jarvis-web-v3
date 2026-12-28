@@ -249,12 +249,20 @@ const idOf = (row: Record<string, unknown>): string => (typeof row._id === 'stri
                 size="sm"
                 variant="info"
                 icon="search"
-                :loading="page.applying.value"
+                :loading="page.applyingId.value === idOf(row)"
                 @click="page.apply(idOf(row))"
               >
                 Apply Search
               </UiButton>
-              <UiButton size="sm" variant="danger" icon="trash" @click="deleteId = idOf(row)">Delete</UiButton>
+              <UiButton
+                size="sm"
+                variant="danger"
+                icon="trash"
+                :loading="page.deletingId.value === idOf(row)"
+                @click="deleteId = idOf(row)"
+              >
+                Delete
+              </UiButton>
             </span>
             <template v-else>{{ text }}</template>
           </template>
@@ -269,7 +277,7 @@ const idOf = (row: Record<string, unknown>): string => (typeof row._id === 'stri
       message="It is removed for everyone and cannot be restored."
       confirm-label="Delete"
       danger
-      :loading="page.deleting.value"
+      :loading="page.deletingId.value !== null"
       @confirm="confirmDelete"
     />
     <ExportDialog v-model:open="exportOpen" :plan="page.exportPlan.value" />

@@ -104,9 +104,11 @@ export interface DataGenerator {
   savedColumns: readonly GaColumn[];
   searchSaved: () => Promise<void>;
   resetSaved: () => void;
-  applying: Readonly<Ref<boolean>>;
+  /** The saved query being applied (its `_id`): only that row's Apply Search shows loading. */
+  applyingId: Readonly<Ref<string | null>>;
   apply: (id: string) => Promise<void>;
-  deleting: Readonly<Ref<boolean>>;
+  /** The saved query being deleted (its `_id`): only that row's Delete shows loading. */
+  deletingId: Readonly<Ref<string | null>>;
   remove: (id: string) => Promise<boolean>;
 }
 
@@ -328,15 +330,16 @@ export function useDataGenerator(): DataGenerator {
     });
   }
 
-  const applying = ref(false);
+  const applyingId = ref<string | null>(null);
   async function apply(id: string): Promise<void> {
     const query = saved.data.value?.find((q) => q._id === id);
-    if (!query || applying.value) return;
+    // One apply at a time: it ends on Data Preview, so a second one would race it.
+    if (!query || applyingId.value !== null) return;
     if (!query.property_id) {
       notify("This saved query was made for Universal Analytics and can't be applied in GA4, please delete it");
       return;
     }
-    applying.value = true;
+    applyingId.value = id;
     try {
       const meta = await fetchMetadata(session.http(), query.property_id);
       const result = appliedSaved(query, properties.data.value ?? [], meta, timeZone.value);
@@ -360,13 +363,14 @@ export function useDataGenerator(): DataGenerator {
     } catch {
       notify('Failed to load the saved query, please try again');
     } finally {
-      applying.value = false;
+      applyingId.value = null;
     }
   }
 
-  const deleting = ref(false);
+  const deletingId = ref<string | null>(null);
   async function remove(id: string): Promise<boolean> {
-    deleting.value = true;
+    if (deletingId.value !== null) return false;
+    deletingId.value = id;
     try {
       await deleteSavedQuery(session.http(), id);
       session.toastSuccess('Saved query deleted');
@@ -378,7 +382,7 @@ export function useDataGenerator(): DataGenerator {
       notify('Delete Failed');
       return false;
     } finally {
-      deleting.value = false;
+      deletingId.value = null;
     }
   }
 
@@ -407,9 +411,9 @@ export function useDataGenerator(): DataGenerator {
     savedColumns: SAVED_COLUMNS,
     searchSaved,
     resetSaved,
-    applying,
+    applyingId,
     apply,
-    deleting,
+    deletingId,
     remove,
   };
 }
