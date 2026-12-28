@@ -5,7 +5,7 @@ import { defineComponent, h } from 'vue';
 import type { InternalAxiosRequestConfig } from 'axios';
 import { start, type StartOptions } from '../../helpers/app-harness';
 import { must } from '../../helpers/must';
-import { confirmExport, dialogError } from '../../helpers/export-dialog';
+import { confirmExport, dialogError, isExportRequest, queuedExport, trayText } from '../../helpers/export-dialog';
 import { sessionNamed } from '../../fixtures/sessions';
 
 vi.mock('@/ui/chart/echarts', () => ({
@@ -101,6 +101,7 @@ async function open(path: string, opts: Opts = {}) {
     storedUser: { id: 1, token: 't' },
     meSession: sessionWith(opts.perms ?? READ_EXPORT),
     respond: (c: InternalAxiosRequestConfig) => {
+      if (isExportRequest(c)) return queuedExport('Sinclar Footfall.csv');
       if (c.url === '/v2/check-permission') return { success: opts.allowExport ?? true };
       if (c.url === '/v2/store/list') return { success: true, data: STORES };
       if (c.url === MAIN) {
@@ -115,7 +116,7 @@ async function open(path: string, opts: Opts = {}) {
   });
   await flushPromises();
   await flushPromises();
-  const calls = (url = MAIN) => app.requests.filter((r) => r.url === url);
+  const calls = (url = MAIN) => app.requests.filter((r) => r.url === url && !isExportRequest(r));
   return { ...app, calls };
 }
 afterEach(() => {
@@ -349,9 +350,12 @@ describe('Export', () => {
     });
   });
 
-  it('re-checks the permission, then saves every row of each block with its Total, no new request', async () => {
-    const { wrapper, calls } = await open(COMPARE);
+  it('as legacy: queues the background CSV with the filters, each block sort and skip/limit', async () => {
+    const { wrapper, calls, requests } = await open(COMPARE);
     await press(wrapper, 'Search');
+    const headers = wrapper.findAll('thead button');
+    await must(headers.find((h) => h.text().startsWith('Date'))).trigger('click'); // Period block: Date ascending
+    await flushPromises();
     await press(wrapper, 'Export');
     await confirmExport();
     expect(must(calls('/v2/check-permission')[0]).params).toEqual({
@@ -359,16 +363,22 @@ describe('Export', () => {
       action: 'export-data',
       country_code: 'id',
     });
-    expect(must(names[0])).toMatch(/^Sinclar Footfall-2026-12-28 \d{2}:\d{2}:\d{2}\.csv$/);
-    const lines = (await must(saved[0]).text()).split('\r\n');
-    expect(lines[0]).toBe('Period,Date,All Store Enter,All Store Exit');
-    expect(lines[1]).toBe('Period,01/Nov/2026,1000,999');
-    expect(lines).toContain('Period,Total,12066,12054');
-    expect(lines.slice(-3)).toEqual([
-      'Period Compare,01/Nov/2026,500,499',
-      'Period Compare,02/Nov/2026,501,500',
-      'Period Compare,Total,1001,999',
-    ]);
+    const queued = must(requests.find(isExportRequest)).params as Record<string, unknown>;
+    expect(queued).toMatchObject({
+      start_date: '2026-11-01',
+      start_date_compare: expect.any(String) as unknown,
+      order_by: 'created_at',
+      order_by_type: 'ASC',
+      skip: 0,
+      limit: 10,
+      is_export_csv: 1,
+      fname: 'Sinclar Footfall',
+      send_to_worker: true,
+      send_to_email: 'u@example.test',
+    });
+    expect(queued).not.toHaveProperty('order_by_compare'); // the compare block is unsorted
+    expect(saved).toHaveLength(0);
+    expect(trayText(wrapper)).toContain('Sinclar Footfall.csv');
     expect(calls()).toHaveLength(1);
   });
 

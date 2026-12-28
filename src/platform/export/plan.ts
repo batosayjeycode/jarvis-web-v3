@@ -1,7 +1,9 @@
 // How a menu exports (the reusable contract). A page declares an ExportPlan; the export dialog
 // (app/export) picks the strategy and runs it:
+//   server  Backend background export (the DEFAULT, as legacy store/modal-download-csv): the backend
+//           worker builds the file, emails it, and the app waits for it and downloads it.
 //   client  Direct frontend export: the rows already loaded become a CSV or Excel file in the browser.
-//   server  Backend background export: the backend builds the file and the app waits for it.
+//           Only for menus whose legacy page exported in the browser (or have no worker).
 //   auto    client when every row is loaded and the file stays within the browser limit, else server.
 
 import type { Cell } from './sanitize';
@@ -35,7 +37,8 @@ export interface ExportPlan {
   /** Permission re-checked right before exporting (never cached). */
   roleKey: string;
   formats: readonly ExportFormat[];
-  strategy: ExportStrategy | 'auto';
+  /** Defaults to `server` (legacy behaviour). */
+  strategy?: ExportStrategy | 'auto';
   client?: ClientExportSource;
   server?: ServerExportSource;
 }
@@ -57,8 +60,9 @@ export function clientFits(plan: ExportPlan, format: ExportFormat): boolean {
 }
 
 export function chooseStrategy(plan: ExportPlan, format: ExportFormat): ExportStrategy {
-  if (plan.strategy === 'client') return 'client';
-  if (plan.strategy === 'server') return 'server';
+  const strategy = plan.strategy ?? 'server';
+  if (strategy === 'client') return 'client';
+  if (strategy === 'server') return plan.server ? 'server' : 'client';
   if (clientFits(plan, format)) return 'client';
   const serverFormats = plan.server?.formats ?? plan.formats;
   return plan.server && serverFormats.includes(format) ? 'server' : 'client';

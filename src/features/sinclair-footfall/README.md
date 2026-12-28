@@ -72,23 +72,23 @@ No backend change is needed: one response already holds every row of the range, 
   separate per block. A new Search starts unsorted, in server order (oldest first).
 - **Chart**: grouped columns in period order, a bar for Enter and one for Exit per store. Title: `Period 01/Nov/2026 - 12/Nov/2026`.
 - **Compare**: a second block for the compare range, with the same store columns.
-- **CSV**: a header, each block's rows in its table's current order, then its Total. With Compare, a first column
-  names the block. The file name is legacy's `Sinclar Footfall-<date time>.csv`, typo included.
+- **Export**: the legacy background CSV. `GET /v2/sinclair/footfall` with the searched filters, each block's
+  current sort (`order_by`/`order_by_type`, `order_by_compare`/`order_by_type_compare`; Date is `created_at`),
+  `skip=0`, `limit=10`, `is_export_csv=1`, `send_to_worker`, `send_to_email`, `fname=Sinclar Footfall` (legacy
+  typo) → worker `v2-sinclair-footfall`. Emailed, and downloaded from the export tray when ready.
 
 ## Deviations from legacy (need approval)
 
-1. **CSV in the browser.** Legacy sent a server export (worker, by email). v3 saves the loaded result directly,
-   like the Contribution page. Server exports are P4-EXP-01.
-2. **Chart order.** The chart always runs in period order. Legacy's chart followed the table's current sort.
-3. **More than four stores.** The chart shows at most 8 series (ADR-005), so with five or more stores it combines
+1. **Chart order.** The chart always runs in period order. Legacy's chart followed the table's current sort.
+2. **More than four stores.** The chart shows at most 8 series (ADR-005), so with five or more stores it combines
    them into one Enter and one Exit series, and says so under the chart. The table keeps every store.
    Legacy drew every store in one chart, with a scrolling plot for long ranges.
-4. **Store headers.** Each store's header shows its name, `Sociolla PIM (PIM)`. Legacy showed the lower-case
+3. **Store headers.** Each store's header shows its name, `Sociolla PIM (PIM)`. Legacy showed the lower-case
    alias (`pim`).
-5. **A store without an alias** gets a column keyed by its id, like the API's column name. Legacy keyed it
+4. **A store without an alias** gets a column keyed by its id, like the API's column name. Legacy keyed it
    `other`, which never matched, so the store's column was always dropped.
-6. **Counts are right-aligned**, like v3's other numeric columns. Legacy centred them.
-7. **Chart colours** come from the fixed chart palette (ADR-005). Legacy's colours were random.
+5. **Counts are right-aligned**, like v3's other numeric columns. Legacy centred them.
+6. **Chart colours** come from the fixed chart palette (ADR-005). Legacy's colours were random.
 
 ## Known limits
 

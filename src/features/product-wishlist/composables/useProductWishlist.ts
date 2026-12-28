@@ -24,7 +24,7 @@ import {
   type WishlistFilters,
   type WishlistParams,
 } from '../model/filters';
-import { exportRows, sortValue, type WishlistRow } from '../model/rows';
+import { sortValue, type WishlistRow } from '../model/rows';
 
 export const MENU_NAME = 'b2c_product_wishlist';
 
@@ -48,10 +48,7 @@ export interface ProductWishlist {
   /** The form differs from the search the results belong to. */
   filtersChanged: ComputedRef<boolean>;
   table: ProgressiveTable<WishlistRow>;
-  /**
-   * How this menu exports (null before the first Search): `auto`, so the rows already loaded become the file
-   * in the browser, and the backend background export takes over when they exceed the browser limit.
-   */
+  /** How this menu exports (null before the first Search): the backend background CSV, as legacy. */
   exportPlan: ComputedRef<ExportPlan | null>;
   /** The Search button. */
   submit: () => Promise<void>;
@@ -143,26 +140,16 @@ export function useProductWishlist(): ProductWishlist {
     filters.value = fromUrl(route.query);
   }
 
+  // Legacy (product-wishlist.vue onDownloadCsv): a background CSV from the worker v2-b2c-productwishlist,
+  // with the searched filters, skip 0 and limit 10 (FilterInput requires them; the worker query ignores them).
   const exportPlan = computed<ExportPlan | null>(() => {
     const applied = search.applied.value;
     if (!applied) return null;
     return {
       fileName: 'Product wishlist',
       roleKey: ROLE_KEY,
-      formats: ['csv', 'xlsx'],
-      strategy: 'auto',
-      client: {
-        rows: async () => exportRows(await table.allRows()),
-        rowCount: () => table.total.value,
-        complete: () => table.complete.value,
-        xlsx: { numericColumns: [4], sheetName: 'Product Wishlist' },
-      },
-      // jarvis-api v2 wishlist → worker v2-b2c-productwishlist (CSV), unbounded. FilterInput requires limit
-      // and skip on this route (export included); the worker query (Queries.getAll) ignores them.
-      server: {
-        request: () => ({ url: ENDPOINT, params: { ...applied.params, limit: REQUEST_LIMIT, skip: 0 } }),
-        formats: ['csv'],
-      },
+      formats: ['csv'],
+      server: { request: () => ({ url: ENDPOINT, params: { ...applied.params, skip: 0, limit: REQUEST_LIMIT } }) },
     };
   });
 

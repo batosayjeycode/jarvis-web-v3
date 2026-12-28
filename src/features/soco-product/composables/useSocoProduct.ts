@@ -13,7 +13,7 @@ import { sameQuery } from '@/platform/url';
 import type { ExportPlan } from '@/platform/export';
 import { ProgressiveDataset, useProgressiveTable, type ProgressiveTable } from '@/platform/data';
 import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
-import { ROLE_KEY, socoSource } from '../api/soco-product';
+import { ENDPOINT, ROLE_KEY, socoSource } from '../api/soco-product';
 import {
   activeInOptions,
   filtersFromQuery,
@@ -23,7 +23,7 @@ import {
   type SocoFilters,
   type SocoParams,
 } from '../model/filters';
-import { exportRows, sortValue, type SocoRow } from '../model/rows';
+import { sortValue, type SocoRow } from '../model/rows';
 
 export const MENU_NAME = 'soco_product';
 
@@ -133,18 +133,21 @@ export function useSocoProduct(): SocoProduct {
     filters.value = fromUrl(route.query);
   }
 
+  // Legacy (soco/product.vue onDownloadCsv): a background CSV from the worker v2-soco-product-tags, with the
+  // searched filters and the table's current sort (so the file has the on-screen order), no skip/limit.
   const exportPlan = computed<ExportPlan | null>(() => {
-    if (!search.applied.value) return null;
+    const applied = search.applied.value;
+    if (!applied) return null;
     return {
       fileName: 'Soco Product - dashboard',
       roleKey: ROLE_KEY,
-      formats: ['csv', 'xlsx'],
-      strategy: 'client',
-      client: {
-        rows: async () => exportRows(await table.allRows()),
-        rowCount: () => table.total.value,
-        complete: () => table.complete.value,
-        xlsx: { sheetName: 'SOCO Product' },
+      formats: ['csv'],
+      server: {
+        request: () => {
+          const sort = table.sort.value;
+          const order = sort ? { order_by: sort.key, order_by_type: sort.direction === 'desc' ? 'DESC' : 'ASC' } : {};
+          return { url: ENDPOINT, params: { ...applied.params, ...order } };
+        },
       },
     };
   });

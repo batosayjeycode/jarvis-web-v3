@@ -186,12 +186,12 @@ export function useContributionDashboard(): ContributionDashboard {
     return {
       fileName: `Contribution Dashboard - ${applied.tab.section}`,
       roleKey: applied.tab.roleKey,
-      formats: ['csv', 'xlsx'],
+      // Legacy (contribution-dashboard.vue) builds this CSV in the browser (tableExportCsv); no worker exists.
+      formats: ['csv'],
       strategy: 'client',
       client: {
         rows,
         rowCount: () => Math.max(0, rows().length - 1),
-        xlsx: { sheetName: 'Contribution' },
       },
     };
   });

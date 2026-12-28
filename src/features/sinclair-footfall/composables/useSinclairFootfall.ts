@@ -18,7 +18,7 @@ import type { ExportPlan } from '@/platform/export';
 import { useClientDataset, type ClientDataset } from '@/platform/data';
 import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
 import { fetchStores, storesQueryKey, type StoreOption } from '@/features/resources';
-import { fetchFootfall, ROLE_KEY } from '../api/footfall';
+import { ENDPOINT, fetchFootfall, ROLE_KEY } from '../api/footfall';
 import {
   defaultFilters,
   filtersFromQuery,
@@ -29,7 +29,6 @@ import {
 } from '../model/filters';
 import {
   buildBlocks,
-  exportRows,
   sortValue,
   storeColumns,
   sumRows,
@@ -183,19 +182,33 @@ export function useSinclairFootfall(): SinclairFootfall {
     filters.value = fromUrl(route.query);
   }
 
+  // Legacy (sinclair/footfall.vue onDownloadCsv): a background CSV from the worker v2-sinclair-footfall, with
+  // the searched filters, each block's current sort (the Date column is `created_at`; no sort = server
+  // order) and skip 0 / limit 10 as legacy sends them.
+  const sortParams = (
+    sort: { key: string; direction: 'asc' | 'desc' } | null,
+    by: string,
+    type: string,
+  ): Record<string, string> =>
+    sort ? { [by]: sort.key === 'date' ? 'created_at' : sort.key, [type]: sort.direction.toUpperCase() } : {};
   const exportPlan = computed<ExportPlan | null>(() => {
-    if (!search.applied.value || !sections.value.length) return null;
-    const blocks = (): { block: FootfallBlock; rows: readonly FootfallRow[] }[] =>
-      sections.value.map((s) => ({ block: s.block, rows: s.table.sortedRows.value }));
+    const applied = search.applied.value;
+    if (!applied || !sections.value.length) return null;
     return {
       fileName: 'Sinclar Footfall', // legacy file name, typo included
       roleKey: ROLE_KEY,
-      formats: ['csv', 'xlsx'],
-      strategy: 'client',
-      client: {
-        rows: () => exportRows(blocks(), columns.value),
-        rowCount: () => blocks().reduce((n, b) => n + b.rows.length, 0),
-        xlsx: { sheetName: 'Footfall' },
+      formats: ['csv'],
+      server: {
+        request: () => ({
+          url: ENDPOINT,
+          params: {
+            ...applied.params,
+            ...sortParams(periodTable.sort.value, 'order_by', 'order_by_type'),
+            ...sortParams(compareTable.sort.value, 'order_by_compare', 'order_by_type_compare'),
+            skip: 0,
+            limit: 10,
+          },
+        }),
       },
     };
   });

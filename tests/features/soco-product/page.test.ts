@@ -5,7 +5,7 @@ import type { InternalAxiosRequestConfig } from 'axios';
 import type { LoadingStrategy } from '@/platform/data';
 import { start, type StartOptions } from '../../helpers/app-harness';
 import { must } from '../../helpers/must';
-import { confirmExport, dialogError } from '../../helpers/export-dialog';
+import { confirmExport, dialogError, isExportRequest, queuedExport, trayText } from '../../helpers/export-dialog';
 import { sessionNamed } from '../../fixtures/sessions';
 
 enableAutoUnmount(afterEach);
@@ -62,6 +62,7 @@ async function open(path: string, opts: Opts = {}) {
     storedUser: { id: 1, token: 't' },
     meSession: sessionWith(opts.perms ?? READ_EXPORT),
     respond: (c: InternalAxiosRequestConfig) => {
+      if (isExportRequest(c)) return queuedExport('Soco Product - dashboard.csv');
       if (c.url === '/v2/check-permission') return { success: opts.allowExport ?? true };
       if (c.url === MAIN) {
         const p = c.params as { skip: number; limit: number; order_by?: string; order_by_type?: string };
@@ -84,7 +85,7 @@ async function open(path: string, opts: Opts = {}) {
     ...(opts.strategy ? { loadingStrategy: opts.strategy } : {}),
   });
   await flushPromises();
-  const calls = () => app.requests.filter((r) => r.url === MAIN);
+  const calls = () => app.requests.filter((r) => r.url === MAIN && !isExportRequest(r));
   return { ...app, calls };
 }
 afterEach(() => {
@@ -257,7 +258,7 @@ describe('ADR-015: progressive chunks — the request limit is a chunk size, not
   });
 
   it('a sort before everything is loaded is done by the server over every product; once all are loaded, sorting is local', async () => {
-    const { wrapper, calls } = await open(SEARCHED, { rows: products(25), strategy: { chunkSize: 10 } });
+    const { wrapper, calls, requests } = await open(SEARCHED, { rows: products(25), strategy: { chunkSize: 10 } });
     await press(wrapper, 'Search');
     const sortBy = async (label: string) => {
       await must(wrapper.findAll('thead button').find((b) => b.text().startsWith(label))).trigger('click');
@@ -268,8 +269,13 @@ describe('ADR-015: progressive chunks — the request limit is a chunk size, not
     expect(ranges(calls())).toEqual(['0+10', '0+10 total_review:ASC', '0+10 total_review:DESC']);
     expect(bodyIds(wrapper)[0]).toBe('124');
     await press(wrapper, 'Export');
-    await confirmExport(); // the export needs every product: the rest of this order loads
-    expect(ranges(calls()).slice(3)).toEqual(['10+10 total_review:DESC', '20+10 total_review:DESC']);
+    await confirmExport(); // background export (legacy): the worker builds the file in this order, nothing loads here
+    expect(calls()).toHaveLength(3);
+    expect(must(requests.find(isExportRequest)).params).toMatchObject({
+      order_by: 'total_review',
+      order_by_type: 'DESC',
+    });
+    await goTo(wrapper, 3); // the rest of this order loads as pages need it
     await sortBy('Reference');
     expect(calls()).toHaveLength(5);
     expect(bodyIds(wrapper)[0]).toBe('100');
@@ -420,7 +426,7 @@ describe('SOCO Product', () => {
       });
     });
 
-    it('re-checks the permission, then saves every row in the shown order (all pages)', async () => {
+    it('as legacy: re-checks the permission, then queues the background CSV with the filters and no paging', async () => {
       const { wrapper, calls, requests } = await open(SEARCHED, { rows: products(12) });
       await press(wrapper, 'Search');
       await press(wrapper, 'Export');
@@ -430,10 +436,18 @@ describe('SOCO Product', () => {
         action: 'export-data',
         country_code: 'id',
       });
-      expect(must(names[0])).toMatch(/^Soco Product - dashboard-2026-12-2[78] \d{2}:\d{2}:\d{2}\.csv$/);
-      const lines = (await must(saved[0]).text()).split('\r\n');
-      expect(lines).toHaveLength(13);
-      expect(lines[0]?.startsWith('Id,Reference,Ean 13,Product Name,Product Attribute,Brand')).toBe(true);
+      const queued = must(requests.find(isExportRequest)).params as Record<string, unknown>;
+      expect(queued).toMatchObject({
+        is_export_csv: 1,
+        fname: 'Soco Product - dashboard',
+        send_to_worker: true,
+        send_to_email: 'u@example.test',
+      });
+      expect(Object.keys(queued)).not.toEqual(expect.arrayContaining(['skip']));
+      expect(queued).not.toHaveProperty('limit');
+      expect(queued).not.toHaveProperty('order_by'); // unsorted table → the worker's default order
+      expect(saved).toHaveLength(0);
+      expect(trayText(wrapper)).toContain('Soco Product - dashboard.csv');
       expect(calls()).toHaveLength(1);
     });
 

@@ -47,3 +47,17 @@ export async function confirmExport(): Promise<void> {
 }
 
 export const dialogError = (): string => exportDialog()?.querySelector('[role="alert"]')?.textContent.trim() ?? '';
+
+/** A background export request (legacy onDownloadCsv): the list endpoint with the worker fields. */
+export const isExportRequest = (c: { params?: unknown }): boolean =>
+  Boolean((c.params as { send_to_worker?: unknown } | undefined)?.send_to_worker);
+
+/** What jarvis-api answers when it has queued the job (CommonHelper.addToWorker). */
+export const queuedExport = (file: string): { success: boolean; data: { url: string; log_id: string } } => ({
+  success: true,
+  data: { url: `https://s3.example.test/jarvis/${file}?X-Amz-Date=20261227T030000Z&X-Amz-Expires=3600`, log_id: 'l1' },
+});
+
+/** The text of the export tray (in the app shell). */
+export const trayText = (w: { find: (s: string) => { exists: () => boolean; element: Element } }): string =>
+  w.find('.export-tray').exists() ? w.find('.export-tray').element.textContent.replace(/\s+/g, ' ').trim() : '';

@@ -6,12 +6,13 @@ import type { LoadingStrategy } from '@/platform/data';
 import { start, type StartOptions } from '../../helpers/app-harness';
 import { must } from '../../helpers/must';
 import {
-  chooseFormat,
   confirmExport,
   dialogError,
   dialogStrategy,
   exportDialog,
-  setDialogField,
+  isExportRequest,
+  queuedExport,
+  trayText,
 } from '../../helpers/export-dialog';
 import { sessionNamed } from '../../fixtures/sessions';
 
@@ -68,6 +69,7 @@ async function open(path: string, opts: Opts = {}) {
     // Like jarvis-api with the load-all change: `is_no_limit=true` → the 10,000-row window from skip, unless
     // `unpatched`; ORDER BY the column, then product_name; recordsTotal from the first row.
     respond: (c: InternalAxiosRequestConfig) => {
+      if (isExportRequest(c)) return queuedExport('Product wishlist.csv');
       if (c.url === '/v2/check-permission') return { success: opts.allowExport ?? true };
       if (c.url === MAIN) {
         const p = c.params as {
@@ -97,7 +99,7 @@ async function open(path: string, opts: Opts = {}) {
     ...(opts.strategy ? { loadingStrategy: opts.strategy } : {}),
   });
   await flushPromises();
-  const calls = () => app.requests.filter((r) => r.url === MAIN);
+  const calls = () => app.requests.filter((r) => r.url === MAIN && !isExportRequest(r));
   return { ...app, calls };
 }
 afterEach(() => {
@@ -401,47 +403,33 @@ describe('Product Wishlist', () => {
       });
     });
 
-    it('re-checks the permission, then saves every row in the shown order (all pages)', async () => {
+    it('as legacy: re-checks the permission, then queues the background CSV with the searched filters', async () => {
       const { wrapper, calls, requests } = await open(SEARCHED, { rows: wishes(130) });
       await press(wrapper, 'Search');
       await press(wrapper, 'Export');
+      expect(dialogStrategy()).toBe('server');
+      expect(exportDialog()?.querySelector('input[type="radio"]')).toBeNull(); // CSV only, as legacy
       await confirmExport();
       expect(must(requests.find((r) => r.url === '/v2/check-permission')).params).toEqual({
         permission: ROLE,
         action: 'export-data',
         country_code: 'id',
       });
-      expect(must(names[0])).toMatch(/^Product wishlist-2026-12-2[78] \d{2}:\d{2}:\d{2}\.csv$/);
-      const lines = (await must(saved[0]).text()).split('\r\n');
-      expect(lines).toHaveLength(131);
-      expect(lines[0]).toBe('Reference,Product Name,Product Attribute,Brand,Total Wishlist');
-      expect(lines[130]).toBe('R00130,Product 130,30ml,Brand A,1');
-      expect(calls()).toHaveLength(1);
-    });
-
-    it('auto: the loaded rows become an Excel file in the browser, with no request to the backend', async () => {
-      const { wrapper, calls, requests } = await open(SEARCHED, { rows: wishes(30) });
-      await press(wrapper, 'Search');
-      await press(wrapper, 'Export');
-      expect(dialogStrategy()).toBe('client');
-      expect(exportDialog()?.textContent).toContain('30 row(s) already loaded');
-      expect(exportDialog()?.textContent).not.toContain('Email');
-      await chooseFormat('xlsx');
-      await setDialogField('File name', 'My wishlist');
-      await confirmExport();
-      await vi.waitFor(() => {
-        expect(names).toHaveLength(1);
+      expect(must(requests.find(isExportRequest)).params).toMatchObject({
+        start_date: '2026-11-01',
+        end_date: '2026-11-02',
+        keyword: 'serum',
+        skip: 0,
+        limit: 10,
+        is_export_csv: 1,
+        fname: 'Product wishlist',
+        send_to_worker: true,
+        send_to_email: 'u@example.test',
       });
-      await flushPromises();
-      expect(must(names[0])).toMatch(/^My wishlist-2026-12-2[78] \d{2}:\d{2}:\d{2}\.xlsx$/);
-      const head = new Uint8Array(await must(saved[0]).arrayBuffer()).slice(0, 2);
-      expect(String.fromCharCode(...head)).toBe('PK');
-      expect(calls()).toHaveLength(1); // the search only
-      expect(requests.some((r) => (r.params as { send_to_worker?: unknown } | undefined)?.send_to_worker)).toBe(false);
-      expect(
-        requests.filter((r) => r.url === '/user-logs/visit').map((r) => JSON.parse(String(r.data)) as unknown),
-      ).toContainEqual(expect.objectContaining({ action: 'pre_download_csv' }));
-      expect(exportDialog()).toBeNull();
+      expect(must(requests.find(isExportRequest)).params).not.toHaveProperty('is_no_limit');
+      expect(saved).toHaveLength(0); // the file comes from the worker, not the browser
+      expect(trayText(wrapper)).toContain('Product wishlist.csv');
+      expect(calls()).toHaveLength(1);
     });
 
     it('a refused check shows a message and saves nothing', async () => {

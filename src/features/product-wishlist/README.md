@@ -66,20 +66,14 @@ every occurrence. The marks follow the search the results belong to, not the for
 
 ## Export
 
-**Export** opens the shared export dialog (`app/export`, see `platform/export/plan.ts`) with strategy `auto`:
-
-- Every row loaded and within the browser limit (100,000 rows for CSV, 20,000 for Excel): the file is built in
-  the browser from the loaded rows, in the shown order, all pages, headers as the table. No request.
-  File `<name>-<date time>.csv|.xlsx`.
-- Otherwise: the backend background export (`GET /v2/wishlist` with `is_export_csv=1`, `send_to_worker`,
-  `send_to_email`, `fname` → worker `v2-b2c-productwishlist`, CSV only); the file downloads from the export
-  tray when ready and is emailed.
+**Export** opens the shared export dialog (`app/export`, see `platform/export/plan.ts`) and runs the backend
+background export, as legacy `onDownloadCsv`: `GET /v2/wishlist` with the searched filters, `skip=0`,
+`limit=10` (FilterInput requires them; the worker query is unpaged), `is_export_csv=1`, `send_to_worker`,
+`send_to_email`, `fname=Product wishlist` → worker `v2-b2c-productwishlist`. CSV only. The file downloads from
+the export tray when ready and is emailed.
 
 ## Deviations from legacy (need product-owner approval)
 
-1. **The export is usually built in the browser** from the loaded rows, not by the background worker that
-   emails a link (`send_to_worker`); it has the five table columns (the worker file also had
-   `product_isactive`). Large results still use the worker. Excel is new.
-2. **Total Wishlist is right-aligned** (legacy left-aligned text).
-3. **Results count line** ("N products · results from HH:MM") and the "Filters changed" note.
-4. **Sorting is local** after every product loads (legacy asked the server for each sort and page).
+1. **Total Wishlist is right-aligned** (legacy left-aligned text).
+2. **Results count line** ("N products · results from HH:MM") and the "Filters changed" note.
+3. **Sorting is local** after every product loads (legacy asked the server for each sort and page).

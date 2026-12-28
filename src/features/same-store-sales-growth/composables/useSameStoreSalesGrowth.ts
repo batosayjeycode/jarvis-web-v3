@@ -188,7 +188,6 @@ export function useSameStoreSalesGrowth(): SameStoreSalesGrowth {
       fileName: 'SSSG Rule',
       roleKey: ROLE_KEY,
       formats: ['xlsx'],
-      strategy: 'server',
       // FilterInput requires limit and skip on this route (export included); the worker query ignores them.
       server: { request: () => ({ url: ENDPOINT, params: { ...applied.params, limit: REQUEST_LIMIT, skip: 0 } }) },
     };

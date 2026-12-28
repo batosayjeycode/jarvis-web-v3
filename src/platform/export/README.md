@@ -1,6 +1,8 @@
 # platform/export
 
-One export mechanism; each menu picks its strategy in an `ExportPlan` (`plan.ts`):
+One export mechanism; each menu picks its strategy in an `ExportPlan` (`plan.ts`). **The default is `server`**,
+the legacy flow (`store/modal-download-csv`): a menu uses `client` only when its legacy page built the file in
+the browser.
 
 | Strategy | What happens                                                                                                                                                                                                                             | Use when                                                             |
 | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -19,10 +21,10 @@ Waiting for a background file: a 1-byte ranged request (full GET if blocked), ba
 paused while the tab is hidden, stopped at 15 minutes or the link's expiry (the email still arrives),
 stopped when the card is closed, resumed after a reload (this tab's sessionStorage).
 
-| Menu                    | Strategy             | Formats    |
-| ----------------------- | -------------------- | ---------- |
-| B2C Product Wishlist    | `auto` (worker: CSV) | CSV, Excel |
-| SOCO Product            | `client`             | CSV, Excel |
-| Sinclair Footfall       | `client`             | CSV, Excel |
-| Contribution Dashboard  | `client`             | CSV, Excel |
-| Same Store Sales Growth | `server` (as legacy) | Excel      |
+| Menu                    | Strategy                                   | Formats | Legacy request kept                               |
+| ----------------------- | ------------------------------------------ | ------- | ------------------------------------------------- |
+| B2C Product Wishlist    | `server` (worker `v2-b2c-productwishlist`) | CSV     | searched filters, `skip=0`, `limit=10`            |
+| SOCO Product            | `server` (worker `v2-soco-product-tags`)   | CSV     | searched filters, table sort, no `skip`/`limit`   |
+| Sinclair Footfall       | `server` (worker `v2-sinclair-footfall`)   | CSV     | filters, both blocks' sorts, `skip=0`, `limit=10` |
+| Same Store Sales Growth | `server` (worker, `is_export_excel`)       | Excel   | searched filters, `skip=0`, `limit=10`            |
+| Contribution Dashboard  | `client` (legacy `tableExportCsv`)         | CSV     | none: no worker exists for it                     |
