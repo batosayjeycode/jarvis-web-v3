@@ -35,8 +35,12 @@ const email = computed(() => emailOf(user.value));
 const role = computed(() => roleOf(user.value));
 const picture = computed(() => avatarUrl(user.value));
 const pictureFailed = ref(false);
-// Email and role are in the profile header; the list holds the rest.
-const fields = computed(() => profileFields(user.value).filter((f) => f.label !== 'Email' && f.label !== 'Role'));
+// Email sits under the name; the role leads the details. A username equal to the shown name is not repeated.
+const fields = computed(() =>
+  profileFields(user.value).filter(
+    (f) => f.label !== 'Email' && f.label !== 'Role' && !(f.label === 'Username' && f.value === name.value),
+  ),
+);
 
 // The photo is optional: until public/img/home-showcase.jpg exists, the drifting light carries the hero.
 const photoShown = ref(false);
@@ -167,17 +171,20 @@ const stats = computed(() => [
         <section class="jv-home__block" aria-labelledby="jv-home-profile">
           <header class="jv-home__block-head">
             <h2 id="jv-home-profile" class="jv-home__h2">Profile</h2>
-            <RouterLink to="/profile" class="jv-home__edit">Edit</RouterLink>
+            <RouterLink to="/profile" class="jv-home__edit" aria-label="Edit profile">
+              <UiIcon name="edit" :size="14" />
+              Edit
+            </RouterLink>
           </header>
           <div class="jv-home__who">
-            <span class="jv-home__avatar-ring">
+            <span class="jv-home__avatar-wrap">
               <img
                 v-if="picture && !pictureFailed"
                 class="jv-home__avatar"
                 :src="picture"
                 alt=""
-                width="48"
-                height="48"
+                width="44"
+                height="44"
                 @error="pictureFailed = true"
               />
               <span v-else class="jv-home__avatar jv-home__avatar--initials" aria-hidden="true">{{
@@ -185,12 +192,15 @@ const stats = computed(() => [
               }}</span>
             </span>
             <div class="jv-home__who-text">
-              <p class="jv-home__name">{{ name || 'Signed in' }}</p>
-              <p v-if="email" class="jv-home__email">{{ email }}</p>
-              <span v-if="role" class="jv-home__role">{{ role }}</span>
+              <p class="jv-home__name" :title="name">{{ name || 'Signed in' }}</p>
+              <p v-if="email" class="jv-home__email" :title="email">{{ email }}</p>
             </div>
           </div>
-          <dl v-if="fields.length" class="jv-home__fields">
+          <dl v-if="role || fields.length" class="jv-home__fields">
+            <div v-if="role" class="jv-home__field">
+              <dt>Role</dt>
+              <dd class="jv-home__role">{{ role }}</dd>
+            </div>
             <div v-for="field in fields" :key="field.label" class="jv-home__field">
               <dt>{{ field.label }}</dt>
               <dd>{{ field.value }}</dd>
@@ -825,29 +835,43 @@ $white: var(--jv-hero-text);
 }
 
 .jv-home__edit {
-  color: $brand;
-  font-size: var(--jv-font-size-sm);
-  font-weight: 600;
-}
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--jv-color-border);
+  border-radius: var(--jv-radius-sm);
+  background: var(--jv-color-bg-surface);
+  color: var(--jv-color-text-strong);
+  font-size: var(--jv-font-size-xs);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color var(--jv-motion-fast),
+    color var(--jv-motion-fast);
 
+  &:hover {
+    border-color: var(--jv-color-border-hover);
+    color: $brand;
+  }
+}
+// Identity: avatar and name/email on one centred line.
 .jv-home__who {
   display: flex;
   gap: var(--jv-space-3);
   align-items: center;
+  min-width: 0;
 }
-
-.jv-home__avatar-ring {
+.jv-home__avatar-wrap {
   flex: none;
-  padding: 2px;
   border-radius: 50%;
-  background: linear-gradient(135deg, $brand, $pink);
+  box-shadow: 0 0 0 3px fade($brand, 14%);
 }
-
 .jv-home__avatar {
   display: block;
-  width: 48px;
-  height: 48px;
-  border: 2px solid var(--jv-color-bg-surface);
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   object-fit: cover;
 
@@ -855,66 +879,66 @@ $white: var(--jv-hero-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: $ink;
+    background: $brand;
     color: $white;
+    font-size: var(--jv-font-size-sm);
     font-weight: 600;
+    letter-spacing: 0.02em;
   }
 }
-
 .jv-home__who-text {
+  display: grid;
+  gap: 2px;
   min-width: 0;
 
   p {
     margin: 0;
   }
 }
-
 .jv-home__name {
   overflow: hidden;
   color: var(--jv-color-text-strong);
+  font-size: var(--jv-font-size-base);
   font-weight: 600;
+  line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .jv-home__email {
   overflow: hidden;
   color: var(--jv-color-text-muted);
   font-size: var(--jv-font-size-sm);
+  line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-.jv-home__role {
-  display: inline-block;
-  margin-top: var(--jv-space-1);
-  padding: 0 var(--jv-space-2);
-  border-radius: 999px;
-  background: fade($brand, 12%);
-  color: $brand;
-  font-size: var(--jv-font-size-xs);
-  font-weight: 600;
-  line-height: 20px;
-}
-
+// Details: label above value, hairline between rows, inside one soft panel.
 .jv-home__fields {
-  margin: var(--jv-space-3) 0 0;
+  margin: var(--jv-space-4) 0 0;
+  border: 1px solid var(--jv-color-border-subtle);
+  border-radius: var(--jv-radius-md);
+  background: var(--jv-color-bg-surface);
 }
-
 .jv-home__field {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: var(--jv-space-2);
-  padding: var(--jv-space-1) 0;
-  font-size: var(--jv-font-size-sm);
+  gap: 2px;
+  padding: 10px var(--jv-space-3);
+
+  & + & {
+    border-top: 1px solid var(--jv-color-border-subtle);
+  }
 
   dt {
     color: var(--jv-color-text-muted);
+    font-size: var(--jv-font-size-xs);
+    font-weight: 500;
   }
 
   dd {
     margin: 0;
-    color: var(--jv-color-text-primary);
+    color: var(--jv-color-text-strong);
+    font-size: var(--jv-font-size-sm);
+    line-height: 1.45;
     overflow-wrap: anywhere;
   }
 }

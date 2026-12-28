@@ -5,7 +5,7 @@ import { sessionNamed } from '../../fixtures/sessions';
 
 enableAutoUnmount(afterEach);
 
-const open = (session = 'admin') =>
+const open = (session = 'admin', user: Record<string, unknown> = {}) =>
   start('/', {
     storedUser: { id: 1, token: 't' },
     meSession: {
@@ -21,6 +21,7 @@ const open = (session = 'admin') =>
       role_name: 'Data Analyst',
       date_of_birth: '1990-05-17',
       address: [{ country: { name: 'Indonesia' }, city: { name: 'Jakarta' } }],
+      ...user,
     },
   });
 
@@ -99,11 +100,19 @@ describe('home page', () => {
     expect(wrapper.get('.jv-home__avatar--initials').text()).toBe('AP');
     const fields = wrapper.findAll('.jv-home__field').map((f) => [f.get('dt').text(), f.get('dd').text()]);
     expect(fields).toEqual([
+      ['Role', 'Data Analyst'],
       ['Username', 'ana.putri'],
       ['Date of birth', '17 May 1990'],
       ['Address', 'Indonesia, Jakarta'],
     ]);
     expect(wrapper.get('a.jv-home__edit').attributes('href')).toBe('/profile');
+  });
+
+  it('profile: a username equal to the shown name is not repeated', async () => {
+    const { wrapper } = await open('admin', { name: '', user_name: 'andy' });
+    await flushPromises();
+    expect(wrapper.get('.jv-home__name').text()).toBe('andy');
+    expect(wrapper.findAll('.jv-home__field dt').map((d) => d.text())).toEqual(['Role', 'Date of birth', 'Address']);
   });
 
   it('country access lists the permitted countries and marks the one being viewed', async () => {
