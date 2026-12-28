@@ -197,7 +197,7 @@ describe('ADR-014: main data loads only on Search', () => {
     await press(wrapper, 'Search');
     expect(wrapper.text()).not.toContain('Filters changed');
     await addTag(wrapper, 'Keyword', 'toner');
-    expect(wrapper.find('.soco-product__changed').exists()).toBe(true);
+    expect(wrapper.find('.ui-stale-notice').exists()).toBe(true);
     expect(bodyIds(wrapper)).toHaveLength(3);
   });
 
@@ -231,7 +231,7 @@ describe('ADR-015: progressive chunks — the request limit is a chunk size, not
     await press(wrapper, 'Search');
     expect(wrapper.text()).not.toContain('incomplete');
     expect(ranges(calls())).toEqual(['0+10000']);
-    expect(text(wrapper.find('.soco-product__count').element)).toMatch(/^16,598 products · 10,000 loaded · results/);
+    expect(text(wrapper.find('.soco-product__count').element)).toBe('16,598 products · 10,000 loaded');
     expect(wrapper.text()).toContain('/ 1,660');
     await gotoPage(wrapper, 1_000);
     expect(bodyIds(wrapper)[9]).toBe(String(100 + 9_999));
@@ -239,7 +239,7 @@ describe('ADR-015: progressive chunks — the request limit is a chunk size, not
     await gotoPage(wrapper, 1_001);
     expect(ranges(calls())).toEqual(['0+10000', '10000+10000']);
     expect(bodyIds(wrapper)[0]).toBe(String(100 + 10_000));
-    expect(text(wrapper.find('.soco-product__count').element)).toMatch(/^16,598 products · results/);
+    expect(text(wrapper.find('.soco-product__count').element)).toBe('16,598 products');
     await gotoPage(wrapper, 1_660);
     expect(bodyIds(wrapper)).toHaveLength(8);
     expect(calls()).toHaveLength(2);

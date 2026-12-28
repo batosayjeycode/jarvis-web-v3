@@ -11,6 +11,7 @@ hard-coded colours or fonts; each file stays under 300 lines.
 | `UiCard`, `UiKpiCard`                                     | P1-UI-08    | KPI delta = arrow + sign + colour + spoken text                                                                   |
 | `UiModal`, `UiDrawer`, `UiConfirmDialog`                  | P1-UI-09    | Teleport, focus trap and return, Escape, scroll lock (`composables/useOverlay.ts`). Danger confirm focuses Cancel |
 | `UiBadge`, `UiTag`, `UiStatus`                            | P1-UI-12    | Status = icon + text + colour                                                                                     |
+| `UiResultBar`, `UiStaleNotice`                            | —           | Results time as a right-aligned pill; warning note when the form no longer matches the results (all report pages) |
 | `UiSkeleton`, `UiSpinner`, `UiEmptyState`, `UiErrorState` | P1-UI-13    | Error copy by status (`error-copy.ts`)                                                                            |
 | `createToastService`, `UiToastRegion`                     | P1-UI-14    | Dedup, 2 s, `alert`/`status` roles                                                                                |
 | `UiErrorBoundary`                                         | P1-SHELL-06 | Retry remounts; `resetKey` clears on navigation                                                                   |

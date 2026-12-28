@@ -16,6 +16,8 @@ import {
   type DataSort,
   UiPageHeader,
   UiIcon,
+  UiResultBar,
+  UiStaleNotice,
 } from '@/ui/primitives';
 import ProductWishlistFilters from '../components/ProductWishlistFilters.vue';
 import { MENU_NAME, useProductWishlist } from '../composables/useProductWishlist';
@@ -35,11 +37,9 @@ const statusOf = (error: unknown): number | null =>
   (error as { response?: { status?: number } } | null)?.response?.status ?? null;
 const errorStatus = computed(() => statusOf(search.error.value));
 const errorText = computed(() => (search.error.value instanceof Error ? search.error.value.message : undefined));
-const updatedAt = computed(() =>
-  search.updatedAt.value
-    ? new Date(search.updatedAt.value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    : '',
-);
+/** The form differs from the searched filters: the results shown are for the previous search. */
+const stale = computed(() => page.filtersChanged.value && !search.isLoading.value);
+const resultsAt = computed(() => (search.status.value === 'success' ? search.updatedAt.value : null));
 const totalCount = computed(() => search.data.value?.total ?? 0);
 // A page, sort or export that needs more records loads them (ADR-015); its failure shows here.
 const chunkError = computed(() => table.error.value);
@@ -105,18 +105,16 @@ const text = (row: WishlistRow, column: DataColumn): string => cellText(row, col
       />
       <hr class="product-wishlist__rule" />
 
-      <p class="product-wishlist__count" aria-live="polite">
-        <template v-if="search.status.value === 'success'">
-          {{ fmt(totalCount) }} products<template v-if="!table.complete.value">
-            · {{ fmt(table.loadedRecords.value) }} loaded</template
-          >
-          · results from {{ updatedAt }}
-        </template>
-      </p>
-
-      <p v-if="page.filtersChanged.value && !search.isLoading.value" class="product-wishlist__changed" role="status">
-        Filters changed. These results are for your previous search; press Search to update them.
-      </p>
+      <UiResultBar :updated-at="resultsAt" :stale="stale">
+        <p class="product-wishlist__count" aria-live="polite">
+          <template v-if="search.status.value === 'success'">
+            {{ fmt(totalCount) }} products<template v-if="!table.complete.value">
+              · {{ fmt(table.loadedRecords.value) }} loaded</template
+            >
+          </template>
+        </p>
+      </UiResultBar>
+      <UiStaleNotice v-if="stale" />
 
       <UiLoadProgress
         v-if="search.isLoading.value && search.progress.value"
@@ -194,18 +192,8 @@ const text = (row: WishlistRow, column: DataColumn): string => cellText(row, col
 }
 
 .product-wishlist__count {
-  min-height: 1.5em;
-  margin: 0 0 var(--jv-space-2);
+  margin: 0;
   color: var(--jv-color-text-muted);
-  font-size: var(--jv-font-size-sm);
-}
-
-.product-wishlist__changed {
-  margin: 0 0 var(--jv-space-2);
-  padding: var(--jv-space-2) var(--jv-space-3);
-  border-left: 3px solid var(--jv-color-action-info);
-  background: var(--jv-color-bg-subtle);
-  color: var(--jv-color-text);
   font-size: var(--jv-font-size-sm);
 }
 </style>

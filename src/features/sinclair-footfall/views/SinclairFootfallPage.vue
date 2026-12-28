@@ -15,6 +15,8 @@ import {
   type DataSort,
   UiPageHeader,
   UiIcon,
+  UiResultBar,
+  UiStaleNotice,
 } from '@/ui/primitives';
 import { UiChart } from '@/ui/chart';
 import { formatPrice } from '@/platform/format/number';
@@ -40,11 +42,9 @@ const statusOf = (error: unknown): number | null =>
   (error as { response?: { status?: number } } | null)?.response?.status ?? null;
 const errorStatus = computed(() => statusOf(search.error.value));
 const errorText = computed(() => (search.error.value instanceof Error ? search.error.value.message : undefined));
-const updatedAt = computed(() =>
-  search.updatedAt.value
-    ? new Date(search.updatedAt.value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    : '',
-);
+/** The form differs from the searched filters: the results shown are for the previous search. */
+const stale = computed(() => page.filtersChanged.value && !search.isLoading.value);
+const resultsAt = computed(() => (search.status.value === 'success' ? search.updatedAt.value : null));
 
 const filterModel = computed({
   get: () => page.filters.value,
@@ -95,12 +95,8 @@ const format = (v: number): string => formatPrice(v);
       />
       <hr class="footfall__rule" />
 
-      <p class="footfall__status" aria-live="polite">
-        <template v-if="search.status.value === 'success'">Results from {{ updatedAt }}</template>
-      </p>
-      <p v-if="page.filtersChanged.value && !search.isLoading.value" class="footfall__changed" role="status">
-        Filters changed. These results are for your previous search; press Search to update them.
-      </p>
+      <UiResultBar :updated-at="resultsAt" :stale="stale" />
+      <UiStaleNotice v-if="stale" />
 
       <UiEmptyState
         v-if="search.status.value === 'idle'"
@@ -176,22 +172,6 @@ const format = (v: number): string => formatPrice(v);
   margin: var(--jv-space-4) 0;
   border: 0;
   border-top: 1px solid var(--jv-color-border);
-}
-
-.footfall__status {
-  min-height: 1.5em;
-  margin: 0 0 var(--jv-space-2);
-  color: var(--jv-color-text-muted);
-  font-size: var(--jv-font-size-sm);
-}
-
-.footfall__changed {
-  margin: 0 0 var(--jv-space-2);
-  padding: var(--jv-space-2) var(--jv-space-3);
-  border-left: 3px solid var(--jv-color-action-info);
-  background: var(--jv-color-bg-subtle);
-  color: var(--jv-color-text);
-  font-size: var(--jv-font-size-sm);
 }
 
 .footfall__loading,

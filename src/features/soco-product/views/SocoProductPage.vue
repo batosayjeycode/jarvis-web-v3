@@ -18,6 +18,8 @@ import {
   type DataSort,
   UiPageHeader,
   UiIcon,
+  UiResultBar,
+  UiStaleNotice,
 } from '@/ui/primitives';
 import SocoProductFilters from '../components/SocoProductFilters.vue';
 import { MENU_NAME, useSocoProduct } from '../composables/useSocoProduct';
@@ -37,11 +39,9 @@ const errorStatus = computed(() => {
   return error?.response?.status ?? null;
 });
 const errorText = computed(() => (search.error.value instanceof Error ? search.error.value.message : undefined));
-const updatedAt = computed(() =>
-  search.updatedAt.value
-    ? new Date(search.updatedAt.value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    : '',
-);
+/** The form differs from the searched filters: the results shown are for the previous search. */
+const stale = computed(() => page.filtersChanged.value && !search.isLoading.value);
+const resultsAt = computed(() => (search.status.value === 'success' ? search.updatedAt.value : null));
 const loadedCount = computed(() => search.data.value?.total ?? 0);
 // A page, sort, filter or export that needs more records loads them (ADR-015); its failure shows here.
 const chunkError = computed(() => table.error.value);
@@ -110,7 +110,7 @@ const text = (row: SocoRow, column: DataColumn): string => cellText(row, column.
       />
       <hr class="soco-product__rule" />
 
-      <div class="soco-product__bar">
+      <UiResultBar :updated-at="resultsAt" :stale="stale">
         <UiButtonGroup label="Pinned columns">
           <UiButton
             size="sm"
@@ -134,14 +134,11 @@ const text = (row: SocoRow, column: DataColumn): string => cellText(row, column.
             {{ fmt(loadedCount) }} products<template v-if="!table.complete.value">
               · {{ fmt(table.loadedRecords.value) }} loaded</template
             >
-            · results from {{ updatedAt }}
           </template>
         </p>
-      </div>
+      </UiResultBar>
 
-      <p v-if="page.filtersChanged.value && !search.isLoading.value" class="soco-product__changed" role="status">
-        Filters changed. These results are for your previous search; press Search to update them.
-      </p>
+      <UiStaleNotice v-if="stale" />
 
       <UiLoadProgress
         v-if="search.isLoading.value && search.progress.value"
@@ -219,27 +216,9 @@ const text = (row: SocoRow, column: DataColumn): string => cellText(row, column.
   border-top: 1px solid var(--jv-color-border);
 }
 
-.soco-product__bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--jv-space-2) var(--jv-space-4);
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--jv-space-2);
-}
-
 .soco-product__count {
   margin: 0;
   color: var(--jv-color-text-muted);
-  font-size: var(--jv-font-size-sm);
-}
-
-.soco-product__changed {
-  margin: 0 0 var(--jv-space-2);
-  padding: var(--jv-space-2) var(--jv-space-3);
-  border-left: 3px solid var(--jv-color-action-info);
-  background: var(--jv-color-bg-subtle);
-  color: var(--jv-color-text);
   font-size: var(--jv-font-size-sm);
 }
 

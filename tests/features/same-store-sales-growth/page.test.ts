@@ -230,7 +230,7 @@ describe('ADR-015: every store on Search, in load-all windows (limit=10 & is_no_
     const { wrapper, calls } = await open(SEARCHED, { rows: stores(25) });
     await press(wrapper, 'Search');
     expect(list(calls())).toEqual(['0+10 all']);
-    expect(text(wrapper.find('.sssg-page__count').element)).toMatch(/^25 stores · 2025–2026 · results from/);
+    expect(text(wrapper.find('.sssg-page__count').element)).toBe('25 stores · 2025–2026');
     expect(bodyIds(wrapper)).toHaveLength(10);
     await goTo(wrapper, 3);
     expect(bodyIds(wrapper)).toEqual(['s00021', 's00022', 's00023', 's00024', 's00025']);

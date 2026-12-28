@@ -55,6 +55,6 @@
 
 - `dashboard-kpi` "stale-while-revalidate on mount", `listing` "refetch on focus" and polling of main data are dropped. Scheduler job-status polling stays: it is not main data.
 - Tier 1 and Tier 2 prefetching (P3-LOAD-01/02) warms route chunks and supporting data only, never main data.
-- `UiFreshness` shows when the results were loaded ("Results from 10:42") and has no Refresh button. Search re-runs the search.
+- `UiResultBar` shows when the results were loaded ("Results from 10:42", a pill on the right of the results line) and has no Refresh button. Search re-runs the search. When the form differs from the applied search, the pill turns to the warning tone ("· outdated") and `UiStaleNotice` says to press Search (or Generate); both are shared by every report page.
 - `useUrlState` (P2-URL-01): back/forward restores the **form**, not the results.
 - Lists follow ADR-015 (progressive chunks): Search loads the first chunk; pages, sorts and exports load further chunks of that same applied search as they need them, never for edited filters. `keepPreviousData` is never used; a new search clears results.

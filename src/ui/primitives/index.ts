@@ -49,3 +49,5 @@ export { nextSort, stickyOffsets, type DataColumn, type DataHeaderGroup, type Da
 export { default as UiTagsInput } from './UiTagsInput.vue';
 export { default as UiPagination } from './UiPagination.vue';
 export { default as UiLoadProgress } from './UiLoadProgress.vue';
+export { default as UiResultBar } from './UiResultBar.vue';
+export { default as UiStaleNotice } from './UiStaleNotice.vue';

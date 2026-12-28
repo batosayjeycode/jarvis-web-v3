@@ -3,7 +3,17 @@
 // rules live in ../model, state in ../composables. See ../README.md.
 import { computed, ref } from 'vue';
 import { ExportDialog } from '@/app/export';
-import { UiCard, UiEmptyState, UiErrorState, UiTabs, type TabItem, UiPageHeader, UiIcon } from '@/ui/primitives';
+import {
+  UiCard,
+  UiEmptyState,
+  UiErrorState,
+  UiTabs,
+  type TabItem,
+  UiPageHeader,
+  UiIcon,
+  UiResultBar,
+  UiStaleNotice,
+} from '@/ui/primitives';
 import ContributionFilters from '../components/ContributionFilters.vue';
 import ContributionTable from '../components/ContributionTable.vue';
 import { useContributionDashboard } from '../composables/useContributionDashboard';
@@ -28,11 +38,9 @@ const errorStatus = computed(() => {
   return error?.response?.status ?? null;
 });
 const errorText = computed(() => (search.error.value instanceof Error ? search.error.value.message : undefined));
-const updatedAt = computed(() =>
-  search.updatedAt.value
-    ? new Date(search.updatedAt.value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    : '',
-);
+/** The form differs from the searched filters: the results shown are for the previous search. */
+const stale = computed(() => page.filtersChanged.value && !search.isLoading.value);
+const resultsAt = computed(() => (search.status.value === 'success' ? search.updatedAt.value : null));
 const filterModel = computed({
   get: () => page.filters.value,
   set: (v) => {
@@ -83,16 +91,8 @@ const isEmptyResult = computed(() => page.table.value !== null && page.table.val
             />
             <hr class="contribution-page__rule" />
 
-            <p v-if="search.status.value === 'success'" class="contribution-page__freshness">
-              Results from {{ updatedAt }}
-            </p>
-            <p
-              v-if="page.filtersChanged.value && !search.isLoading.value"
-              class="contribution-page__changed"
-              role="status"
-            >
-              Filters changed. These results are for your previous search; press Search to update them.
-            </p>
+            <UiResultBar :updated-at="resultsAt" :stale="stale" />
+            <UiStaleNotice v-if="stale" />
             <UiEmptyState
               v-if="search.status.value === 'idle'"
               variant="first-time"
@@ -137,21 +137,5 @@ const isEmptyResult = computed(() => page.table.value !== null && page.table.val
   margin: var(--jv-space-4) 0;
   border: 0;
   border-top: 1px solid var(--jv-color-border);
-}
-
-.contribution-page__freshness {
-  margin: 0 0 var(--jv-space-2);
-  color: var(--jv-color-text-muted);
-  font-size: var(--jv-font-size-sm);
-  text-align: right;
-}
-
-.contribution-page__changed {
-  margin: 0 0 var(--jv-space-2);
-  padding: var(--jv-space-2) var(--jv-space-3);
-  border-left: 3px solid var(--jv-color-action-info);
-  background: var(--jv-color-bg-subtle);
-  color: var(--jv-color-text);
-  font-size: var(--jv-font-size-sm);
 }
 </style>

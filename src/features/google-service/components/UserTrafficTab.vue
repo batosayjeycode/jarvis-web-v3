@@ -3,12 +3,21 @@
 // sorts and totals locally. See ../README.md.
 import { computed, ref } from 'vue';
 import { ExportDialog } from '@/app/export';
-import { UiButton, UiEmptyState, UiErrorState, UiFormField, UiInput, UiSkeleton, type DataSort } from '@/ui/primitives';
+import {
+  UiButton,
+  UiEmptyState,
+  UiErrorState,
+  UiFormField,
+  UiInput,
+  UiSkeleton,
+  type DataSort,
+  UiResultBar,
+  UiStaleNotice,
+} from '@/ui/primitives';
 import { useUserTraffic } from '../composables/useUserTraffic';
 import type { GaScope } from '../model/filters';
 import { TRAFFIC_COLUMNS } from '../model/user-traffic';
 import GaReportTable from './GaReportTable.vue';
-import GaResultStatus from './GaResultStatus.vue';
 import GaScopeFields from './GaScopeFields.vue';
 import { detailOf, statusOf } from './ga-error';
 
@@ -35,6 +44,9 @@ const campaign = computed({
   },
 });
 const hasRows = computed(() => (search.data.value?.length ?? 0) > 0);
+/** The form differs from the searched filters: the results shown are for the previous search. */
+const stale = computed(() => page.filtersChanged.value && !search.isLoading.value);
+const resultsAt = computed(() => (search.status.value === 'success' ? search.updatedAt.value : null));
 </script>
 
 <template>
@@ -71,10 +83,8 @@ const hasRows = computed(() => (search.data.value?.length ?? 0) > 0);
     </form>
     <hr class="ga-rule" />
 
-    <GaResultStatus
-      :updated-at="search.status.value === 'success' ? search.updatedAt.value : null"
-      :changed="page.filtersChanged.value && !search.isLoading.value"
-    />
+    <UiResultBar :updated-at="resultsAt" :stale="stale" />
+    <UiStaleNotice v-if="stale" />
 
     <UiEmptyState
       v-if="search.status.value === 'idle'"

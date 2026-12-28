@@ -14,12 +14,13 @@ import {
   UiTabs,
   type DataSort,
   type TabItem,
+  UiResultBar,
+  UiStaleNotice,
 } from '@/ui/primitives';
 import { useDataGenerator, type GeneratorView } from '../composables/useDataGenerator';
 import type { GaScope } from '../model/filters';
 import GaFieldPicker from './GaFieldPicker.vue';
 import GaReportTable from './GaReportTable.vue';
-import GaResultStatus from './GaResultStatus.vue';
 import GaScopeFields from './GaScopeFields.vue';
 import SaveQueryDialog from './SaveQueryDialog.vue';
 import { detailOf, statusOf } from './ga-error';
@@ -80,6 +81,9 @@ const columns = computed(() => report.applied.value?.columns ?? []);
 const reportRows = computed(() => report.data.value?.length ?? 0);
 const savedCount = computed(() => saved.data.value?.length ?? 0);
 const idOf = (row: Record<string, unknown>): string => (typeof row._id === 'string' ? row._id : '');
+/** The form differs from the searched filters: the results shown are for the previous search. */
+const stale = computed(() => page.filtersChanged.value && !report.isLoading.value);
+const resultsAt = computed(() => (report.status.value === 'success' ? report.updatedAt.value : null));
 </script>
 
 <template>
@@ -145,11 +149,8 @@ const idOf = (row: Record<string, unknown>): string => (typeof row._id === 'stri
                 </UiButton>
               </div>
             </div>
-            <GaResultStatus
-              :updated-at="report.status.value === 'success' ? report.updatedAt.value : null"
-              :changed="page.filtersChanged.value && !report.isLoading.value"
-              action="Generate"
-            />
+            <UiResultBar :updated-at="resultsAt" :stale="stale" />
+            <UiStaleNotice v-if="stale" action="Generate" />
             <UiEmptyState
               v-if="report.status.value === 'idle'"
               variant="first-time"

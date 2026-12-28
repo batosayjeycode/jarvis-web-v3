@@ -75,5 +75,6 @@ the export tray when ready and is emailed.
 ## Deviations from legacy (need product-owner approval)
 
 1. **Total Wishlist is right-aligned** (legacy left-aligned text).
-2. **Results count line** ("N products · results from HH:MM") and the "Filters changed" note.
+2. **Results line**: "N products", with "Results from HH:MM" as a pill on the right, and the "Filters changed" warning
+   note (shared `UiResultBar` / `UiStaleNotice`).
 3. **Sorting is local** after every product loads (legacy asked the server for each sort and page).

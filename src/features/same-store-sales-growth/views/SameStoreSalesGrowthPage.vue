@@ -16,6 +16,8 @@ import {
   type DataSort,
   UiPageHeader,
   UiIcon,
+  UiResultBar,
+  UiStaleNotice,
 } from '@/ui/primitives';
 import SssgFilters from '../components/SssgFilters.vue';
 import SssgRefine from '../components/SssgRefine.vue';
@@ -35,11 +37,9 @@ const errorStatus = computed(() => {
   return error?.response?.status ?? null;
 });
 const errorText = computed(() => (search.error.value instanceof Error ? search.error.value.message : undefined));
-const updatedAt = computed(() =>
-  search.updatedAt.value
-    ? new Date(search.updatedAt.value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    : '',
-);
+/** The form differs from the searched filters: the results shown are for the previous search. */
+const stale = computed(() => page.filtersChanged.value && !search.isLoading.value);
+const resultsAt = computed(() => (search.status.value === 'success' ? search.updatedAt.value : null));
 const loadedCount = computed(() => search.data.value?.total ?? 0);
 // A page, sort, filter or export that needs more records loads them (ADR-015); its failure shows here.
 const chunkError = computed(() => table.error.value);
@@ -117,9 +117,7 @@ const text = (row: SssgRow, column: DataColumn): string => cellText(row, column.
       />
       <hr class="sssg-page__rule" />
 
-      <p v-if="page.filtersChanged.value && !search.isLoading.value" class="sssg-page__changed" role="status">
-        Years changed. These results are for your previous search; press Search to update them.
-      </p>
+      <UiStaleNotice v-if="stale" subject="Years" />
 
       <UiLoadProgress
         v-if="search.isLoading.value && search.progress.value"
@@ -162,27 +160,29 @@ const text = (row: SssgRow, column: DataColumn): string => cellText(row, column.
           :years="page.years.value"
           :result-count="table.total.value"
         />
-        <div class="sssg-page__bar">
+        <UiResultBar class="sssg-page__bar" :updated-at="resultsAt" :stale="stale">
           <p class="sssg-page__count" aria-live="polite">
             <template v-if="search.status.value === 'success'">
               <template v-if="page.refined.value">{{ fmt(table.total.value) }} of </template
               >{{ fmt(loadedCount) }} stores<template v-if="!table.complete.value">
                 · {{ fmt(table.loadedRecords.value) }} loaded</template
               >
-              · {{ appliedYears }} · results from {{ updatedAt }}
+              · {{ appliedYears }}
             </template>
           </p>
-          <UiButton
-            v-if="page.canExport.value && search.status.value === 'success'"
-            variant="info"
-            icon="download"
-            size="sm"
-            :disabled="loadedCount === 0"
-            @click="exportOpen = true"
-          >
-            Export
-          </UiButton>
-        </div>
+          <template #end>
+            <UiButton
+              v-if="page.canExport.value && search.status.value === 'success'"
+              variant="info"
+              icon="download"
+              size="sm"
+              :disabled="loadedCount === 0"
+              @click="exportOpen = true"
+            >
+              Export
+            </UiButton>
+          </template>
+        </UiResultBar>
         <UiErrorState
           v-if="chunkError"
           :status="chunkErrorStatus"
@@ -234,22 +234,8 @@ const text = (row: SssgRow, column: DataColumn): string => cellText(row, column.
   border-top: 1px solid var(--jv-color-border);
 }
 
-.sssg-page__changed {
-  margin: 0 0 var(--jv-space-2);
-  padding: var(--jv-space-2) var(--jv-space-3);
-  border-left: 3px solid var(--jv-color-action-info);
-  background: var(--jv-color-bg-subtle);
-  color: var(--jv-color-text);
-  font-size: var(--jv-font-size-sm);
-}
-
 .sssg-page__bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--jv-space-2);
-  align-items: center;
-  justify-content: space-between;
-  margin: var(--jv-space-3) 0 var(--jv-space-2);
+  margin-top: var(--jv-space-3);
 }
 
 .sssg-page__count {

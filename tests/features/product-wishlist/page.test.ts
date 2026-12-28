@@ -188,10 +188,15 @@ describe('ADR-014: main data loads only on Search', () => {
   it('edited filters never look like they produced the shown results', async () => {
     const { wrapper } = await open(SEARCHED);
     await press(wrapper, 'Search');
-    expect(wrapper.find('.product-wishlist__changed').exists()).toBe(false);
+    expect(wrapper.find('.ui-stale-notice').exists()).toBe(false);
+    expect(wrapper.find('.ui-result-bar__time').text()).toMatch(/^Results from \S+/);
     await keywordInput(wrapper).setValue('toner');
     await flushPromises();
-    expect(wrapper.find('.product-wishlist__changed').exists()).toBe(true);
+    expect(wrapper.find('.ui-stale-notice').text()).toBe(
+      'Filters changed. These results are for your previous search; press Search to update them.',
+    );
+    // The time pill says so too, in the warning tone.
+    expect(wrapper.find('.ui-result-bar__time--stale').text()).toMatch(/· outdated$/);
     expect(refs(wrapper)).toHaveLength(3);
   });
 
@@ -226,7 +231,7 @@ describe('ADR-015: every product on Search, in load-all windows (limit=10 & is_n
     const { wrapper, calls } = await open(SEARCHED, { rows: wishes(250) });
     await press(wrapper, 'Search');
     expect(list(calls())).toEqual(['0+10 all']);
-    expect(count(wrapper)).toMatch(/^250 products · results from/);
+    expect(count(wrapper)).toBe('250 products');
     await gotoPage(wrapper, 25);
     expect(refs(wrapper).at(-1)).toBe('R00250');
     await sortBy(wrapper, 'Total Wishlist');
@@ -247,7 +252,7 @@ describe('ADR-015: every product on Search, in load-all windows (limit=10 & is_n
       const { wrapper, calls } = await open(SEARCHED, { rows: wishes(n) });
       await press(wrapper, 'Search');
       expect(list(calls())).toEqual(expected);
-      expect(count(wrapper)).toMatch(new RegExp(`^${n.toLocaleString('en-US')} products · results from`));
+      expect(count(wrapper)).toBe(`${n.toLocaleString('en-US')} products`);
       await gotoPage(wrapper, Math.ceil(n / 10));
       expect(refs(wrapper).at(-1)).toBe(`R${String(n).padStart(5, '0')}`);
       await sortBy(wrapper, 'Total Wishlist');
@@ -325,7 +330,7 @@ describe('Product Wishlist', () => {
       'Total Wishlist',
     ]);
     expect(rowsOf(wrapper)[1]).toEqual(['R00002', 'Glow Serum', '30ml', 'Brand A', '2']);
-    expect(count(wrapper)).toMatch(/^3 products · results from/);
+    expect(count(wrapper)).toBe('3 products');
   });
 
   it('marks the searched keyword in every column, case-insensitive; editing the keyword does not move the marks', async () => {
