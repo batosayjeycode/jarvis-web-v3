@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Same Store Sales Growth (legacy /sinclair/same-store-sales-growth, tab "SSSG Rule"). Layout and
 // composition only; rules live in ../model, state in ../composables. See ../README.md.
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import { ExportDialog } from '@/app/export';
 import { DatasetChangedError } from '@/platform/data';
 import {
   UiButton,
@@ -22,6 +23,7 @@ import { MENU_NAME, useSameStoreSalesGrowth } from '../composables/useSameStoreS
 import { cellText, columns, type SssgRow } from '../model/rows';
 
 const page = useSameStoreSalesGrowth();
+const exportOpen = ref(false);
 const { search, table } = page;
 
 const configLink = `/general-config/user-role-permission-menu?menu_name=${MENU_NAME}`;
@@ -175,11 +177,10 @@ const text = (row: SssgRow, column: DataColumn): string => cellText(row, column.
             variant="info"
             icon="download"
             size="sm"
-            :loading="page.exporting.value"
-            :disabled="table.total.value === 0"
-            @click="page.exportCsv"
+            :disabled="loadedCount === 0"
+            @click="exportOpen = true"
           >
-            CSV
+            Export
           </UiButton>
         </div>
         <UiErrorState
@@ -217,6 +218,7 @@ const text = (row: SssgRow, column: DataColumn): string => cellText(row, column.
         />
       </template>
     </UiCard>
+    <ExportDialog v-model:open="exportOpen" :plan="page.exportPlan.value" />
   </div>
 </template>
 

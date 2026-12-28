@@ -5,6 +5,7 @@ import { defineComponent, h } from 'vue';
 import type { InternalAxiosRequestConfig } from 'axios';
 import { start, type StartOptions } from '../../helpers/app-harness';
 import { must } from '../../helpers/must';
+import { confirmExport, dialogError } from '../../helpers/export-dialog';
 import { sessionNamed } from '../../fixtures/sessions';
 
 vi.mock('@/ui/chart/echarts', () => ({
@@ -311,7 +312,7 @@ describe('states and access', () => {
     const { wrapper } = await open(ALL, { empty: true });
     await press(wrapper, 'Search');
     expect(wrapper.text()).toContain('No data');
-    expect(button(wrapper, 'CSV').attributes('disabled')).toBeDefined();
+    expect(button(wrapper, 'Export').attributes('disabled')).toBeDefined();
   });
 
   it('a failed request shows the error with Try again', async () => {
@@ -322,14 +323,14 @@ describe('states and access', () => {
 
   it('without export-data there is no CSV; without read the page says so', async () => {
     const a = await open(ALL, { perms: { [ROLE]: { read: '1' } } });
-    expect(a.wrapper.findAll('button').some((b) => b.text().trim() === 'CSV')).toBe(false);
+    expect(a.wrapper.findAll('button').some((b) => b.text().trim() === 'Export')).toBe(false);
     a.wrapper.unmount();
     const b = await open(PATH, { perms: { [ROLE]: { read: '1' }, 'general-config.user-roles': { read: '1' } } });
     expect(b.wrapper.find('a[href*="menu_name=sinclair_footfall"]').exists()).toBe(true);
   });
 });
 
-describe('CSV', () => {
+describe('Export', () => {
   let saved: Blob[] = [];
   let names: string[] = [];
   beforeEach(() => {
@@ -351,7 +352,8 @@ describe('CSV', () => {
   it('re-checks the permission, then saves every row of each block with its Total, no new request', async () => {
     const { wrapper, calls } = await open(COMPARE);
     await press(wrapper, 'Search');
-    await press(wrapper, 'CSV');
+    await press(wrapper, 'Export');
+    await confirmExport();
     expect(must(calls('/v2/check-permission')[0]).params).toEqual({
       permission: ROLE,
       action: 'export-data',
@@ -371,11 +373,11 @@ describe('CSV', () => {
   });
 
   it('a refused check shows a message and saves nothing', async () => {
-    const { wrapper, session } = await open(ALL, { allowExport: false });
-    const toast = vi.spyOn(session, 'toastError');
+    const { wrapper } = await open(ALL, { allowExport: false });
     await press(wrapper, 'Search');
-    await press(wrapper, 'CSV');
-    expect(toast).toHaveBeenCalledWith('You no longer have permission to export this data.');
+    await press(wrapper, 'Export');
+    await confirmExport();
+    expect(dialogError()).toBe('You no longer have permission to export this data.');
     expect(saved).toHaveLength(0);
   });
 });

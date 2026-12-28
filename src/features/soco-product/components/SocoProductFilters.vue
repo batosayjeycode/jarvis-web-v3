@@ -11,7 +11,6 @@ const props = defineProps<{
   activeInOptions: readonly Option[];
   searching: boolean;
   canExport: boolean;
-  exporting: boolean;
   /** CSV needs a loaded result. */
   hasResults: boolean;
 }>();
@@ -75,11 +74,10 @@ const channelOptions = computed<MultiOption[]>(() => props.activeInOptions.map((
         type="button"
         variant="info"
         icon="download"
-        :loading="exporting"
         :disabled="!hasResults"
         @click="emit('export')"
       >
-        CSV
+        Export
       </UiButton>
     </div>
   </form>

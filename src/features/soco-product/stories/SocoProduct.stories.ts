@@ -32,7 +32,6 @@ const meta = {
     activeInOptions: activeInOptions('id'),
     searching: false,
     canExport: true,
-    exporting: false,
     hasResults: true,
   },
 } satisfies Meta<typeof SocoProductFilters>;
@@ -90,7 +89,6 @@ function page(initialFrozen: boolean) {
             activeInOptions: activeInOptions('id'),
             searching: false,
             canExport: true,
-            exporting: false,
             hasResults: true,
           }),
           h(UiButtonGroup, { label: 'Pinned columns' }, () => [toggle(true, 'Freeze'), toggle(false, 'Unfreeze')]),

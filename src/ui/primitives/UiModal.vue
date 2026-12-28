@@ -48,7 +48,7 @@ const { onKeydown, onBackdrop } = useOverlay(toRef(open), panel, {
         tabindex="-1"
         @keydown="onKeydown"
       >
-        <header class="ui-modal__header">
+        <div class="ui-modal__header">
           <h2 :id="titleId" class="jv-modal__title">{{ title }}</h2>
           <UiIconButton
             v-if="!hideClose && !persistent"
@@ -58,9 +58,9 @@ const { onKeydown, onBackdrop } = useOverlay(toRef(open), panel, {
             data-overlay-close
             @click="close"
           />
-        </header>
+        </div>
         <div class="ui-modal__body"><slot /></div>
-        <footer v-if="$slots['footer']" class="ui-modal__footer"><slot name="footer" :close="close" /></footer>
+        <div v-if="$slots['footer']" class="ui-modal__footer"><slot name="footer" :close="close" /></div>
       </div>
     </div>
   </Teleport>

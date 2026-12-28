@@ -10,11 +10,11 @@ import { computed, ref, watch, type ComputedRef, type Ref } from 'vue';
 import { useRoute, useRouter, type LocationQuery } from 'vue-router';
 import { useQuery, type UseQueryReturnType } from '@tanstack/vue-query';
 import { useSessionStore } from '@/app/session';
-import { checkFreshAccess, hasAccess } from '@/platform/rbac';
+import { hasAccess } from '@/platform/rbac';
 import { sameQuery } from '@/platform/url';
 import { countryTimezone } from '@/platform/country';
 import { todayIn } from '@/platform/format/date-presets';
-import { downloadCsv } from '@/platform/export';
+import type { ExportPlan } from '@/platform/export';
 import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
 import { fetchStores, storesQueryKey, type StoreOption } from '@/features/resources';
 import { fetchBrands, fetchContribution } from '../api/contribution';
@@ -61,12 +61,12 @@ export interface ContributionDashboard {
   timeZone: ComputedRef<string>;
   canExport: ComputedRef<boolean>;
   canConfigure: ComputedRef<boolean>;
-  exporting: Ref<boolean>;
+  /** How this menu exports (null until there is something to export). */
+  exportPlan: ComputedRef<ExportPlan | null>;
   /** The Search button. */
   submit: () => Promise<void>;
   reset: () => Promise<void>;
   changeTab: (section: ContributionSection) => Promise<void>;
-  exportCsv: () => Promise<void>;
 }
 
 export function useContributionDashboard(): ContributionDashboard {
@@ -179,23 +179,22 @@ export function useContributionDashboard(): ContributionDashboard {
 
   const canExport = computed(() => (tab.value ? can(tab.value.roleKey, 'export-data') : false));
   const canConfigure = computed(() => can('general-config.user-roles', 'read'));
-  const exporting = ref(false);
-
-  async function exportCsv(): Promise<void> {
+  const exportPlan = computed<ExportPlan | null>(() => {
     const applied = search.applied.value;
-    if (!applied || exporting.value || search.isLoading.value) return;
-    exporting.value = true;
-    try {
-      const allowed = await checkFreshAccess(session.http(), applied.tab.roleKey);
-      if (!allowed) {
-        session.toastError('You no longer have permission to export this data.');
-        return;
-      }
-      downloadCsv(exportRows(search.data.value ?? null, sort.value), `Contribution Dashboard - ${applied.tab.section}`);
-    } finally {
-      exporting.value = false;
-    }
-  }
+    if (!applied) return null;
+    const rows = (): ReturnType<typeof exportRows> => exportRows(search.data.value ?? null, sort.value);
+    return {
+      fileName: `Contribution Dashboard - ${applied.tab.section}`,
+      roleKey: applied.tab.roleKey,
+      formats: ['csv', 'xlsx'],
+      strategy: 'client',
+      client: {
+        rows,
+        rowCount: () => Math.max(0, rows().length - 1),
+        xlsx: { sheetName: 'Contribution' },
+      },
+    };
+  });
 
   return {
     tabs,
@@ -211,10 +210,9 @@ export function useContributionDashboard(): ContributionDashboard {
     timeZone,
     canExport,
     canConfigure,
-    exporting,
+    exportPlan,
     submit,
     reset,
     changeTab,
-    exportCsv,
   };
 }

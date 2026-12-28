@@ -28,7 +28,7 @@ pages through axe and the keyboard walk in the browser suite.
 One tab, "SSSG Rule" (legacy `section` `''`, role key `sinclair.sssg-rules`).
 
 - The route needs `sinclair.sssg-rules` `read`.
-- **CSV** shows with `export-data`. Before exporting, the permission is re-checked on the server
+- **Export** shows with `export-data`. Before exporting, the permission is re-checked on the server
   (`GET /v2/check-permission?permission=sinclair.sssg-rules&action=export-data`, never cached).
 - **Config Permission** (a link into the legacy app,
   `/general-config/user-role-permission-menu?menu_name=sinclair_same_store_sales_growth`) shows with
@@ -112,10 +112,12 @@ the searched years, so they filter the loaded rows **instantly and send nothing*
 - Like sort and page, they are view state: not written to the URL. An old legacy link's keys fill them
   once when the page opens. They stay through a new Search; checked years outside the new range are ignored.
 
-## CSV
+## Export
 
-`SSSG Rule-<yyyy-MM-dd HH:mm:ss>.csv`: every row that passes the column filters, in the shown sort (all
-pages), with the table's headers and texts. Built in the browser; any chunks not loaded yet load first.
+As legacy, a **backend background Excel export** (strategy `server`): `GET /v2/sinclair/sssg-rules` with the
+searched years, `is_export_excel=1`, `send_to_worker`, `send_to_email` and `fname` → worker
+`v2-excel-sinclair-sssg-rules`. It holds every store of the searched years; the column filters and sort only
+shape the screen (legacy did the same). The file downloads from the export tray when ready and is emailed.
 
 ## Import (not built yet)
 
@@ -146,6 +148,6 @@ Legacy flow, to build next:
    header row, so each header stands alone for screen readers.
 7. **The column filters sit above the table** with labels, instead of inside the header row. The legacy
    checkbox label "Is Active" on every comp column is now "Comp store in YYYY".
-8. **CSV is built in the browser** from the loaded rows: a `.csv` download now. Legacy queued an `.xlsx`
-   export on the server (`is_export_excel`), emailed to a chosen address and shown as a download card.
+8. **Export waits better than legacy**: the tray backs off, stops after 15 minutes (the email still
+   arrives), survives a reload, and closing a card stops waiting.
 9. **No `t` cache-buster in the URL, and Search uses `replace`** (ADR-014).

@@ -10,11 +10,11 @@ import { computed, ref, watch, type ComputedRef, type Ref } from 'vue';
 import { useRoute, useRouter, type LocationQuery } from 'vue-router';
 import { useQuery, type UseQueryReturnType } from '@tanstack/vue-query';
 import { useSessionStore } from '@/app/session';
-import { checkFreshAccess, hasAccess } from '@/platform/rbac';
+import { hasAccess } from '@/platform/rbac';
 import { sameQuery } from '@/platform/url';
 import { countryTimezone } from '@/platform/country';
 import { todayIn } from '@/platform/format/date-presets';
-import { downloadCsv } from '@/platform/export';
+import type { ExportPlan } from '@/platform/export';
 import { useClientDataset, type ClientDataset } from '@/platform/data';
 import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
 import { fetchStores, storesQueryKey, type StoreOption } from '@/features/resources';
@@ -70,10 +70,10 @@ export interface SinclairFootfall {
   columns: ComputedRef<StoreColumn[]>;
   /** Blocks with rows; empty when the search found nothing. */
   sections: ComputedRef<FootfallSection[]>;
-  exporting: Ref<boolean>;
+  /** How this menu exports (null until there is something to export). */
+  exportPlan: ComputedRef<ExportPlan | null>;
   submit: () => Promise<void>;
   reset: () => Promise<void>;
-  exportCsv: () => Promise<void>;
 }
 
 export function useSinclairFootfall(): SinclairFootfall {
@@ -183,21 +183,22 @@ export function useSinclairFootfall(): SinclairFootfall {
     filters.value = fromUrl(route.query);
   }
 
-  const exporting = ref(false);
-  async function exportCsv(): Promise<void> {
-    if (!search.applied.value || exporting.value || search.isLoading.value || !sections.value.length) return;
-    exporting.value = true;
-    try {
-      if (!(await checkFreshAccess(session.http(), ROLE_KEY))) {
-        session.toastError('You no longer have permission to export this data.');
-        return;
-      }
-      const blocks = sections.value.map((s) => ({ block: s.block, rows: s.table.sortedRows.value }));
-      downloadCsv(exportRows(blocks, columns.value), 'Sinclar Footfall'); // legacy file name, typo included
-    } finally {
-      exporting.value = false;
-    }
-  }
+  const exportPlan = computed<ExportPlan | null>(() => {
+    if (!search.applied.value || !sections.value.length) return null;
+    const blocks = (): { block: FootfallBlock; rows: readonly FootfallRow[] }[] =>
+      sections.value.map((s) => ({ block: s.block, rows: s.table.sortedRows.value }));
+    return {
+      fileName: 'Sinclar Footfall', // legacy file name, typo included
+      roleKey: ROLE_KEY,
+      formats: ['csv', 'xlsx'],
+      strategy: 'client',
+      client: {
+        rows: () => exportRows(blocks(), columns.value),
+        rowCount: () => blocks().reduce((n, b) => n + b.rows.length, 0),
+        xlsx: { sheetName: 'Footfall' },
+      },
+    };
+  });
 
   return {
     notify: (message: string) => {
@@ -213,9 +214,8 @@ export function useSinclairFootfall(): SinclairFootfall {
     stores,
     columns,
     sections,
-    exporting,
+    exportPlan,
     submit,
     reset,
-    exportCsv,
   };
 }

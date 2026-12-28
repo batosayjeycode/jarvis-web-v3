@@ -19,7 +19,6 @@ const meta = {
     timeZone: 'Asia/Jakarta',
     searching: false,
     canExport: true,
-    exporting: false,
     hasResults: true,
   },
 } satisfies Meta<typeof ProductWishlistFilters>;
@@ -51,7 +50,6 @@ export const Results: Story = {
             timeZone: 'Asia/Jakarta',
             searching: false,
             canExport: true,
-            exporting: false,
             hasResults: true,
           }),
           h(

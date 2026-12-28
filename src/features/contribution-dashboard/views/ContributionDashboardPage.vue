@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Contribution Dashboard (legacy /sinclair/contribution-dashboard). Layout and composition only;
 // rules live in ../model, state in ../composables. See ../README.md.
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import { ExportDialog } from '@/app/export';
 import { UiCard, UiEmptyState, UiErrorState, UiTabs, type TabItem, UiPageHeader, UiIcon } from '@/ui/primitives';
 import ContributionFilters from '../components/ContributionFilters.vue';
 import ContributionTable from '../components/ContributionTable.vue';
@@ -9,6 +10,7 @@ import { useContributionDashboard } from '../composables/useContributionDashboar
 import type { ContributionSection } from '../model/tabs';
 
 const page = useContributionDashboard();
+const exportOpen = ref(false);
 const { search } = page;
 
 const tabItems = computed<TabItem[]>(() => page.tabs.value.map((t) => ({ value: t.section, label: t.label })));
@@ -75,10 +77,9 @@ const isEmptyResult = computed(() => page.table.value !== null && page.table.val
               :brands-loading="page.brands.isLoading.value"
               :searching="search.isLoading.value"
               :can-export="page.canExport.value"
-              :exporting="page.exporting.value"
               @search="page.submit"
               @reset="page.reset"
-              @export="page.exportCsv"
+              @export="exportOpen = true"
             />
             <hr class="contribution-page__rule" />
 
@@ -123,6 +124,7 @@ const isEmptyResult = computed(() => page.table.value !== null && page.table.val
         </template>
       </UiTabs>
     </template>
+    <ExportDialog v-model:open="exportOpen" :plan="page.exportPlan.value" />
   </div>
 </template>
 

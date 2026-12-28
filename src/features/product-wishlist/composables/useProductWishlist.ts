@@ -8,14 +8,14 @@
 import { computed, ref, watch, type ComputedRef, type Ref } from 'vue';
 import { useRoute, useRouter, type LocationQuery } from 'vue-router';
 import { useSessionStore } from '@/app/session';
-import { checkFreshAccess, hasAccess } from '@/platform/rbac';
+import { hasAccess } from '@/platform/rbac';
 import { sameQuery } from '@/platform/url';
 import { countryTimezone } from '@/platform/country';
 import { todayIn } from '@/platform/format/date-presets';
-import { downloadCsv } from '@/platform/export';
+import type { ExportPlan } from '@/platform/export';
 import { ProgressiveDataset, useProgressiveTable, type ProgressiveTable } from '@/platform/data';
 import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
-import { ROLE_KEY, wishlistSource } from '../api/wishlist';
+import { ENDPOINT, REQUEST_LIMIT, ROLE_KEY, wishlistSource } from '../api/wishlist';
 import {
   defaultFilters,
   filtersFromQuery,
@@ -48,11 +48,14 @@ export interface ProductWishlist {
   /** The form differs from the search the results belong to. */
   filtersChanged: ComputedRef<boolean>;
   table: ProgressiveTable<WishlistRow>;
-  exporting: Ref<boolean>;
+  /**
+   * How this menu exports (null before the first Search): `auto`, so the rows already loaded become the file
+   * in the browser, and the backend background export takes over when they exceed the browser limit.
+   */
+  exportPlan: ComputedRef<ExportPlan | null>;
   /** The Search button. */
   submit: () => Promise<void>;
   reset: () => Promise<void>;
-  exportCsv: () => Promise<void>;
 }
 
 export function useProductWishlist(): ProductWishlist {
@@ -140,24 +143,28 @@ export function useProductWishlist(): ProductWishlist {
     filters.value = fromUrl(route.query);
   }
 
-  const exporting = ref(false);
-  async function exportCsv(): Promise<void> {
-    if (!search.applied.value || exporting.value || search.isLoading.value) return;
-    exporting.value = true;
-    try {
-      if (!(await checkFreshAccess(session.http(), ROLE_KEY))) {
-        session.toastError('You no longer have permission to export this data.');
-        return;
-      }
-      downloadCsv(exportRows(await table.allRows()), 'Product wishlist');
-    } catch (e) {
-      if (!(e instanceof DOMException && e.name === 'AbortError')) {
-        session.toastError(e instanceof Error ? e.message : 'The export failed.');
-      }
-    } finally {
-      exporting.value = false;
-    }
-  }
+  const exportPlan = computed<ExportPlan | null>(() => {
+    const applied = search.applied.value;
+    if (!applied) return null;
+    return {
+      fileName: 'Product wishlist',
+      roleKey: ROLE_KEY,
+      formats: ['csv', 'xlsx'],
+      strategy: 'auto',
+      client: {
+        rows: async () => exportRows(await table.allRows()),
+        rowCount: () => table.total.value,
+        complete: () => table.complete.value,
+        xlsx: { numericColumns: [4], sheetName: 'Product Wishlist' },
+      },
+      // jarvis-api v2 wishlist → worker v2-b2c-productwishlist (CSV), unbounded. FilterInput requires limit
+      // and skip on this route (export included); the worker query (Queries.getAll) ignores them.
+      server: {
+        request: () => ({ url: ENDPOINT, params: { ...applied.params, limit: REQUEST_LIMIT, skip: 0 } }),
+        formats: ['csv'],
+      },
+    };
+  });
 
   return {
     notify: (message: string) => {
@@ -171,9 +178,8 @@ export function useProductWishlist(): ProductWishlist {
     search,
     filtersChanged,
     table,
-    exporting,
+    exportPlan,
     submit,
     reset,
-    exportCsv,
   };
 }

@@ -4,10 +4,12 @@ import { enableAutoUnmount, flushPromises, type DOMWrapper, type VueWrapper } fr
 import type { InternalAxiosRequestConfig } from 'axios';
 import { start, type StartOptions } from '../../helpers/app-harness';
 import { must } from '../../helpers/must';
+import { confirmExport, dialogError, dialogStrategy, exportDialog, setDialogField } from '../../helpers/export-dialog';
 import { sessionNamed } from '../../fixtures/sessions';
 
 enableAutoUnmount(afterEach);
 
+const EXPORT_URL = 'https://s3.example.test/jarvis/SSSG%20Rule-1.xlsx?X-Amz-Date=20261227T030000Z&X-Amz-Expires=3600';
 const NOW = new Date('2026-12-27T03:00:00Z'); // 10:00 in Jakarta
 const MAIN = '/v2/sinclair/sssg-rules';
 const PATH = '/sinclair/same-store-sales-growth';
@@ -47,6 +49,8 @@ interface Opts {
   /** The API before the backend patch: it ignores `is_no_limit` and returns `limit` rows. */
   unpatched?: boolean;
   allowExport?: boolean;
+  /** The answer to the background export request (default: a queued job with its S3 link). */
+  exportAnswer?: object;
   fail?: StartOptions['fail'];
 }
 async function open(path: string, opts: Opts = {}) {
@@ -58,6 +62,9 @@ async function open(path: string, opts: Opts = {}) {
     // Like jarvis-api with the SSSG patch: `is_no_limit=true` → SqlUtils' 10,000-row window from skip.
     respond: (c: InternalAxiosRequestConfig) => {
       if (c.url === '/v2/check-permission') return { success: opts.allowExport ?? true };
+      if (c.url === MAIN && (c.params as { send_to_worker?: boolean }).send_to_worker) {
+        return opts.exportAnswer ?? { success: true, data: { url: EXPORT_URL, log_id: 'l1' } };
+      }
       if (c.url === MAIN) {
         const p = c.params as { skip: number; limit: number; is_no_limit?: boolean };
         const rows = p.is_no_limit && !opts.unpatched ? 10_000 : p.limit;
@@ -400,7 +407,7 @@ describe('Same Store Sales Growth', () => {
   it('shows Config Permission and CSV only to users who may use them', async () => {
     const reader = await open(SEARCHED, { perms: { 'sinclair.sssg-rules': { read: '1' } } });
     await press(reader.wrapper, 'Search');
-    expect(reader.wrapper.findAll('button').some((b) => b.text().trim() === 'CSV')).toBe(false);
+    expect(reader.wrapper.findAll('button').some((b) => b.text().trim() === 'Export')).toBe(false);
     expect(reader.wrapper.text()).not.toContain('Config Permission');
     const admin = await open(SEARCHED, {
       perms: { ...READ_EXPORT, 'general-config.user-roles': { read: '1' } },
@@ -408,12 +415,17 @@ describe('Same Store Sales Growth', () => {
     expect(admin.wrapper.find('a[href*="menu_name=sinclair_same_store_sales_growth"]').exists()).toBe(true);
   });
 
-  describe('CSV', () => {
+  describe('Export (backend background Excel, like legacy)', () => {
     let saved: Blob[] = [];
     let names: string[] = [];
+    let fetchCalls: { url: string; range: string | null }[] = [];
+    let answers: Response[] = [];
     beforeEach(() => {
       saved = [];
       names = [];
+      fetchCalls = [];
+      answers = [];
+      sessionStorage.clear();
       Object.defineProperty(URL, 'createObjectURL', {
         configurable: true,
         value: (blob: Blob) => {
@@ -425,33 +437,132 @@ describe('Same Store Sales Growth', () => {
       vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
         names.push(this.download);
       });
+      vi.stubGlobal(
+        'fetch',
+        vi.fn((url: string, init?: RequestInit) => {
+          fetchCalls.push({ url, range: new Headers(init?.headers).get('Range') });
+          return Promise.resolve(answers.shift() ?? new Response(null, { status: 404 }));
+        }),
+      );
+    });
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      sessionStorage.clear();
     });
 
-    it('re-checks the permission, then saves every filtered row in the shown order (all pages)', async () => {
-      const { wrapper, calls, requests } = await open(SEARCHED, { rows: stores(12) });
-      await press(wrapper, 'Search');
-      await field(wrapper, 'Country').setValue('indo');
+    const tray = (w: VueWrapper): string =>
+      w.find('.export-tray').exists() ? text(w.find('.export-tray').element) : '';
+    async function checkNow(w: VueWrapper): Promise<void> {
+      await must(
+        w.findAll('.export-tray button').find((b) => b.text().trim() === 'Check now'),
+        'Check now',
+      ).trigger('click');
+      await new Promise((r) => setTimeout(r, 0));
       await flushPromises();
-      await press(wrapper, 'CSV');
-      expect(must(requests.find((r) => r.url === '/v2/check-permission')).params).toEqual({
+    }
+
+    it('queues the job with the applied years, then saves the file once the worker has uploaded it', async () => {
+      const { wrapper, requests } = await open(SEARCHED, { rows: stores(12) });
+      await press(wrapper, 'Search');
+      await press(wrapper, 'Export');
+      expect(dialogStrategy()).toBe('server');
+      expect(exportDialog()?.querySelector('input[type="radio"]')).toBeNull(); // Excel only
+      await confirmExport();
+      expect(must(requests.find((r) => r.url === '/v2/check-permission')).params).toMatchObject({
         permission: 'sinclair.sssg-rules',
         action: 'export-data',
-        country_code: 'id',
       });
-      expect(must(names[0])).toMatch(/^SSSG Rule-2026-12-2[78] \d{2}:\d{2}:\d{2}\.csv$/);
-      const lines = (await must(saved[0]).text()).split('\r\n');
-      expect(lines[0]).toBe('Store Id,Store Name,Opening Date,Country,Is Active,Comp Store 2025,Comp Store 2026');
-      expect(lines).toHaveLength(7); // header + 6 Indonesian stores, more than one page would show
-      expect(lines[1]).toBe('s00001,Store 00001 (S00001),15/Jan/2020,Indonesia,Yes,Yes,Yes');
-      expect(calls()).toHaveLength(1);
+      const queued = must(requests.find((r) => (r.params as { send_to_worker?: boolean }).send_to_worker));
+      expect(queued.params).toMatchObject({
+        start_year: '2025',
+        end_year: '2026',
+        is_export_excel: 1,
+        fname: 'SSSG Rule',
+        send_to_worker: true,
+        send_to_email: 'u@example.test',
+      });
+      // Like legacy: FilterInput requires limit and skip even for the export; the worker ignores them.
+      expect(queued.params).toMatchObject({ limit: 10, skip: 0 });
+      expect(queued.params).not.toHaveProperty('is_no_limit');
+      expect(requests.some((r) => r.url === '/user-logs/visit')).toBe(true);
+      expect(exportDialog()).toBeNull();
+      expect(tray(wrapper)).toContain('SSSG Rule.xlsx');
+      expect(tray(wrapper)).toContain('Preparing your file');
+
+      await checkNow(wrapper); // not uploaded yet (S3 404)
+      expect(fetchCalls.at(-1)).toEqual({ url: EXPORT_URL, range: 'bytes=0-0' });
+      expect(saved).toHaveLength(0);
+
+      answers.push(new Response('x', { status: 206 }), new Response('file', { status: 200 }));
+      await checkNow(wrapper);
+      expect(names).toEqual(['SSSG Rule.xlsx']);
+      expect(await must(saved[0]).text()).toBe('file');
+      expect(tray(wrapper)).toContain('Downloaded');
+      expect(sessionStorage.getItem('JARVIS_V3_EXPORT_JOBS')).toBe('[]');
     });
 
-    it('a refused check shows a message and saves nothing', async () => {
-      const { wrapper, session } = await open(SEARCHED, { allowExport: false });
+    it('closing the card stops waiting for the file', async () => {
+      const { wrapper } = await open(SEARCHED);
       await press(wrapper, 'Search');
-      await press(wrapper, 'CSV');
-      expect(saved).toHaveLength(0);
-      expect(session.toasts.map((t) => t.message)).toContain('You no longer have permission to export this data.');
+      await press(wrapper, 'Export');
+      await confirmExport();
+      await wrapper.find('.export-tray button[aria-label^="Stop waiting"]').trigger('click');
+      await flushPromises();
+      expect(wrapper.find('.export-tray').exists()).toBe(false);
+      expect(sessionStorage.getItem('JARVIS_V3_EXPORT_JOBS')).toBe('[]');
+    });
+
+    it('needs a valid email, since the backend only queues a job that has one', async () => {
+      const { wrapper, requests } = await open(SEARCHED);
+      await press(wrapper, 'Search');
+      await press(wrapper, 'Export');
+      await setDialogField('Email', 'not-an-email');
+      await confirmExport();
+      expect(exportDialog()?.textContent).toContain('Enter a valid email address.');
+      expect(requests.some((r) => (r.params as { send_to_worker?: boolean }).send_to_worker)).toBe(false);
+    });
+
+    it("shows the backend's limit message in the dialog", async () => {
+      const { wrapper } = await open(SEARCHED, {
+        fail: (c) =>
+          (c.params as { send_to_worker?: boolean }).send_to_worker
+            ? { status: 400, data: { errorCode: 'max_limit', message: 'Max 1,000,000 rows' } }
+            : undefined,
+      });
+      await press(wrapper, 'Search');
+      await press(wrapper, 'Export');
+      await confirmExport();
+      expect(dialogError()).toBe('Max 1,000,000 rows');
+      expect(wrapper.find('.export-tray').exists()).toBe(false);
+    });
+
+    it('a reload picks a waiting job up again; one past its deadline says it will arrive by email', async () => {
+      const job = { fileName: 'SSSG Rule', format: 'xlsx', url: EXPORT_URL, email: 'u@example.test', attempt: 2 };
+      sessionStorage.setItem(
+        'JARVIS_V3_EXPORT_JOBS',
+        JSON.stringify([
+          { ...job, id: 'a', startedAt: NOW.getTime(), deadline: NOW.getTime() + 60_000 },
+          { ...job, id: 'b', fileName: 'Old', startedAt: 0, deadline: 1 },
+        ]),
+      );
+      answers.push(new Response('file', { status: 200 })); // the ranged request was ignored: whole file
+      const { wrapper } = await open(SEARCHED);
+      await new Promise((r) => setTimeout(r, 0));
+      await flushPromises();
+      expect(names).toEqual(['SSSG Rule.xlsx']);
+      expect(tray(wrapper)).toContain('Downloaded');
+      expect(tray(wrapper)).toContain('Old.xlsx');
+      expect(tray(wrapper)).toContain('Still being prepared. It will be sent to u@example.test.');
+      expect(fetchCalls).toHaveLength(1); // no second download, and none for the expired job
+    });
+
+    it('a refused check shows a message and queues nothing', async () => {
+      const { wrapper, requests } = await open(SEARCHED, { allowExport: false });
+      await press(wrapper, 'Search');
+      await press(wrapper, 'Export');
+      await confirmExport();
+      expect(dialogError()).toBe('You no longer have permission to export this data.');
+      expect(requests.some((r) => (r.params as { send_to_worker?: boolean }).send_to_worker)).toBe(false);
     });
   });
 });

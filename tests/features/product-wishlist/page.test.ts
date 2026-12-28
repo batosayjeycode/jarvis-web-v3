@@ -5,6 +5,14 @@ import type { InternalAxiosRequestConfig } from 'axios';
 import type { LoadingStrategy } from '@/platform/data';
 import { start, type StartOptions } from '../../helpers/app-harness';
 import { must } from '../../helpers/must';
+import {
+  chooseFormat,
+  confirmExport,
+  dialogError,
+  dialogStrategy,
+  exportDialog,
+  setDialogField,
+} from '../../helpers/export-dialog';
 import { sessionNamed } from '../../fixtures/sessions';
 
 enableAutoUnmount(afterEach);
@@ -222,7 +230,8 @@ describe('ADR-015: every product on Search, in load-all windows (limit=10 & is_n
     await sortBy(wrapper, 'Total Wishlist');
     expect(rowsOf(wrapper)[0]?.[4]).toBe('1');
     await sortBy(wrapper, 'Brand');
-    await press(wrapper, 'CSV');
+    await press(wrapper, 'Export');
+    await confirmExport();
     expect(calls()).toHaveLength(1);
   });
 
@@ -366,14 +375,14 @@ describe('Product Wishlist', () => {
 
   it('shows Config Permission and CSV only to users who may use them; no read → no page', async () => {
     const reader = await open(SEARCHED, { perms: { [ROLE]: { read: '1' } } });
-    expect(reader.wrapper.findAll('button').some((b) => b.text().trim() === 'CSV')).toBe(false);
+    expect(reader.wrapper.findAll('button').some((b) => b.text().trim() === 'Export')).toBe(false);
     expect(reader.wrapper.text()).not.toContain('Config Permission');
     const admin = await open(SEARCHED, { perms: { ...READ_EXPORT, 'general-config.user-roles': { read: '1' } } });
     expect(admin.wrapper.find('a[href*="menu_name=b2c_product_wishlist"]').exists()).toBe(true);
-    expect(button(admin.wrapper, 'CSV').attributes('disabled')).toBeDefined();
+    expect(button(admin.wrapper, 'Export').attributes('disabled')).toBeDefined();
   });
 
-  describe('CSV', () => {
+  describe('Export', () => {
     let saved: Blob[] = [];
     let names: string[] = [];
     beforeEach(() => {
@@ -395,7 +404,8 @@ describe('Product Wishlist', () => {
     it('re-checks the permission, then saves every row in the shown order (all pages)', async () => {
       const { wrapper, calls, requests } = await open(SEARCHED, { rows: wishes(130) });
       await press(wrapper, 'Search');
-      await press(wrapper, 'CSV');
+      await press(wrapper, 'Export');
+      await confirmExport();
       expect(must(requests.find((r) => r.url === '/v2/check-permission')).params).toEqual({
         permission: ROLE,
         action: 'export-data',
@@ -409,12 +419,38 @@ describe('Product Wishlist', () => {
       expect(calls()).toHaveLength(1);
     });
 
-    it('a refused check shows a message and saves nothing', async () => {
-      const { wrapper, session } = await open(SEARCHED, { allowExport: false });
+    it('auto: the loaded rows become an Excel file in the browser, with no request to the backend', async () => {
+      const { wrapper, calls, requests } = await open(SEARCHED, { rows: wishes(30) });
       await press(wrapper, 'Search');
-      await press(wrapper, 'CSV');
+      await press(wrapper, 'Export');
+      expect(dialogStrategy()).toBe('client');
+      expect(exportDialog()?.textContent).toContain('30 row(s) already loaded');
+      expect(exportDialog()?.textContent).not.toContain('Email');
+      await chooseFormat('xlsx');
+      await setDialogField('File name', 'My wishlist');
+      await confirmExport();
+      await vi.waitFor(() => {
+        expect(names).toHaveLength(1);
+      });
+      await flushPromises();
+      expect(must(names[0])).toMatch(/^My wishlist-2026-12-2[78] \d{2}:\d{2}:\d{2}\.xlsx$/);
+      const head = new Uint8Array(await must(saved[0]).arrayBuffer()).slice(0, 2);
+      expect(String.fromCharCode(...head)).toBe('PK');
+      expect(calls()).toHaveLength(1); // the search only
+      expect(requests.some((r) => (r.params as { send_to_worker?: unknown } | undefined)?.send_to_worker)).toBe(false);
+      expect(
+        requests.filter((r) => r.url === '/user-logs/visit').map((r) => JSON.parse(String(r.data)) as unknown),
+      ).toContainEqual(expect.objectContaining({ action: 'pre_download_csv' }));
+      expect(exportDialog()).toBeNull();
+    });
+
+    it('a refused check shows a message and saves nothing', async () => {
+      const { wrapper } = await open(SEARCHED, { allowExport: false });
+      await press(wrapper, 'Search');
+      await press(wrapper, 'Export');
+      await confirmExport();
       expect(saved).toHaveLength(0);
-      expect(session.toasts.map((t) => t.message)).toContain('You no longer have permission to export this data.');
+      expect(dialogError()).toBe('You no longer have permission to export this data.');
     });
   });
 });

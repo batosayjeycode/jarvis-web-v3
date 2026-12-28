@@ -34,7 +34,6 @@ const props = defineProps<{
   brandsLoading: boolean;
   searching: boolean;
   canExport: boolean;
-  exporting: boolean;
 }>();
 const emit = defineEmits<{ search: []; reset: []; export: [] }>();
 
@@ -146,15 +145,8 @@ const top = computed<string>({
     <div class="contribution-filters__actions">
       <UiButton type="submit" variant="primary" icon="search" :loading="searching">Search</UiButton>
       <UiButton type="button" icon="refresh" @click="emit('reset')">Reset</UiButton>
-      <UiButton
-        v-if="canExport"
-        type="button"
-        variant="info"
-        icon="download"
-        :loading="exporting"
-        @click="emit('export')"
-      >
-        CSV
+      <UiButton v-if="canExport" type="button" variant="info" icon="download" @click="emit('export')">
+        Export
       </UiButton>
     </div>
   </form>

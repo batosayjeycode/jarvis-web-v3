@@ -5,6 +5,7 @@ import type { InternalAxiosRequestConfig } from 'axios';
 import type { LoadingStrategy } from '@/platform/data';
 import { start, type StartOptions } from '../../helpers/app-harness';
 import { must } from '../../helpers/must';
+import { confirmExport, dialogError } from '../../helpers/export-dialog';
 import { sessionNamed } from '../../fixtures/sessions';
 
 enableAutoUnmount(afterEach);
@@ -266,7 +267,8 @@ describe('ADR-015: progressive chunks — the request limit is a chunk size, not
     await sortBy('Total Review');
     expect(ranges(calls())).toEqual(['0+10', '0+10 total_review:ASC', '0+10 total_review:DESC']);
     expect(bodyIds(wrapper)[0]).toBe('124');
-    await press(wrapper, 'CSV'); // the export needs every product: the rest of this order loads
+    await press(wrapper, 'Export');
+    await confirmExport(); // the export needs every product: the rest of this order loads
     expect(ranges(calls()).slice(3)).toEqual(['10+10 total_review:DESC', '20+10 total_review:DESC']);
     await sortBy('Reference');
     expect(calls()).toHaveLength(5);
@@ -392,14 +394,14 @@ describe('SOCO Product', () => {
 
   it('shows Config Permission and CSV only to users who may use them', async () => {
     const reader = await open(SEARCHED, { perms: { 'soco.product-hierarchy': { read: '1' } } });
-    expect(reader.wrapper.findAll('button').some((b) => b.text().trim() === 'CSV')).toBe(false);
+    expect(reader.wrapper.findAll('button').some((b) => b.text().trim() === 'Export')).toBe(false);
     expect(reader.wrapper.text()).not.toContain('Config Permission');
     const admin = await open(SEARCHED, { perms: { ...READ_EXPORT, 'general-config.user-roles': { read: '1' } } });
     expect(admin.wrapper.find('a[href*="menu_name=soco_product"]').exists()).toBe(true);
-    expect(button(admin.wrapper, 'CSV').attributes('disabled')).toBeDefined();
+    expect(button(admin.wrapper, 'Export').attributes('disabled')).toBeDefined();
   });
 
-  describe('CSV', () => {
+  describe('Export', () => {
     let saved: Blob[] = [];
     let names: string[] = [];
     beforeEach(() => {
@@ -421,7 +423,8 @@ describe('SOCO Product', () => {
     it('re-checks the permission, then saves every row in the shown order (all pages)', async () => {
       const { wrapper, calls, requests } = await open(SEARCHED, { rows: products(12) });
       await press(wrapper, 'Search');
-      await press(wrapper, 'CSV');
+      await press(wrapper, 'Export');
+      await confirmExport();
       expect(must(requests.find((r) => r.url === '/v2/check-permission')).params).toEqual({
         permission: 'soco.product-hierarchy',
         action: 'export-data',
@@ -435,11 +438,12 @@ describe('SOCO Product', () => {
     });
 
     it('a refused check shows a message and saves nothing', async () => {
-      const { wrapper, session } = await open(SEARCHED, { allowExport: false });
+      const { wrapper } = await open(SEARCHED, { allowExport: false });
       await press(wrapper, 'Search');
-      await press(wrapper, 'CSV');
+      await press(wrapper, 'Export');
+      await confirmExport();
       expect(saved).toHaveLength(0);
-      expect(session.toasts.map((t) => t.message)).toContain('You no longer have permission to export this data.');
+      expect(dialogError()).toBe('You no longer have permission to export this data.');
     });
   });
 });

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // B2C Product Wishlist (legacy /b2c-sociolla/product-wishlist). Layout and composition only; rules live in
 // ../model, state in ../composables. See ../README.md.
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import { ExportDialog } from '@/app/export';
 import { DatasetChangedError } from '@/platform/data';
 import {
   UiCard,
@@ -21,6 +22,7 @@ import { MENU_NAME, useProductWishlist } from '../composables/useProductWishlist
 import { cellText, columns, highlightTerms, type WishlistRow } from '../model/rows';
 
 const page = useProductWishlist();
+const exportOpen = ref(false);
 const { search, table } = page;
 
 const configLink = `/general-config/user-role-permission-menu?menu_name=${MENU_NAME}`;
@@ -96,11 +98,10 @@ const text = (row: WishlistRow, column: DataColumn): string => cellText(row, col
         :time-zone="page.timeZone.value"
         :searching="search.isLoading.value"
         :can-export="page.canExport.value"
-        :exporting="page.exporting.value"
         :has-results="search.status.value === 'success' && totalCount > 0"
         @search="page.submit"
         @reset="page.reset"
-        @export="page.exportCsv"
+        @export="exportOpen = true"
       />
       <hr class="product-wishlist__rule" />
 
@@ -181,6 +182,7 @@ const text = (row: WishlistRow, column: DataColumn): string => cellText(row, col
         />
       </template>
     </UiCard>
+    <ExportDialog v-model:open="exportOpen" :plan="page.exportPlan.value" />
   </div>
 </template>
 

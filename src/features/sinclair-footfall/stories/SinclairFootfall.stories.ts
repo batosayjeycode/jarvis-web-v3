@@ -61,7 +61,6 @@ const meta = {
     storesLoading: false,
     searching: false,
     canExport: true,
-    exporting: false,
     hasResults: true,
   },
 } satisfies Meta<typeof FootfallFilters>;
@@ -90,7 +89,6 @@ export const Results: Story = {
             storesLoading: false,
             searching: false,
             canExport: true,
-            exporting: false,
             hasResults: true,
           }),
           h('h2', { style: 'margin:0;font-size:14px' }, block?.heading),

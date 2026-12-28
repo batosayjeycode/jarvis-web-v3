@@ -23,7 +23,7 @@ Tests: `tests/features/contribution-dashboard/` — golden parity with the legac
 
 - The route needs either read permission; only tabs the user can read are shown. An unknown or forbidden
   `section` falls back to the first permitted tab.
-- **CSV** shows only with `export-data` on the active tab's role key. Before exporting, the permission is
+- **Export** shows only with `export-data` on the active tab's role key. Before exporting, the permission is
   re-checked on the server (`GET /v2/check-permission?permission=<roleKey>&action=export-data`, never cached).
 - **Config Permission** (a link into the legacy app,
   `/general-config/user-role-permission-menu?menu_name=sinclair_contribution_dashboard_<section>`) shows with

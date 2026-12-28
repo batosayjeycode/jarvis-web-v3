@@ -8,9 +8,9 @@
 import { computed, ref, watch, type ComputedRef, type Ref } from 'vue';
 import { useRoute, useRouter, type LocationQuery } from 'vue-router';
 import { useSessionStore } from '@/app/session';
-import { checkFreshAccess, hasAccess } from '@/platform/rbac';
+import { hasAccess } from '@/platform/rbac';
 import { sameQuery } from '@/platform/url';
-import { downloadCsv } from '@/platform/export';
+import type { ExportPlan } from '@/platform/export';
 import { ProgressiveDataset, useProgressiveTable, type ProgressiveTable } from '@/platform/data';
 import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
 import { ROLE_KEY, socoSource } from '../api/soco-product';
@@ -48,11 +48,11 @@ export interface SocoProduct {
   table: ProgressiveTable<SocoRow>;
   /** Pin the first five columns (legacy "Freeze", on by default). */
   frozen: Ref<boolean>;
-  exporting: Ref<boolean>;
+  /** How this menu exports (null until there is something to export). */
+  exportPlan: ComputedRef<ExportPlan | null>;
   /** The Search button. */
   submit: () => Promise<void>;
   reset: () => Promise<void>;
-  exportCsv: () => Promise<void>;
 }
 
 export function useSocoProduct(): SocoProduct {
@@ -133,24 +133,21 @@ export function useSocoProduct(): SocoProduct {
     filters.value = fromUrl(route.query);
   }
 
-  const exporting = ref(false);
-  async function exportCsv(): Promise<void> {
-    if (!search.applied.value || exporting.value || search.isLoading.value) return;
-    exporting.value = true;
-    try {
-      if (!(await checkFreshAccess(session.http(), ROLE_KEY))) {
-        session.toastError('You no longer have permission to export this data.');
-        return;
-      }
-      downloadCsv(exportRows(await table.allRows()), 'Soco Product - dashboard');
-    } catch (e) {
-      if (!(e instanceof DOMException && e.name === 'AbortError')) {
-        session.toastError(e instanceof Error ? e.message : 'The export failed.');
-      }
-    } finally {
-      exporting.value = false;
-    }
-  }
+  const exportPlan = computed<ExportPlan | null>(() => {
+    if (!search.applied.value) return null;
+    return {
+      fileName: 'Soco Product - dashboard',
+      roleKey: ROLE_KEY,
+      formats: ['csv', 'xlsx'],
+      strategy: 'client',
+      client: {
+        rows: async () => exportRows(await table.allRows()),
+        rowCount: () => table.total.value,
+        complete: () => table.complete.value,
+        xlsx: { sheetName: 'SOCO Product' },
+      },
+    };
+  });
 
   return {
     notify: (message: string) => {
@@ -165,9 +162,8 @@ export function useSocoProduct(): SocoProduct {
     filtersChanged,
     table,
     frozen: ref(true),
-    exporting,
+    exportPlan,
     submit,
     reset,
-    exportCsv,
   };
 }

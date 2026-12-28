@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // SOCO Product (legacy /soco/product, tab "Product"). Layout and composition only; rules live in
 // ../model, state in ../composables. See ../README.md.
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import { ExportDialog } from '@/app/export';
 import { DatasetChangedError } from '@/platform/data';
 import {
   UiButton,
@@ -23,6 +24,7 @@ import { MENU_NAME, useSocoProduct } from '../composables/useSocoProduct';
 import { cellText, columns, highlightTerms, type SocoRow } from '../model/rows';
 
 const page = useSocoProduct();
+const exportOpen = ref(false);
 const { search, table } = page;
 
 const configLink = `/general-config/user-role-permission-menu?menu_name=${MENU_NAME}`;
@@ -101,11 +103,10 @@ const text = (row: SocoRow, column: DataColumn): string => cellText(row, column.
         :active-in-options="page.activeInOptions.value"
         :searching="search.isLoading.value"
         :can-export="page.canExport.value"
-        :exporting="page.exporting.value"
         :has-results="search.status.value === 'success' && loadedCount > 0"
         @search="page.submit"
         @reset="page.reset"
-        @export="page.exportCsv"
+        @export="exportOpen = true"
       />
       <hr class="soco-product__rule" />
 
@@ -207,6 +208,7 @@ const text = (row: SocoRow, column: DataColumn): string => cellText(row, column.
         />
       </template>
     </UiCard>
+    <ExportDialog v-model:open="exportOpen" :plan="page.exportPlan.value" />
   </div>
 </template>
 

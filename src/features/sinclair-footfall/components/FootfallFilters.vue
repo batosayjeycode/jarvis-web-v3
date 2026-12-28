@@ -22,7 +22,6 @@ const props = defineProps<{
   storesLoading: boolean;
   searching: boolean;
   canExport: boolean;
-  exporting: boolean;
   /** CSV needs a result with rows. */
   hasResults: boolean;
 }>();
@@ -99,11 +98,10 @@ const storeValues = computed<string[]>({
         type="button"
         variant="info"
         icon="download"
-        :loading="exporting"
         :disabled="!hasResults"
         @click="emit('export')"
       >
-        CSV
+        Export
       </UiButton>
     </div>
   </form>

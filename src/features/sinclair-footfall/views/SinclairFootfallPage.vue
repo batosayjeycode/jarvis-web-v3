@@ -2,7 +2,8 @@
 // Sinclair Footfall (legacy /sinclair/footfall). Layout and composition only; rules live in ../model, state in
 // ../composables. Per block (Period, and Period Compare with Compare): a table with Subtotal (this page) and
 // Total (whole range) rows, beside a grouped column chart of the same rows. See ../README.md.
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import { ExportDialog } from '@/app/export';
 import {
   UiCard,
   UiDataTable,
@@ -30,6 +31,7 @@ import {
 } from '../model/report';
 
 const page = useSinclairFootfall();
+const exportOpen = ref(false);
 const { search } = page;
 
 const configLink = `/general-config/user-role-permission-menu?menu_name=${MENU_NAME}`;
@@ -86,11 +88,10 @@ const format = (v: number): string => formatPrice(v);
         :stores-loading="page.stores.isLoading.value"
         :searching="search.isLoading.value"
         :can-export="page.canExport.value"
-        :exporting="page.exporting.value"
         :has-results="hasResults"
         @search="page.submit"
         @reset="page.reset"
-        @export="page.exportCsv"
+        @export="exportOpen = true"
       />
       <hr class="footfall__rule" />
 
@@ -164,6 +165,7 @@ const format = (v: number): string => formatPrice(v);
         </div>
       </section>
     </UiCard>
+    <ExportDialog v-model:open="exportOpen" :plan="page.exportPlan.value" />
   </div>
 </template>
 

@@ -8,14 +8,14 @@
 import { computed, ref, watch, type ComputedRef, type Ref } from 'vue';
 import { useRoute, useRouter, type LocationQuery } from 'vue-router';
 import { useSessionStore } from '@/app/session';
-import { checkFreshAccess, hasAccess } from '@/platform/rbac';
+import { hasAccess } from '@/platform/rbac';
 import { sameQuery } from '@/platform/url';
 import { countryTimezone } from '@/platform/country';
 import { todayIn } from '@/platform/format/date-presets';
-import { downloadCsv } from '@/platform/export';
+import type { ExportPlan } from '@/platform/export';
 import { ProgressiveDataset, useProgressiveTable, type ProgressiveTable } from '@/platform/data';
 import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
-import { sssgSource } from '../api/sssg';
+import { ENDPOINT, REQUEST_LIMIT, sssgSource } from '../api/sssg';
 import {
   defaultFilters,
   filtersFromQuery,
@@ -29,7 +29,7 @@ import {
   type SssgParams,
 } from '../model/filters';
 import { applyRefine, emptyRefine, isRefined, refineFromQuery, type SssgRefine } from '../model/refine';
-import { exportRows, sortValue, type SssgRow } from '../model/rows';
+import { sortValue, type SssgRow } from '../model/rows';
 
 export const ROLE_KEY = 'sinclair.sssg-rules';
 export const MENU_NAME = 'sinclair_same_store_sales_growth';
@@ -60,12 +60,12 @@ export interface SameStoreSalesGrowth {
   refine: Ref<SssgRefine>;
   refined: ComputedRef<boolean>;
   table: ProgressiveTable<SssgRow>;
-  exporting: Ref<boolean>;
+  /** How this menu exports (null until there is something to export). */
+  exportPlan: ComputedRef<ExportPlan | null>;
   /** The Search button. */
   submit: () => Promise<void>;
   reset: () => Promise<void>;
   clearRefine: () => void;
-  exportCsv: () => Promise<void>;
 }
 
 export function useSameStoreSalesGrowth(): SameStoreSalesGrowth {
@@ -179,24 +179,20 @@ export function useSameStoreSalesGrowth(): SameStoreSalesGrowth {
     refine.value = emptyRefine();
   }
 
-  const exporting = ref(false);
-  async function exportCsv(): Promise<void> {
-    if (!search.applied.value || exporting.value || search.isLoading.value) return;
-    exporting.value = true;
-    try {
-      if (!(await checkFreshAccess(session.http(), ROLE_KEY))) {
-        session.toastError('You no longer have permission to export this data.');
-        return;
-      }
-      downloadCsv(exportRows(await table.allRows(), years.value), 'SSSG Rule');
-    } catch (e) {
-      if (!(e instanceof DOMException && e.name === 'AbortError')) {
-        session.toastError(e instanceof Error ? e.message : 'The export failed.');
-      }
-    } finally {
-      exporting.value = false;
-    }
-  }
+  // Legacy exports SSSG as a background Excel file (worker v2-excel-sinclair-sssg-rules), every store of
+  // the searched years; the in-memory column filters and sort only shape the screen, as in legacy.
+  const exportPlan = computed<ExportPlan | null>(() => {
+    const applied = search.applied.value;
+    if (!applied) return null;
+    return {
+      fileName: 'SSSG Rule',
+      roleKey: ROLE_KEY,
+      formats: ['xlsx'],
+      strategy: 'server',
+      // FilterInput requires limit and skip on this route (export included); the worker query ignores them.
+      server: { request: () => ({ url: ENDPOINT, params: { ...applied.params, limit: REQUEST_LIMIT, skip: 0 } }) },
+    };
+  });
 
   return {
     notify: (message: string) => {
@@ -213,10 +209,9 @@ export function useSameStoreSalesGrowth(): SameStoreSalesGrowth {
     refine,
     refined,
     table,
-    exporting,
+    exportPlan,
     submit,
     reset,
     clearRefine,
-    exportCsv,
   };
 }

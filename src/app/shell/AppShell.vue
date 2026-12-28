@@ -12,6 +12,7 @@ import AppSidebar from './AppSidebar.vue';
 import AppTopBar from './AppTopBar.vue';
 import { UiIcon } from '@/ui/primitives';
 import TimeoutDialog from './TimeoutDialog.vue';
+import { ExportTray } from '@/app/export';
 
 const session = useSessionStore();
 const route = useRoute();
@@ -149,6 +150,7 @@ watch(
     </div>
 
     <TimeoutDialog />
+    <ExportTray />
   </div>
 </template>
 

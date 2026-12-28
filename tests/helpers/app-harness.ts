@@ -29,8 +29,8 @@ export interface StartOptions {
   storage?: Record<string, string>;
   /** Response body for any other request; `undefined` falls back to `{ data: false }`. */
   respond?: (c: InternalAxiosRequestConfig) => unknown;
-  /** Reject a request with this HTTP status instead of answering it. */
-  fail?: (c: InternalAxiosRequestConfig) => number | undefined;
+  /** Reject a request with this HTTP status (and optional body) instead of answering it. */
+  fail?: (c: InternalAxiosRequestConfig) => number | { status: number; data: unknown } | undefined;
   /** ADR-015 strategy (default: chunks of 10,000, DATA_CHUNK_SIZE unset). */
   loadingStrategy?: LoadingStrategy;
 }
@@ -69,12 +69,19 @@ export async function start(path: string, opts: StartOptions = {}): Promise<Star
   });
   const adapter: AxiosAdapter = (c) => {
     requests.push(c);
-    const status = opts.fail?.(c);
+    const failure = opts.fail?.(c);
+    const status = typeof failure === 'object' ? failure.status : failure;
     if (status) {
       const error = Object.assign(new Error(`Request failed with status code ${status}`), {
         isAxiosError: true,
         config: c,
-        response: { status, statusText: 'Error', headers: {}, config: c, data: { message: 'Server error' } },
+        response: {
+          status,
+          statusText: 'Error',
+          headers: {},
+          config: c,
+          data: typeof failure === 'object' ? failure.data : { message: 'Server error' },
+        },
       });
       return Promise.reject(error);
     }

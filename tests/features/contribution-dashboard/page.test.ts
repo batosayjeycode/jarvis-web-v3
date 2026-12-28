@@ -4,6 +4,7 @@ import { enableAutoUnmount, flushPromises, type DOMWrapper, type VueWrapper } fr
 import type { InternalAxiosRequestConfig } from 'axios';
 import { start, type StartOptions } from '../../helpers/app-harness';
 import { must } from '../../helpers/must';
+import { confirmExport, dialogError } from '../../helpers/export-dialog';
 import { sessionNamed } from '../../fixtures/sessions';
 
 enableAutoUnmount(afterEach);
@@ -78,7 +79,7 @@ const button = (w: VueWrapper, label: string): DOMWrapper<HTMLButtonElement> =>
 const MAIN = '/v2/sinclair';
 const SEARCHED = '/sinclair/contribution-dashboard?section=category&start_date=2026-12-01&end_date=2026-12-10&top=5';
 
-async function press(w: VueWrapper, label: 'Search' | 'Reset' | 'CSV' | 'Try again'): Promise<void> {
+async function press(w: VueWrapper, label: 'Search' | 'Reset' | 'Export' | 'Try again'): Promise<void> {
   if (label === 'Search') await w.find('form').trigger('submit');
   else await button(w, label).trigger('click');
   await flushPromises();
@@ -187,7 +188,7 @@ describe('Contribution Dashboard', () => {
     expect(calls('/v2/brands')).toHaveLength(0);
     // Config Permission needs general-config.user-roles; CSV needs export-data on the tab.
     expect(wrapper.text()).not.toContain('Config Permission');
-    expect(wrapper.text()).toContain('CSV');
+    expect(wrapper.text()).toContain('Export');
   });
 
   it('Search with defaults writes the legacy URL and sends the legacy params', async () => {
@@ -273,7 +274,7 @@ describe('Contribution Dashboard', () => {
     await press(wrapper, 'Search');
     expect(calls('/v2/sinclair/contribution-dashboard/brand')).toHaveLength(1);
     expect(calls('/v2/sinclair/contribution-dashboard/category')).toHaveLength(0);
-    expect(wrapper.text()).not.toContain('CSV');
+    expect(wrapper.findAll('button').some((b) => b.text().trim() === 'Export')).toBe(false);
     const config = must(wrapper.findAll('a').find((a) => a.text() === 'Config Permission'));
     expect(config.attributes('href')).toContain('menu_name=sinclair_contribution_dashboard_brand');
   });
@@ -303,7 +304,7 @@ describe('Contribution Dashboard', () => {
     expect(wrapper.findAll('tbody tr')).toHaveLength(2);
   });
 
-  describe('CSV', () => {
+  describe('Export', () => {
     let saved: Blob[] = [];
     let names: string[] = [];
     beforeEach(() => {
@@ -326,7 +327,8 @@ describe('Contribution Dashboard', () => {
       const { wrapper, calls } = await open(SEARCHED);
       await press(wrapper, 'Search');
       await must(wrapper.findAll('thead button').find((b) => b.text().startsWith('Skin Care'))).trigger('click');
-      await press(wrapper, 'CSV');
+      await press(wrapper, 'Export');
+      await confirmExport();
       expect(must(calls('/v2/check-permission')[0]).params).toEqual({
         permission: 'sinclair.contribution-dashboard-category',
         action: 'export-data',
@@ -342,11 +344,12 @@ describe('Contribution Dashboard', () => {
     });
 
     it('a refused check shows a message and saves nothing', async () => {
-      const { wrapper, session } = await open(SEARCHED, { allowExport: false });
+      const { wrapper } = await open(SEARCHED, { allowExport: false });
       await press(wrapper, 'Search');
-      await press(wrapper, 'CSV');
+      await press(wrapper, 'Export');
+      await confirmExport();
       expect(saved).toHaveLength(0);
-      expect(session.toasts.map((t) => t.message)).toContain('You no longer have permission to export this data.');
+      expect(dialogError()).toBe('You no longer have permission to export this data.');
     });
   });
 });

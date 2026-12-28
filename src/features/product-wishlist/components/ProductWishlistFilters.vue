@@ -10,7 +10,6 @@ defineProps<{
   timeZone: string;
   searching: boolean;
   canExport: boolean;
-  exporting: boolean;
   /** CSV needs a loaded result. */
   hasResults: boolean;
 }>();
@@ -48,11 +47,10 @@ const keyword = computed<string>({
         type="button"
         variant="info"
         icon="download"
-        :loading="exporting"
         :disabled="!hasResults"
         @click="emit('export')"
       >
-        CSV
+        Export
       </UiButton>
     </div>
   </form>
