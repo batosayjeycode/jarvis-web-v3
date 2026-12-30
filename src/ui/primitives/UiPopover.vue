@@ -16,10 +16,11 @@ withDefaults(defineProps<{ title?: string; side?: 'top' | 'right' | 'bottom' | '
     <PopoverTrigger as-child><slot name="trigger" /></PopoverTrigger>
     <PopoverPortal>
       <PopoverContent :side="side" :side-offset="6" class="ui-popover" :style="{ width }">
-        <header v-if="title" class="ui-popover__header">
+        <!-- A div, not <header>: portalled to <body>, a header would be a second page banner landmark. -->
+        <div v-if="title" class="ui-popover__header">
           <p class="ui-popover__title">{{ title }}</p>
           <PopoverClose class="ui-popover__close" aria-label="Close"><UiIcon name="close" /></PopoverClose>
-        </header>
+        </div>
         <slot />
       </PopoverContent>
     </PopoverPortal>
