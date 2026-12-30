@@ -170,8 +170,16 @@ async function search(w: VueWrapper): Promise<void> {
 }
 const section = (w: VueWrapper, title: string): DOMWrapper<Element> =>
   must(
-    w.findAll('section.soco-section').find((s) => s.find('h2').text() === title),
+    w.findAll('section.soco-section').find((s) => s.find('h2').exists() && s.find('h2').text() === title),
     `section ${title}`,
+  );
+/** A chart card has no heading of its own: it is found by the chart's caption. */
+const chartCard = (w: VueWrapper, caption: string): DOMWrapper<Element> =>
+  must(
+    w
+      .findAll('section.soco-section')
+      .find((s) => s.find('figcaption').exists() && s.find('figcaption').text() === caption),
+    `chart ${caption}`,
   );
 const listOf = (s: DOMWrapper<Element>) =>
   s.findAll('.report-list__row').map((r) => [text(r.find('dt').element), text(r.find('dd').element)]);
@@ -220,10 +228,8 @@ describe('ADR-014: reports load only on Search', () => {
       registration_funnel: ['organic', 'google_ads'],
       country_code: 'id',
     });
-    const applied = wrapper
-      .find('.soco-dashboard__applied')
-      .findAll('div')
-      .map((d) => [d.find('dt').text(), d.find('dd').text()]);
+    expect(wrapper.find('.soco-applied__heading').text()).toBe('Showing results for');
+    const applied = wrapper.findAll('.soco-applied__item').map((d) => [d.find('dt').text(), d.find('dd').text()]);
     expect(applied).toEqual([
       ['Period', '01/Nov/2026 – 02/Nov/2026'],
       ['Acquisition Source', 'Organic, Google Ads'],
@@ -280,21 +286,21 @@ describe('Reports', () => {
   it('charts show every month of the searched period, 0 where the API sent no row', async () => {
     const { wrapper } = await open(`${PATH}?start_date=2026-11-15&end_date=2026-12-28&area=city`);
     await search(wrapper);
-    expect(chartOf(section(wrapper, 'Review Report'))).toEqual({
+    expect(chartOf(chartCard(wrapper, 'General & Trusted Review'))).toEqual({
       x: ['Nov 2026', 'Dec 2026'],
       series: [
         ['Trusted Review', [100, 0]],
         ['General Review', [50, 0]],
       ],
     });
-    expect(chartOf(section(wrapper, 'Newsfeed Report')).series.map((s) => s[0])).toEqual([
+    expect(chartOf(chartCard(wrapper, 'NewsFeed')).series.map((s) => s[0])).toEqual([
       'Articles',
       'Video',
       'Vote',
       'Photo Tagging',
       'Collection',
     ]);
-    expect(chartOf(section(wrapper, 'Users Report')).series).toEqual([
+    expect(chartOf(chartCard(wrapper, 'User Registered & Completed Beauty Profile')).series).toEqual([
       ['Total Registered', [0, 0]],
       ['Total Completed Bp', [0, 0]],
     ]);

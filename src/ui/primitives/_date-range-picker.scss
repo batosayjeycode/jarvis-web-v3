@@ -5,7 +5,9 @@
   display: flex;
   gap: var(--jv-space-2);
   align-items: center;
-  min-height: var(--jv-control-height);
+  // Exactly one control height (padding + line height made it 37px), so it lines up with buttons and inputs.
+  height: var(--jv-control-height);
+  padding-block: 0;
   text-align: left;
   cursor: pointer;
 

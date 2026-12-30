@@ -15,17 +15,16 @@ defineProps<{ items: readonly ReportItem[] }>();
 </template>
 
 <style scoped lang="scss">
+// Inside a card: plain rows split by hairlines (the card is the frame).
 .report-list {
   margin: 0;
-  border: 1px solid var(--jv-color-border);
-  border-radius: var(--jv-radius-md);
 }
 
 .report-list__row {
   display: flex;
   gap: var(--jv-space-3);
   justify-content: space-between;
-  padding: var(--jv-space-2) var(--jv-space-3);
+  padding: var(--jv-space-2) 0;
   font-size: var(--jv-font-size-sm);
 
   & + & {

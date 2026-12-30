@@ -78,8 +78,10 @@ be selected. Printing the page (Ctrl+P) gives the same layout through the shared
 3. **Charts draw grouped bars** side by side. Legacy drew the series over each other, largest first (DE-12181);
    grouped bars keep every series visible without hiding any through the legend.
 4. **Month labels read `Nov 2026`** (legacy: `NOVEMBER 2026`).
-5. **The applied-filter line** shows names (Period, Acquisition Source, City/Province; "All" when none) instead of
-   legacy's raw `Filter :` list.
-6. **Report columns stack** below 1280px; three side by side from there.
+5. **A "Showing results for" strip** shows the applied filters as labelled chips (Period, Acquisition Source,
+   City/Province; "All" when none) with the results time beside them, instead of legacy's raw `Filter :` list.
+6. **Card layout.** The form, the summary strip and each report sit in their own cards. From 1280px the totals
+   share one row and the three charts the next, so cards in a row have one height; Top Product takes the full
+   width with Brand and Category paired below. Narrower screens stack each report's totals above its chart.
 7. **"Results from"** shows when the last report answered (legacy had a "Data generated on" line under each chart
    with the time the chart was drawn); the PDF keeps the "Data generated on" line.

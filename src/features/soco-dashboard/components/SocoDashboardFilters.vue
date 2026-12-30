@@ -89,7 +89,7 @@ const provinceValues = province.values;
       <UiFormField label="Period">
         <UiDateRangePicker v-model="period" :time-zone="timeZone" label="Period" />
       </UiFormField>
-      <UiFormField label="Acquisition Source" class="soco-filters__wide">
+      <UiFormField label="Acquisition Source">
         <UiMultiSelect
           v-model="funnels"
           :options="sourceOptions"
@@ -101,7 +101,7 @@ const provinceValues = province.values;
       <UiFormField label="Area">
         <UiSelect v-model="area" :options="AREAS" label="Area" />
       </UiFormField>
-      <UiFormField v-if="model.area === 'city'" label="City" class="soco-filters__wide">
+      <UiFormField v-if="model.area === 'city'" label="City">
         <UiMultiSelect
           v-model="cityValues"
           :options="cityOptions"
@@ -110,7 +110,7 @@ const provinceValues = province.values;
           placeholder="All cities"
         />
       </UiFormField>
-      <UiFormField v-else label="Province" class="soco-filters__wide">
+      <UiFormField v-else label="Province">
         <UiMultiSelect
           v-model="provinceValues"
           :options="provinceOptions"
@@ -125,8 +125,8 @@ const provinceValues = province.values;
       <UiButton type="button" icon="refresh" @click="emit('reset')">Reset</UiButton>
       <UiButton
         v-if="canExport"
+        class="soco-filters__export"
         type="button"
-        variant="info"
         icon="download"
         :disabled="!hasResults"
         :loading="exporting"
@@ -141,31 +141,35 @@ const provinceValues = province.values;
 <style scoped lang="scss">
 @use '@/ui/tokens/breakpoints' as bp;
 
+// One row of four fields from desktop (Area is the short one), two on tablets, one on phones. Every control is
+// one control height, so the row reads as a single line.
 .soco-filters__grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--jv-space-3) var(--jv-space-4);
-  align-items: start;
+  align-items: end;
 
   @include bp.up(tablet) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @include bp.up(desktop) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr) minmax(0, 0.7fr) minmax(0, 1.25fr);
   }
 }
 
-.soco-filters__wide {
-  @include bp.up(desktop) {
-    grid-column: span 2;
-  }
-}
-
+// Search and Reset act on the form; PDF acts on the results, so it sits apart on the right.
 .soco-filters__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--jv-space-2);
-  margin-top: var(--jv-space-3);
+  align-items: center;
+  margin-top: var(--jv-space-4);
+  padding-top: var(--jv-space-4);
+  border-top: 1px solid var(--jv-color-border-subtle);
+}
+
+.soco-filters__export {
+  margin-left: auto;
 }
 </style>

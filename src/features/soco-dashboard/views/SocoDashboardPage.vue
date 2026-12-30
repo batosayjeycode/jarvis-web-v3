@@ -10,7 +10,6 @@ import {
   UiIcon,
   UiPageHeader,
   UiPagination,
-  UiResultBar,
   UiStaleNotice,
   type DataSort,
 } from '@/ui/primitives';
@@ -20,6 +19,7 @@ import { formatPrice } from '@/platform/format/number';
 import SocoDashboardFilters from '../components/SocoDashboardFilters.vue';
 import SocoSection from '../components/SocoSection.vue';
 import ReportList from '../components/ReportList.vue';
+import SocoAppliedFilters, { type AppliedItem } from '../components/SocoAppliedFilters.vue';
 import { MENU_NAME, useSocoDashboard, type TopSection } from '../composables/useSocoDashboard';
 import { startCase, type SocoFilters } from '../model/filters';
 import {
@@ -55,16 +55,21 @@ const stale = computed(() => page.filtersChanged.value && !page.loading.value);
 const period = computed(() => page.applied.value?.filters ?? null);
 const hasResults = computed(() => page.applied.value !== null && !page.loading.value);
 
-/** What the shown results were searched with (legacy "Filter :" line; it is also printed). */
-const appliedSummary = computed(() => {
+/** What the shown results were searched with (legacy "Filter :" line; it is also in the PDF). */
+const appliedSummary = computed<AppliedItem[]>(() => {
   const f = period.value;
   if (!f) return [];
   const places = f.area === 'city' ? f.cities : f.provinces;
   return [
-    { label: 'Period', value: `${formatDisplayDate(f.start)} – ${formatDisplayDate(f.end)}` },
-    { label: 'Acquisition Source', value: f.funnels.length ? f.funnels.map(startCase).join(', ') : 'All' },
+    { label: 'Period', icon: 'calendar', value: `${formatDisplayDate(f.start)} – ${formatDisplayDate(f.end)}` },
+    {
+      label: 'Acquisition Source',
+      icon: 'filter',
+      value: f.funnels.length ? f.funnels.map(startCase).join(', ') : 'All',
+    },
     {
       label: f.area === 'city' ? 'City' : 'Province',
+      icon: 'globe',
       value: places.length ? places.map((p) => p.name).join(', ') : 'All',
     },
   ];
@@ -122,8 +127,8 @@ const productError = computed(() => reports.product.error.value);
     </UiPageHeader>
 
     <p v-if="!page.canRead.value" class="soco-dashboard__none">You don't have access to the SOCO dashboard.</p>
-    <UiCard v-else>
-      <div class="jv-no-print">
+    <template v-else>
+      <UiCard class="jv-no-print">
         <SocoDashboardFilters
           v-model="filterModel"
           :time-zone="page.timeZone.value"
@@ -143,155 +148,143 @@ const productError = computed(() => reports.product.error.value);
           @reset="page.reset"
           @export="page.exportPdf(reportArea)"
         />
-        <hr class="soco-dashboard__rule" />
-      </div>
+      </UiCard>
 
-      <div ref="reportArea" class="soco-dashboard__report" :class="{ 'jv-pdf': page.exportingPdf.value }">
-        <UiResultBar :updated-at="page.updatedAt.value" :stale="stale">
-          <dl v-if="appliedSummary.length" class="soco-dashboard__applied">
-            <div v-for="item in appliedSummary" :key="item.label">
-              <dt>{{ item.label }}</dt>
-              <dd>{{ item.value }}</dd>
-            </div>
-          </dl>
-        </UiResultBar>
-        <UiStaleNotice v-if="stale" class="jv-no-print" />
-        <!-- Only in the PDF (and on paper), so whoever reads it can open the same report in Jarvis (legacy). -->
-        <p v-if="page.applied.value" class="jv-print-only soco-dashboard__link">
-          <template v-if="generatedAt">Data generated on {{ generatedAt }} · </template>Jarvis link: {{ jarvisLink }}
-        </p>
-
+      <UiCard v-if="!page.applied.value">
         <UiEmptyState
-          v-if="!page.applied.value"
           variant="first-time"
           title="Choose a period and filters, then press Search"
           description="Shows SOCO users, newsfeed posts and reviews for the period, with the most reviewed products, brands and categories."
         />
-        <template v-else>
-          <div class="soco-dashboard__columns">
-            <div class="soco-dashboard__column">
-              <SocoSection
-                title="All Time Users Report"
-                :loading="reports.userAllTime.isLoading.value"
-                :error="reports.userAllTime.error.value"
-                skeleton-height="140px"
-                @retry="reports.userAllTime.retry"
-              >
-                <ReportList
-                  v-if="reports.userAllTime.data.value"
-                  :items="allTimeItems(reports.userAllTime.data.value)"
-                />
-              </SocoSection>
-              <SocoSection
-                title="Users Report"
-                :loading="reports.user.isLoading.value"
-                :error="reports.user.error.value"
-                skeleton-height="420px"
-                @retry="reports.user.retry"
-              >
-                <template v-if="reports.user.data.value">
-                  <ReportList :items="userItems(reports.user.data.value)" />
-                  <UiChart
-                    v-if="userChart"
-                    class="soco-dashboard__chart"
-                    :spec="userChart"
-                    title="User Registered & Completed Beauty Profile"
-                    :format="format"
-                  />
-                </template>
-              </SocoSection>
-            </div>
-            <div class="soco-dashboard__column">
-              <SocoSection
-                title="Newsfeed Report"
-                :loading="reports.newsfeed.isLoading.value"
-                :error="reports.newsfeed.error.value"
-                skeleton-height="560px"
-                @retry="reports.newsfeed.retry"
-              >
-                <template v-if="reports.newsfeed.data.value">
-                  <ReportList :items="newsfeedItems(reports.newsfeed.data.value)" />
-                  <UiChart
-                    v-if="newsfeedChart"
-                    class="soco-dashboard__chart"
-                    :spec="newsfeedChart"
-                    title="NewsFeed"
-                    :format="format"
-                  />
-                </template>
-              </SocoSection>
-            </div>
-            <div class="soco-dashboard__column">
-              <SocoSection
-                title="Review Report"
-                :loading="reports.review.isLoading.value"
-                :error="reports.review.error.value"
-                skeleton-height="480px"
-                @retry="reports.review.retry"
-              >
-                <template v-if="reports.review.data.value">
-                  <ReportList :items="reviewItems(reports.review.data.value)" />
-                  <UiChart
-                    v-if="reviewChart"
-                    class="soco-dashboard__chart"
-                    :spec="reviewChart"
-                    title="General & Trusted Review"
-                    :format="format"
-                  />
-                </template>
-              </SocoSection>
-            </div>
-          </div>
+      </UiCard>
 
-          <div class="soco-dashboard__tops">
+      <div v-else ref="reportArea" class="soco-dashboard__report" :class="{ 'jv-pdf': page.exportingPdf.value }">
+        <div class="soco-dashboard__summary">
+          <SocoAppliedFilters :items="appliedSummary" :updated-at="page.updatedAt.value" :stale="stale" />
+          <UiStaleNotice v-if="stale" class="jv-no-print" />
+          <!-- Only in the PDF (and on paper), so whoever reads it can open the same report in Jarvis (legacy). -->
+          <p class="jv-print-only soco-dashboard__link">
+            <template v-if="generatedAt">Data generated on {{ generatedAt }} · </template>Jarvis link: {{ jarvisLink }}
+          </p>
+        </div>
+
+        <!-- Totals on the first row and charts on the second, so cards in a row share one height. In the markup
+             each report's chart follows its totals: on narrow screens the cards stack in that order. -->
+        <div class="soco-dashboard__reports">
+          <div class="soco-dashboard__stack">
             <SocoSection
-              v-for="t in page.tops"
-              :key="t.key"
-              :title="t.title"
-              :loading="productLoading"
-              :error="productError"
-              skeleton-height="360px"
-              @retry="reports.product.retry"
+              title="All Time Users Report"
+              :loading="reports.userAllTime.isLoading.value"
+              :error="reports.userAllTime.error.value"
+              skeleton-height="110px"
+              @retry="reports.userAllTime.retry"
             >
-              <p v-if="t.table.total.value === 0" class="soco-dashboard__empty">No reviews in this period.</p>
-              <template v-else>
-                <UiDataTable
-                  class="soco-dashboard__top-table"
-                  :sort="t.table.sort.value"
-                  :columns="columnsOf(t)"
-                  :rows="t.table.visibleRows.value"
-                  :cell-text="cellText"
-                  :caption="t.title"
-                  @update:sort="(v: DataSort | null) => t.table.setSort(v)"
-                />
-                <UiPagination
-                  class="jv-no-print"
-                  :page="t.table.page.value"
-                  :page-size="t.table.pageSize.value"
-                  :total="t.table.total.value"
-                  :label="`${t.title} pages`"
-                  :max-page-size="100"
-                  @update:page="(v: number) => t.table.setPage(v)"
-                  @update:page-size="(v: number) => t.table.setPageSize(v)"
-                  @notice="page.notify"
-                />
-              </template>
+              <ReportList v-if="reports.userAllTime.data.value" :items="allTimeItems(reports.userAllTime.data.value)" />
+            </SocoSection>
+            <SocoSection
+              class="soco-dashboard__grow"
+              title="Users Report"
+              :loading="reports.user.isLoading.value"
+              :error="reports.user.error.value"
+              skeleton-height="80px"
+              @retry="reports.user.retry"
+            >
+              <ReportList v-if="reports.user.data.value" :items="userItems(reports.user.data.value)" />
             </SocoSection>
           </div>
-        </template>
+          <SocoSection
+            :loading="reports.user.isLoading.value"
+            :error="reports.user.error.value"
+            skeleton-height="360px"
+            @retry="reports.user.retry"
+          >
+            <UiChart
+              v-if="userChart"
+              :spec="userChart"
+              title="User Registered & Completed Beauty Profile"
+              :format="format"
+            />
+          </SocoSection>
+
+          <SocoSection
+            title="Newsfeed Report"
+            :loading="reports.newsfeed.isLoading.value"
+            :error="reports.newsfeed.error.value"
+            skeleton-height="320px"
+            @retry="reports.newsfeed.retry"
+          >
+            <ReportList v-if="reports.newsfeed.data.value" :items="newsfeedItems(reports.newsfeed.data.value)" />
+          </SocoSection>
+          <SocoSection
+            :loading="reports.newsfeed.isLoading.value"
+            :error="reports.newsfeed.error.value"
+            skeleton-height="360px"
+            @retry="reports.newsfeed.retry"
+          >
+            <UiChart v-if="newsfeedChart" :spec="newsfeedChart" title="NewsFeed" :format="format" />
+          </SocoSection>
+
+          <SocoSection
+            title="Review Report"
+            :loading="reports.review.isLoading.value"
+            :error="reports.review.error.value"
+            skeleton-height="200px"
+            @retry="reports.review.retry"
+          >
+            <ReportList v-if="reports.review.data.value" :items="reviewItems(reports.review.data.value)" />
+          </SocoSection>
+          <SocoSection
+            :loading="reports.review.isLoading.value"
+            :error="reports.review.error.value"
+            skeleton-height="360px"
+            @retry="reports.review.retry"
+          >
+            <UiChart v-if="reviewChart" :spec="reviewChart" title="General & Trusted Review" :format="format" />
+          </SocoSection>
+        </div>
+
+        <div class="soco-dashboard__tops">
+          <SocoSection
+            v-for="t in page.tops"
+            :key="t.key"
+            :title="t.title"
+            :loading="productLoading"
+            :error="productError"
+            skeleton-height="360px"
+            @retry="reports.product.retry"
+          >
+            <p v-if="t.table.total.value === 0" class="soco-dashboard__empty">No reviews in this period.</p>
+            <template v-else>
+              <UiDataTable
+                class="soco-dashboard__top-table"
+                :sort="t.table.sort.value"
+                :columns="columnsOf(t)"
+                :rows="t.table.visibleRows.value"
+                :cell-text="cellText"
+                :caption="t.title"
+                @update:sort="(v: DataSort | null) => t.table.setSort(v)"
+              />
+              <UiPagination
+                class="jv-no-print"
+                :page="t.table.page.value"
+                :page-size="t.table.pageSize.value"
+                :total="t.table.total.value"
+                :label="`${t.title} pages`"
+                :max-page-size="100"
+                @update:page="(v: number) => t.table.setPage(v)"
+                @update:page-size="(v: number) => t.table.setPageSize(v)"
+                @notice="page.notify"
+              />
+            </template>
+          </SocoSection>
+        </div>
       </div>
-    </UiCard>
+    </template>
   </div>
 </template>
 
 <style scoped lang="scss">
 @use '@/ui/tokens/breakpoints' as bp;
-
-.soco-dashboard__rule {
-  margin: var(--jv-space-4) 0;
-  border: 0;
-  border-top: 1px solid var(--jv-color-border);
-}
 
 .soco-dashboard__none,
 .soco-dashboard__empty {
@@ -299,72 +292,87 @@ const productError = computed(() => reports.product.error.value);
   color: var(--jv-color-text-muted);
 }
 
-.soco-dashboard__applied {
+// Filters card, then the report: the summary strip, the report cards and the Top tables, on the page's 16px rhythm.
+.soco-dashboard__report {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--jv-space-1) var(--jv-space-4);
-  margin: 0;
-  font-size: var(--jv-font-size-sm);
+  flex-direction: column;
+  gap: var(--jv-space-4);
+}
 
-  > div {
-    display: flex;
-    gap: var(--jv-space-1);
-  }
+.soco-dashboard__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jv-space-3);
 
-  dt {
-    color: var(--jv-color-text-muted);
-
-    &::after {
-      content: ':';
-    }
-  }
-
-  dd {
+  :deep(.ui-stale-notice) {
     margin: 0;
-    color: var(--jv-color-text-strong);
-    font-weight: var(--jv-font-weight-heading);
   }
 }
 
 .soco-dashboard__link {
-  margin: 0 0 var(--jv-space-3);
+  margin: 0;
   font-size: var(--jv-font-size-sm);
   overflow-wrap: anywhere;
 }
 
-.soco-dashboard__columns,
+.soco-dashboard__reports,
 .soco-dashboard__tops {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--jv-space-5) var(--jv-space-5);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--jv-space-4);
 }
 
-// Users, newsfeed and reviews side by side from desktop (each column keeps its list above its chart).
-.soco-dashboard__columns {
+// From desktop: three columns (users, newsfeed, reviews) filled top to bottom, totals on row one and charts on
+// row two, so each row's cards share a height and the three charts line up.
+@mixin report-columns {
+  grid-template-rows: auto auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+}
+
+.soco-dashboard__reports {
   @include bp.up(desktop) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    @include report-columns;
+  }
+}
+
+// Top Product (long names) takes the full width; Brand and Category (short names, same row count) pair below
+// it, so neither pair leaves one card twice the other's height.
+@mixin top-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  > :first-child {
+    grid-column: 1 / -1;
   }
 }
 
 .soco-dashboard__tops {
   @include bp.up(desktop) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    @include top-columns;
   }
 }
 
-.soco-dashboard__tops {
-  margin-top: var(--jv-space-6);
-}
-
-.soco-dashboard__column {
+// The users cell holds two cards (all-time and the period); the second grows so the pair matches its row.
+.soco-dashboard__stack {
   display: flex;
   flex-direction: column;
-  gap: var(--jv-space-5);
+  gap: var(--jv-space-4);
   min-width: 0;
 }
 
-.soco-dashboard__chart {
-  margin-top: var(--jv-space-4);
+.soco-dashboard__stack > :deep(.soco-section) {
+  height: auto;
+}
+
+.soco-dashboard__stack > .soco-dashboard__grow {
+  flex: 1 1 auto;
+}
+
+// A chart card has no heading of its own: the chart's caption heads it, in the card heading's style.
+.soco-dashboard__reports :deep(.ui-chart__title) {
+  color: var(--jv-color-text-strong);
+  font-size: var(--jv-font-size-base);
+  font-weight: var(--jv-font-weight-heading);
 }
 
 // Long product names wrap instead of widening the table (legacy: the name column takes what is left).
@@ -377,16 +385,25 @@ const productError = computed(() => reports.product.error.value);
   overflow-wrap: anywhere;
 }
 
+// The PDF is drawn at the screen's width: keep the desktop columns whatever the window.
+.jv-pdf .soco-dashboard__reports {
+  @include report-columns;
+}
+
+.jv-pdf .soco-dashboard__tops {
+  @include top-columns;
+}
+
 @media print {
-  .soco-dashboard__columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .soco-dashboard__reports {
+    @include report-columns;
   }
 
   .soco-dashboard__tops {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    @include top-columns;
   }
 
-  .soco-dashboard__columns > *,
+  .soco-dashboard__reports > *,
   .soco-dashboard__tops > * {
     break-inside: avoid;
   }

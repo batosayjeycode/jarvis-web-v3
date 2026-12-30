@@ -182,11 +182,13 @@ export const TOP_TABLES: readonly { key: TopKey; title: string; nameLabel: strin
   { key: 'category_by_total', title: 'Top Category By Review', nameLabel: 'Category' },
 ];
 
+// Rank and the two numbers get fixed widths (their headers' width), so the name takes the rest of the card
+// and long product names wrap less.
 export const topColumns = (nameLabel: string): DataColumn[] => [
-  { key: 'rank', label: 'Rank', align: 'end', sortable: true },
+  { key: 'rank', label: 'Rank', align: 'end', sortable: true, width: 76 },
   { key: 'name', label: nameLabel, sortable: true },
-  { key: 'total_review', label: 'Total Review', align: 'end', sortable: true },
-  { key: 'average_rating', label: 'Average Rating', align: 'end', sortable: true },
+  { key: 'total_review', label: 'Total Review', align: 'end', sortable: true, width: 128 },
+  { key: 'average_rating', label: 'Average Rating', align: 'end', sortable: true, width: 144 },
 ];
 
 /** Cell text: Total Review grouped, Average Rating with two decimals (legacy `number`). */
