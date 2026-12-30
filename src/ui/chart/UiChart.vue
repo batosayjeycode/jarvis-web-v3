@@ -133,7 +133,7 @@ const cellText = (row: { cells: Record<string, string> }, column: DataColumn): s
     <figcaption class="ui-chart__title">{{ title }}</figcaption>
     <UiButton
       v-if="!problem && !empty && !loading"
-      class="ui-chart__toggle"
+      class="ui-chart__toggle jv-no-print"
       size="sm"
       variant="ghost"
       :aria-expanded="showTable"

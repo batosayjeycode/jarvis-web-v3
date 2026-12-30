@@ -420,4 +420,23 @@ watch(
     padding: var(--jv-space-5);
   }
 }
+
+// Print the page alone: no sidebar, top bar or tray, and the content flows over as many sheets as it needs.
+@media print {
+  .jv-shell {
+    display: block;
+    height: auto;
+  }
+
+  .jv-shell__sidebar,
+  .jv-shell__header {
+    display: none;
+  }
+
+  .jv-shell__content {
+    padding: 0;
+    overflow: visible;
+    background: none;
+  }
+}
 </style>

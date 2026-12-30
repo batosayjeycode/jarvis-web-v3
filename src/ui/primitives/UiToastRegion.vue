@@ -9,7 +9,7 @@ const emit = defineEmits<{ dismiss: [id: number] }>();
 </script>
 
 <template>
-  <TransitionGroup tag="div" name="ui-toast" class="ui-toasts">
+  <TransitionGroup tag="div" name="ui-toast" class="ui-toasts jv-no-print">
     <div
       v-for="t in toasts"
       :key="t.id"

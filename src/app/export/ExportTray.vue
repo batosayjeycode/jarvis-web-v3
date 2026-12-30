@@ -18,7 +18,7 @@ const status = (job: ExportJob): string =>
 </script>
 
 <template>
-  <section v-if="exports.jobs.length" class="export-tray" aria-label="Exports">
+  <section v-if="exports.jobs.length" class="export-tray jv-no-print" aria-label="Exports">
     <ul class="export-tray__list" aria-live="polite">
       <li v-for="job in exports.jobs" :key="job.id" class="export-tray__item" :class="`is-${job.status}`">
         <span class="export-tray__icon" aria-hidden="true">

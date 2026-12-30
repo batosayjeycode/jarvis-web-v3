@@ -125,6 +125,22 @@ body {
   white-space: nowrap;
 }
 
+// Printing (a page's "PDF" button opens the print dialog): `jv-no-print` leaves screen-only controls out of the
+// page, `jv-print-only` shows what only the paper needs. The shell hides its own sidebar and top bar.
+.jv-print-only {
+  display: none;
+}
+
+@media print {
+  .jv-no-print {
+    display: none !important;
+  }
+
+  .jv-print-only {
+    display: block;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
