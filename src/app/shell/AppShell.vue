@@ -401,6 +401,9 @@ watch(
 }
 
 .jv-shell__content {
+  // The positioning container for absolute content (screen-reader-only labels in tables and pagination): without
+  // it they are placed against the page, which then scrolls past the one-screen shell and leaves empty space below.
+  position: relative;
   flex: 1;
   min-height: 0;
   padding: var(--jv-space-4);
