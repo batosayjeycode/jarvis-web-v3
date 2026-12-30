@@ -126,3 +126,15 @@ describe('UiDataTable row details', () => {
     expect(wrapper.find('.ui-table__detail td').attributes('colspan')).toBe(String(columns.length));
   });
 });
+
+describe('UiDataTable sticky header', () => {
+  it('only a table that asks for it scrolls in its own box with the header pinned', () => {
+    const plain = mount(UiDataTable, { props: { columns, rows, caption: 'Footfall' } });
+    expect(plain.classes()).not.toContain('ui-table--sticky-head');
+    const sticky = mount(UiDataTable, { props: { columns, rows, caption: 'Footfall', stickyHeader: true } });
+    expect(sticky.classes()).toContain('ui-table--sticky-head');
+    // The header stays in the table's one scroll region, so the columns still line up with the body.
+    expect(sticky.findAll('[role="region"]')).toHaveLength(1);
+    expect(sticky.find('[role="region"] table thead').exists()).toBe(true);
+  });
+});

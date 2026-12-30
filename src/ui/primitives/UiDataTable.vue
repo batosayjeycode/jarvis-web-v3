@@ -32,8 +32,13 @@ const props = withDefaults(
     hasDetail?: (row: R) => boolean;
     /** With a `detail` slot: the toggle's accessible name for a row (default "Details"). */
     detailLabel?: (row: R) => string;
+    /**
+     * Long tables: the table scrolls inside a box no taller than the window (`--ui-table-max-height` to change)
+     * and the header row stays at its top.
+     */
+    stickyHeader?: boolean;
   }>(),
-  { footRows: () => [], headerGroups: () => [], loading: false, skeletonRows: 5 },
+  { footRows: () => [], headerGroups: () => [], loading: false, skeletonRows: 5, stickyHeader: false },
 );
 const slots = defineSlots<{
   cell?: (props: { row: R; column: DataColumn; text: string; foot: boolean }) => unknown;
@@ -120,7 +125,7 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
 </script>
 
 <template>
-  <div class="ui-table" :class="{ 'ui-table--busy': loading }">
+  <div class="ui-table" :class="{ 'ui-table--busy': loading, 'ui-table--sticky-head': stickyHeader }">
     <div v-if="loading" class="ui-table__busy" aria-hidden="true"></div>
     <div v-if="showEmpty && $slots.empty" class="ui-table__empty"><slot name="empty" /></div>
     <div v-else ref="scroller" class="ui-table__scroll" role="region" :aria-label="caption" tabindex="0">
@@ -339,8 +344,25 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
 }
 
 .ui-table__scroll {
+  // The containing block of anything absolutely positioned in a cell (e.g. visually hidden text): otherwise it
+  // escapes the scroll box's clipping and stretches the page to the table's full height.
+  position: relative;
   overflow: auto;
   max-width: 100%;
+}
+
+// Sticky header: the box scrolls both ways, at most the window's height less the top bar and some room for the
+// page around it, so the whole box (and its sideways scrollbar) fits on screen. The header is pinned to its top;
+// sticky columns in it stay pinned to the left too. z-index 2 keeps it over the body's sticky cells (1) and
+// under the loading bar (3).
+.ui-table--sticky-head .ui-table__scroll {
+  max-height: var(--ui-table-max-height, max(320px, calc(100dvh - 180px)));
+}
+
+.ui-table--sticky-head .ui-table__table thead {
+  position: sticky;
+  z-index: 2;
+  top: 0;
 }
 
 .ui-table__table {

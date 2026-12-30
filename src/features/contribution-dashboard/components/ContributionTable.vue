@@ -60,6 +60,7 @@ const cellClass = (row: ContributionRow, column: DataColumn): string | undefined
       :loading="loading"
       :cell-text="cellText"
       :cell-class="cellClass"
+      sticky-header
     >
       <template #cell="{ row, column, text }">
         {{ text }}
