@@ -3,7 +3,8 @@
 Legacy: `frontend/src/view/b2c-sociolla/sales-new.vue` at `/b2c-sociolla/sales-new` (route `B2CSociollaSalesNew`),
 one tab per `section`. API (jarvis-api): `routes/v2/sales-operation-dashboard.js` and the shared option routes
 (`/v2/platforms`, `/v2/store/list`, `/v2/b2c/order-types`, `/v2/group-platform`, `/v2/search?search_type=sod`),
-`routes/v2/order-value-distributions.js` and `routes/v2/order-value-distribution-config.js`.
+`routes/v2/order-value-distributions.js`, `routes/v2/order-value-distribution-config.js` and `routes/v2/sales.js`
+(`/v2/sales/top`).
 
 ## Status
 
@@ -25,9 +26,16 @@ Slice 2, done:
 - **Net Revenue Growth and Achievement** from the Sales Summary rows, with a Net Revenue / Growth & Ach. (%)
   switch.
 
-Next slices:
+Slice 3, done:
 
-3. Sales Contribution cards and Top Sales;
+- **Sales Contribution** cards: Split Element (order count, qty, NMV, net revenue, net revenue by brand type, OCR,
+  and order count by customer age, gender, province, city, weekday vs weekend, hour, payment method), Split By,
+  Pie or Bars, Duplicate and Remove; the cards are kept in the URL with legacy's key;
+- **Top Sales**: Rank By (Brand, Default Product Category, Product Variant), Filter Option over the loaded rows,
+  local paging and sorting, a Subtotal per page and the Grand Total.
+
+Next slice:
+
 4. Footfall, NPS, Customer Satisfaction, widget toggles, and the exports (PDF, Sales Summary Excel, Top Sales).
 
 Tests: `tests/features/b2c-sales/` (model, and the page through the real app).
@@ -47,6 +55,12 @@ Open: the deviations below need product-owner approval; not yet checked against 
   at 25 periods. Growth is jarvis-api's: 0 when MP or CP is 0. After each search they split by Store for an offline
   business unit, else by Platform; OVD splits by Main Period.
 - A matrix change reloads the ranges and Order Value Distribution.
+- Sales Contribution: cards showing /sales-contributions elements share one request per Search; each
+  visual-insight element is asked for when a card first shows it. A Search splits the cards by Store (offline
+  unit) or Platform unless the link set them. Card state goes to `arr_duplicate_sales_contribution`.
+- Top Sales: each Rank By loads its rows once per Search; Filter Option searches the loaded rows (3 characters, 10
+  matches per group) and keeps rows matching every chosen group (any value within a group). Subtotal growth comes
+  from the page sums; its shares are of the grand total.
 - Grand Total comes from jarvis-api; Subtotal and grouped rows use legacy's formulas (growth, achievement, AUT,
   ASP, AOV, AUR, OCR, customer shares, NPS, response rate).
 
@@ -69,5 +83,12 @@ Open: the deviations below need product-owner approval; not yet checked against 
 - **Wide charts** scroll sideways instead of loading more bars on scroll.
 - **OVD matrix**: Add and Edit use one form above the list; Delete asks in a dialog; the list shows every range,
   lowest first, and points out overlapping ranges (orders counted twice) and gaps (orders not counted).
+- **Sales Contribution pies** show the largest 7 slices and add the rest up in "Other" (legacy drew every slice;
+  bars still show every point). Values on screen: age bands (e.g. 21–25), hours as `HH:00`, capitalised
+  gender and week type. **24 Hours Distribution** works (legacy read a column jarvis-api does not send).
+- **Remove** works on a duplicated card (legacy showed it disabled); the last card stays.
+- **A card's Split By** falls back to Main Period when the element has no rows for it.
+- **Top Sales**: the Freeze toggle is replaced by pinned label columns (only the first on phones); the "always
+  net" note is shown under the title instead of in a tooltip; a product variant shows its code above its name.
 - **NRGA** follows the searched rows, not the Sales Summary Group By (legacy relabelled the bars with the group
   values without adding them up).

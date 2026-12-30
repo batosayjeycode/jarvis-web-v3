@@ -54,9 +54,16 @@ const PAGE = { path: '/b2c-sociolla/sales-new', section: 'sales-operation-dashbo
 
 /** One submitted search. */
 export interface AppliedSod {
+  /** Counts Searches: widgets that load on demand key their data by it, so every Search asks the server again. */
+  id: number;
   filters: SodFilters;
   params: SodParams;
 }
+
+/** URL keys of widget state, not filters: a Search keeps them and the form ignores them. */
+const WIDGET_KEYS = ['arr_duplicate_sales_contribution', 'groups', 'arr_active_toggle'];
+const filterPart = (query: LocationQuery): LocationQuery =>
+  Object.fromEntries(Object.entries(query).filter(([k]) => !WIDGET_KEYS.includes(k)));
 
 export interface SalesOperation {
   canExport: ComputedRef<boolean>;
@@ -128,13 +135,16 @@ export function useSalesOperation(): SalesOperation {
   const fromUrl = (query: LocationQuery): SodFilters => filtersFromQuery(query, defaults(), internalBrandOnly.value);
 
   const filters = ref<SodFilters>(fromUrl(route.query));
+  // Only the filter keys refill the form: a widget writing its own state to the URL keeps unsearched edits.
   watch(
-    () => [route.query, country.value] as const,
-    ([query]) => {
+    () => [JSON.stringify(filterPart(route.query)), country.value] as const,
+    () => {
+      const query = filterPart(route.query);
       if (sameQuery(urlForm(filters.value), query)) return; // our own Search wrote it
       filters.value = fromUrl(query);
     },
   );
+  let searchCount = 0;
 
   const http = () => session.http();
   const summary = useSearchQuery<AppliedSod, SummaryResponse>({
@@ -220,8 +230,9 @@ export function useSalesOperation(): SalesOperation {
   async function submit(): Promise<void> {
     if (searching.value) return;
     const f = filters.value;
-    const next: AppliedSod = { filters: f, params: requestParams(f) };
-    const query = urlForm(f);
+    const next: AppliedSod = { id: ++searchCount, filters: f, params: requestParams(f) };
+    const kept = Object.fromEntries(Object.entries(route.query).filter(([k]) => WIDGET_KEYS.includes(k)));
+    const query = { ...urlForm(f), ...kept };
     if (!sameQuery(query, route.query)) await router.replace({ path: route.path, query });
     appliedRef.value = next;
     if (!canSeeSales(f.valueType)) summary.clear();

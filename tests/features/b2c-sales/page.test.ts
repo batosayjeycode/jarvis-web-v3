@@ -3,6 +3,7 @@ import { enableAutoUnmount, flushPromises } from '@vue/test-utils';
 import { defineComponent, h } from 'vue';
 import type { InternalAxiosRequestConfig } from 'axios';
 import { start } from '../../helpers/app-harness';
+import { must } from '../../helpers/must';
 import { sessionNamed } from '../../fixtures/sessions';
 
 // jsdom cannot draw ECharts: a stand-in shows the categories and series it got (UiChart's own tests cover it).
@@ -28,6 +29,9 @@ const SUMMARY = '/v2/sales-operation-dashboard/platform';
 const PERIOD = '/v2/sales-operation-dashboard/period';
 const OVD = '/v2/order-value-distributions';
 const MATRIX = '/v2/order-value-distribution-config';
+const CONTRIB = '/v2/sales-operation-dashboard/sales-contributions';
+const INSIGHT = '/v2/sales-operation-dashboard/visual-insights';
+const TOP = '/v2/sales/top';
 const FULL = {
   'b2c-sociolla.sales-operation-dashboard': { read: '1', 'export-data': '1' },
   'b2c-sociolla.data-visibility': { 'read-sales-gross': '1' },
@@ -94,6 +98,24 @@ async function open(path: string, perms: Record<string, Record<string, string>> 
           data: { data: [{ id: 1, range_type: '0 - 100K', from_value: '0', to_value: '100000' }] },
         };
       if (c.url === MATRIX && c.method === 'post') return { success: true, data: {} };
+      if (c.url === CONTRIB)
+        return {
+          success: true,
+          data: { mp: [{ period: '2026-12', order: '10' }], platform: [{ order_source: 'shopee', order: '7' }] },
+        };
+      if (c.url === INSIGHT)
+        return { success: true, data: { mp: [{ period: '2026-12', gender: 'female', order: '6' }] } };
+      if (c.url === TOP)
+        return {
+          success: true,
+          data: {
+            recordsTotal: 1,
+            data: [
+              { brand_name: 'Wardah', brand_type: 'Internal Brand', default_category: 'Serum', qty: '5', qty_cp: '4' },
+            ],
+            data_footer: { grand_total: { qty: '50', qty_cp: '40' } },
+          },
+        };
       if (c.url === SUMMARY)
         return {
           success: true,
@@ -146,9 +168,10 @@ describe('B2C Sociolla › Sales', () => {
     const text = app.wrapper.text();
     expect(text).toContain('Filters used');
     expect(text).toContain('Main Period (MP): 01/Dec/2026');
-    const body = app.wrapper.findAll('.ui-table tbody tr');
+    const summary = must(app.wrapper.findAll('.ui-table')[0]); // Sales Summary comes first
+    const body = summary.findAll('tbody tr');
     expect(body).toHaveLength(10); // page 1 of 12 rows
-    const foot = app.wrapper.findAll('.ui-table tfoot tr').map((r) => r.text());
+    const foot = summary.findAll('tfoot tr').map((r) => r.text());
     expect(foot[0]).toContain('Subtotal');
     expect(foot[1]).toContain('Grand Total');
     expect(foot[1]).toContain('9.999'); // the jarvis-api total, Indonesian formatting
@@ -253,5 +276,71 @@ describe('B2C Sociolla › Sales', () => {
     });
     expect(app.requests.filter((r) => r.url === MATRIX && r.method === 'get').length).toBe(listBefore + 1);
     expect(app.requests.filter((r) => r.url === OVD).length).toBe(ovdBefore + 1);
+  });
+
+  it('loads Sales Contribution and Top Sales after Search, and the rest on demand', async () => {
+    const app = await open(PATH);
+    expect(app.requests.some((r) => r.url === CONTRIB || r.url === TOP)).toBe(false);
+    await app.wrapper.find('form.sod-filters').trigger('submit');
+    await flushPromises();
+    await flushPromises();
+    expect(app.requests.filter((r) => r.url === CONTRIB)).toHaveLength(1);
+    expect(app.requests.find((r) => r.url === TOP)?.params).toMatchObject({ group_by: 'brand', is_no_limit: true });
+    expect(app.requests.some((r) => r.url === INSIGHT)).toBe(false);
+    expect(app.wrapper.text()).toContain('Wardah');
+
+    // Duplicate writes both cards to the URL with legacy's key.
+    const duplicate = app.wrapper.findAll('button').find((b) => b.text() === 'Duplicate');
+    await duplicate?.trigger('click');
+    await flushPromises();
+    const cards = JSON.parse(
+      String(app.router.currentRoute.value.query['arr_duplicate_sales_contribution']),
+    ) as unknown[];
+    expect(cards).toHaveLength(2);
+    expect(app.wrapper.text()).toContain('Sales Contribution 2');
+    expect(app.requests.filter((r) => r.url === CONTRIB)).toHaveLength(1); // shared, not asked again
+
+    // The same Search again asks the server again (each Search has its own cache key).
+    await app.wrapper.find('form.sod-filters').trigger('submit');
+    await flushPromises();
+    await flushPromises();
+    expect(app.requests.filter((r) => r.url === TOP)).toHaveLength(2);
+    expect(app.requests.filter((r) => r.url === CONTRIB)).toHaveLength(2);
+  });
+
+  it('keeps unsearched form edits when a card writes its state to the URL', async () => {
+    const app = await open(PATH);
+    await app.wrapper.find('form.sod-filters').trigger('submit');
+    await flushPromises();
+    const before = app.router.currentRoute.value.query['value_type'];
+    await app.router.replace({
+      query: {
+        ...app.router.currentRoute.value.query,
+        arr_duplicate_sales_contribution:
+          '[{"split_element_sales_contribution":"order_customer_gender","split_by_sales_contribution":"main_period","is_pie":true}]',
+      },
+    });
+    await flushPromises();
+    await flushPromises();
+    expect(app.router.currentRoute.value.query['value_type']).toBe(before);
+    // A link's card state is read again only on a new page; this card keeps its element.
+    expect(app.requests.some((r) => r.url === INSIGHT)).toBe(false);
+  });
+
+  it('asks for a visual insight when a card first shows it', async () => {
+    const app = await open(
+      `${PATH}?section=sales-operation-dashboard&arr_duplicate_sales_contribution=${encodeURIComponent('[{"split_element_sales_contribution":"order_customer_gender","split_by_sales_contribution":"main_period","is_pie":false}]')}`,
+    );
+    expect(app.requests.some((r) => r.url === INSIGHT)).toBe(false);
+    await app.wrapper.find('form.sod-filters').trigger('submit');
+    await flushPromises();
+    await flushPromises();
+    expect(app.requests.find((r) => r.url === INSIGHT)?.params).toMatchObject({ split_element: 'gender' });
+    expect(app.requests.some((r) => r.url === CONTRIB)).toBe(false); // no card shows it
+    // The Search kept the card state in the URL.
+    expect(app.router.currentRoute.value.query['arr_duplicate_sales_contribution']).toContain('order_customer_gender');
+    expect(app.wrapper.findAll('.chart-stub').map((c) => c.text())).toContain(
+      JSON.stringify({ x: ['Female (Dec 2026)'], series: ['Total Order Count (Customer Gender)'] }),
+    );
   });
 });

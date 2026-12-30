@@ -292,3 +292,92 @@ export async function deleteOvdRange(http: HttpClient, id: string): Promise<void
   });
   ok(response.data, 'Delete');
 }
+
+// ---- Sales Contribution and Top Sales -----------------------------------------------------------------
+
+const splitRowsSchema = z.object({
+  mp: z.array(record).catch([]),
+  platform: z.array(record).catch([]),
+  store: z.array(record).catch([]),
+  currency_meta: currencyMeta,
+});
+
+/** Rows per split (Main Period rows carry `period`), as /sales-contributions and /visual-insights return them. */
+export interface SplitRows {
+  mp: Record<string, unknown>[];
+  platform: Record<string, unknown>[];
+  store: Record<string, unknown>[];
+  meta: CurrencyMeta | null;
+}
+
+async function splitRows(
+  http: HttpClient,
+  url: string,
+  params: Record<string, unknown>,
+  signal?: AbortSignal,
+): Promise<SplitRows> {
+  const response = await http.get<{ data?: unknown }>(url, { params, ...(signal ? { signal } : {}) });
+  const data = response.data.data;
+  rejectQueryPreview(data);
+  const parsed = splitRowsSchema.parse(data ?? {});
+  return {
+    mp: parsed.mp,
+    platform: parsed.platform,
+    store: parsed.store,
+    meta: (parsed.currency_meta ?? null) as CurrencyMeta | null,
+  };
+}
+
+/** GET /v2/sales-operation-dashboard/sales-contributions: order, qty, NMV, net revenue (by brand type), OCR. */
+export const fetchContributions = (http: HttpClient, params: SodParams, signal?: AbortSignal): Promise<SplitRows> =>
+  splitRows(
+    http,
+    '/v2/sales-operation-dashboard/sales-contributions',
+    { ...params, report_type: 'sales_contribution' },
+    signal,
+  );
+
+/** GET /v2/sales-operation-dashboard/visual-insights: orders by one customer or order attribute (`split_element`). */
+export const fetchVisualInsight = (
+  http: HttpClient,
+  params: SodParams,
+  splitElement: string,
+  signal?: AbortSignal,
+): Promise<SplitRows> =>
+  splitRows(
+    http,
+    '/v2/sales-operation-dashboard/visual-insights',
+    { ...params, report_type: 'sales_contribution', split_element: splitElement, skip: 0, limit: 10 },
+    signal,
+  );
+
+export type RankBy = 'brand' | 'category' | 'product';
+
+export interface TopSalesResponse {
+  rows: Record<string, unknown>[];
+  grandTotal: Record<string, unknown> | null;
+  meta: CurrencyMeta | null;
+}
+
+/** GET /v2/sales/top (`report_type=top_sales`): every row for one Rank By, and the grand total. */
+export async function fetchTopSales(
+  http: HttpClient,
+  params: SodParams,
+  rankBy: RankBy,
+  signal?: AbortSignal,
+): Promise<TopSalesResponse> {
+  const response = await http.get<{ data?: unknown }>('/v2/sales/top', {
+    params: { ...params, report_type: 'top_sales', group_by: rankBy, is_no_limit: true, skip: 0, limit: 10 },
+    ...(signal ? { signal } : {}),
+  });
+  // Streamed by jarvis-api: the body is the payload itself or wrapped in `data`.
+  const body = response.data as Record<string, unknown>;
+  const data = 'recordsTotal' in body || Array.isArray(body['data']) ? body : body['data'];
+  rejectQueryPreview(data);
+  const parsed = summarySchema.parse(data ?? {});
+  return {
+    rows: parsed.data,
+    grandTotal: parsed.data_footer?.grand_total ?? null,
+    meta: (parsed.currency_meta ?? null) as CurrencyMeta | null,
+  };
+}

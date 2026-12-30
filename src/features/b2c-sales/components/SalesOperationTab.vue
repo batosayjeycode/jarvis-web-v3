@@ -1,17 +1,22 @@
 <script setup lang="ts">
 // Sales Operation Dashboard tab (legacy sales-new.vue, `section=sales-operation-dashboard`): the filters, then
 // after Search the filters used and the widgets. Nothing loads before Search, also from a link (legacy).
-// Built so far: Sales Summary, the period charts, OVD and NRGA. The rest come in later slices (see ../README.md).
+// Built so far: Sales Summary, the period charts, OVD, NRGA, Sales Contribution and Top Sales. The rest come in
+// a later slice (see ../README.md).
 import { UiEmptyState, UiResultBar, UiStaleNotice, UiTag } from '@/ui/primitives';
+import { useSalesContribution } from '../composables/useSalesContribution';
 import { useSalesOperation } from '../composables/useSalesOperation';
 import { PERIOD_CHARTS } from '../model/period';
+import ContributionCard from './ContributionCard.vue';
 import NrgaCard from './NrgaCard.vue';
 import OvdCard from './OvdCard.vue';
 import PeriodChartCard from './PeriodChartCard.vue';
 import SalesSummaryCard from './SalesSummaryCard.vue';
+import TopSalesCard from './TopSalesCard.vue';
 import SodFiltersForm from './SodFiltersForm.vue';
 
 const page = useSalesOperation();
+const contribution = useSalesContribution(page);
 // Legacy order: the four period charts, OVD, then AUR.
 const beforeOvd = PERIOD_CHARTS.filter((c) => c.metric !== 'aur');
 const afterOvd = PERIOD_CHARTS.filter((c) => c.metric === 'aur');
@@ -45,6 +50,16 @@ const afterOvd = PERIOD_CHARTS.filter((c) => c.metric === 'aur');
         <PeriodChartCard v-for="c in afterOvd" :key="c.metric" :page="page" :info="c" />
       </div>
       <NrgaCard :page="page" />
+      <div class="sod__grid">
+        <ContributionCard
+          v-for="(_, i) in contribution.cards.value"
+          :key="i"
+          :page="page"
+          :contribution="contribution"
+          :index="i"
+        />
+      </div>
+      <TopSalesCard :page="page" />
     </template>
   </div>
 </template>
