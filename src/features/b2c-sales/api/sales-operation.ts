@@ -134,3 +134,161 @@ export async function searchFilterOptions(
       : [],
   );
 }
+
+// ---- period charts and Order Value Distribution ----------------------------------------------------------
+
+export const PERIOD_METRICS = ['order', 'nmv', 'aut', 'aov', 'aur'] as const;
+export type PeriodMetric = (typeof PERIOD_METRICS)[number];
+
+const periodSchema = z.object({
+  mp: z.array(record).catch([]),
+  platform: z.array(record).catch([]),
+  store: z.array(record).catch([]),
+  currency_meta: currencyMeta,
+});
+
+/** Pivoted rows per split: keys `<metric>_mp_<period>`, `<metric>_cp_<period>`, `<metric>_growth_<MP period>`. */
+export interface PeriodResponse {
+  mp: Record<string, unknown>[];
+  platform: Record<string, unknown>[];
+  store: Record<string, unknown>[];
+  meta: CurrencyMeta | null;
+}
+
+/** GET /v2/sales-operation-dashboard/period: one request feeds the five period charts (legacy `report_type=period`). */
+export async function fetchPeriod(http: HttpClient, params: SodParams, signal?: AbortSignal): Promise<PeriodResponse> {
+  const response = await http.get<{ data?: unknown }>('/v2/sales-operation-dashboard/period', {
+    params: { ...params, report_type: 'period', report_types: [...PERIOD_METRICS], skip: 0, limit: 10 },
+    ...(signal ? { signal } : {}),
+  });
+  const data = response.data.data;
+  rejectQueryPreview(data);
+  const parsed = periodSchema.parse(data ?? {});
+  return {
+    mp: parsed.mp,
+    platform: parsed.platform,
+    store: parsed.store,
+    meta: (parsed.currency_meta ?? null) as CurrencyMeta | null,
+  };
+}
+
+const ovdRow = z.object({
+  order_date: z.string().nullish(),
+  order_source: z.string().nullish(),
+  store_alias: z.string().nullish(),
+  range: z.string().nullish(),
+  order_count: z.union([z.string(), z.number()]).nullish(),
+});
+export interface OvdRow {
+  /** The period, platform or store the row counts. */
+  entity: string;
+  range: string;
+  orders: number;
+}
+export interface OvdResponse {
+  mp: OvdRow[];
+  platform: OvdRow[];
+  store: OvdRow[];
+}
+
+const ovdRows = (value: unknown, entity: (r: z.infer<typeof ovdRow>) => string | null | undefined): OvdRow[] =>
+  listOf(ovdRow, value).map((r) => ({
+    entity: entity(r) ?? '-',
+    range: r.range ?? 'Other range',
+    orders: Number(r.order_count ?? 0) || 0,
+  }));
+
+/** GET /v2/order-value-distributions (`report_type=aov_distribution`): orders per value range. */
+export async function fetchOvd(http: HttpClient, params: SodParams, signal?: AbortSignal): Promise<OvdResponse> {
+  const response = await http.get<{ data?: unknown }>('/v2/order-value-distributions', {
+    params: { ...params, report_type: 'aov_distribution' },
+    ...(signal ? { signal } : {}),
+  });
+  const data = response.data.data;
+  rejectQueryPreview(data);
+  const d = (typeof data === 'object' && data !== null ? data : {}) as Record<string, unknown>;
+  return {
+    mp: ovdRows(d['mp'], (r) => r.order_date),
+    platform: ovdRows(d['platform'], (r) => r.order_source),
+    store: ovdRows(d['store'], (r) => r.store_alias),
+  };
+}
+
+// ---- Order Value Distribution matrix (routes/v2/order-value-distribution-config.js) ---------------------
+
+export const OVD_MATRIX_KEY = 'b2c-sociolla.sales-operation-dashboard-ovd-matrix';
+const OVD_CONFIG = '/v2/order-value-distribution-config';
+const OVD_CHUNK = 100;
+const OVD_MAX_CHUNKS = 10;
+
+export interface OvdRange {
+  id: string;
+  label: string;
+  from: number;
+  to: number;
+}
+export interface OvdRangeInput {
+  label: string;
+  from: number;
+  to: number;
+}
+
+const rangeSchema = z.object({
+  id: z.union([z.number(), z.string()]),
+  range_type: z.string().nullish(),
+  from_value: z.union([z.number(), z.string()]).nullish(),
+  to_value: z.union([z.number(), z.string()]).nullish(),
+});
+
+/** Every range of the active country (the list is small; loaded in chunks of 100), lowest From Value first. */
+export async function fetchOvdRanges(http: HttpClient, signal?: AbortSignal): Promise<OvdRange[]> {
+  const out: OvdRange[] = [];
+  for (let n = 0; n < OVD_MAX_CHUNKS; n += 1) {
+    const response = await http.get<{ data?: unknown }>(OVD_CONFIG, {
+      params: { skip: n * OVD_CHUNK, limit: OVD_CHUNK, order_by: 'from_value', order_by_type: 'asc' },
+      ...(signal ? { signal } : {}),
+    });
+    const body = response.data.data as { data?: unknown } | unknown[] | undefined;
+    const list = Array.isArray(body) ? body : (body as { data?: unknown } | undefined)?.data;
+    const rows = listOf(rangeSchema, list);
+    out.push(
+      ...rows.map((r) => ({
+        id: String(r.id),
+        label: r.range_type ?? '',
+        from: Number(r.from_value ?? 0) || 0,
+        to: Number(r.to_value ?? 0) || 0,
+      })),
+    );
+    if (!Array.isArray(list) || list.length < OVD_CHUNK) break;
+  }
+  return out.sort((a, b) => a.from - b.from || a.to - b.to);
+}
+
+const body = (r: OvdRangeInput) => ({ range_type: r.label, from_value: r.from, to_value: r.to });
+const ok = (data: { success?: unknown }, what: string): void => {
+  if (data.success !== true) throw new Error(`${what} failed`);
+};
+
+export async function createOvdRange(http: HttpClient, range: OvdRangeInput): Promise<void> {
+  const response = await http.post<{ success?: unknown }>(OVD_CONFIG, body(range), {
+    silent: true,
+    skipCancellation: true,
+  });
+  ok(response.data, 'Save');
+}
+
+export async function updateOvdRange(http: HttpClient, id: string, range: OvdRangeInput): Promise<void> {
+  const response = await http.put<{ success?: unknown }>(`${OVD_CONFIG}/${encodeURIComponent(id)}`, body(range), {
+    silent: true,
+    skipCancellation: true,
+  });
+  ok(response.data, 'Update');
+}
+
+export async function deleteOvdRange(http: HttpClient, id: string): Promise<void> {
+  const response = await http.delete<{ success?: unknown }>(`${OVD_CONFIG}/${encodeURIComponent(id)}`, {
+    silent: true,
+    skipCancellation: true,
+  });
+  ok(response.data, 'Delete');
+}

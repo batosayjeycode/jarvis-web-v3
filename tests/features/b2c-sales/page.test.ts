@@ -1,14 +1,33 @@
 // B2C Sociolla › Sales through the real app: route, guard, session, HTTP and query cache.
 import { enableAutoUnmount, flushPromises } from '@vue/test-utils';
+import { defineComponent, h } from 'vue';
 import type { InternalAxiosRequestConfig } from 'axios';
 import { start } from '../../helpers/app-harness';
 import { sessionNamed } from '../../fixtures/sessions';
+
+// jsdom cannot draw ECharts: a stand-in shows the categories and series it got (UiChart's own tests cover it).
+vi.mock('@/ui/chart/echarts', () => ({
+  default: defineComponent({
+    props: { option: { type: Object, required: true } },
+    setup: (props) => () => {
+      const o = props.option as { series: { name: string; data: unknown[] }[]; xAxis?: { data?: string[] } };
+      return h(
+        'div',
+        { class: 'chart-stub' },
+        JSON.stringify({ x: o.xAxis?.data, series: o.series.map((s) => s.name) }),
+      );
+    },
+  }),
+}));
 
 enableAutoUnmount(afterEach);
 
 const NOW = new Date('2026-12-31T03:00:00Z'); // 10:00 in Jakarta
 const PATH = '/b2c-sociolla/sales-new';
 const SUMMARY = '/v2/sales-operation-dashboard/platform';
+const PERIOD = '/v2/sales-operation-dashboard/period';
+const OVD = '/v2/order-value-distributions';
+const MATRIX = '/v2/order-value-distribution-config';
 const FULL = {
   'b2c-sociolla.sales-operation-dashboard': { read: '1', 'export-data': '1' },
   'b2c-sociolla.data-visibility': { 'read-sales-gross': '1' },
@@ -50,7 +69,7 @@ const SOURCES = [
   'gojek',
 ];
 
-async function open(path: string, perms = FULL) {
+async function open(path: string, perms: Record<string, Record<string, string>> = FULL) {
   vi.useFakeTimers({ now: NOW, toFake: ['Date'] });
   const app = await start(path, {
     storedUser: { id: 1, token: 't' },
@@ -58,6 +77,23 @@ async function open(path: string, perms = FULL) {
     respond: (c: InternalAxiosRequestConfig) => {
       if (c.url === '/v2/check-permission') return { success: true };
       if (c.url === '/v2/platforms') return { success: true, data: SOURCES.map((p) => ({ id: p, order_platform: p })) };
+      if (c.url === PERIOD)
+        return {
+          success: true,
+          data: {
+            mp: [{ order_mp_202612: '100', order_cp_202611: '80', order_growth_202612: '25.00' }],
+            platform: [{ order_source: 'shopee', order_mp_202612: '40', order_cp_202611: '50' }],
+            store: [],
+          },
+        };
+      if (c.url === OVD)
+        return { success: true, data: { mp: [{ order_date: '2026-12', range: '0 - 100K', order_count: '9' }] } };
+      if (c.url === MATRIX && c.method === 'get')
+        return {
+          success: true,
+          data: { data: [{ id: 1, range_type: '0 - 100K', from_value: '0', to_value: '100000' }] },
+        };
+      if (c.url === MATRIX && c.method === 'post') return { success: true, data: {} };
       if (c.url === SUMMARY)
         return {
           success: true,
@@ -142,5 +178,80 @@ describe('B2C Sociolla › Sales', () => {
     await flushPromises();
     expect(app.router.currentRoute.value.query).toEqual({ country_code: 'id', section: 'sales-operation-dashboard' });
     expect(app.wrapper.text()).toContain('Choose your filters, then press Search');
+  });
+
+  it('loads the period charts and Order Value Distribution with the same Search', async () => {
+    const app = await open(PATH);
+    await app.wrapper.find('form.sod-filters').trigger('submit');
+    await flushPromises();
+    await flushPromises();
+    const period = app.requests.find((r) => r.url === PERIOD);
+    expect(period?.params).toMatchObject({
+      report_type: 'period',
+      report_types: ['order', 'nmv', 'aut', 'aov', 'aur'],
+      period_type: 'monthly',
+      start_date: '2026-12-01',
+    });
+    expect(app.requests.find((r) => r.url === OVD)?.params).toMatchObject({ report_type: 'aov_distribution' });
+    const charts = app.wrapper.findAll('.chart-stub').map((c) => c.text());
+    // Order Count defaults to Platform (an online search); OVD to Main Period.
+    expect(charts).toContain(
+      JSON.stringify({
+        x: ['shopee (Dec 2026)'],
+        series: ['Order Count (MP) 01/Dec/2026 – 31/Dec/2026', 'Order Count (CP) 01/Nov/2026 – 30/Nov/2026'],
+      }),
+    );
+    expect(charts).toContain(JSON.stringify({ x: ['Dec 2026'], series: ['0 - 100K'] }));
+    expect(app.wrapper.text()).toContain('Net Revenue Growth and Achievement');
+  });
+
+  it('adds an OVD range, then loads the ranges and the chart again', async () => {
+    const app = await open(PATH, {
+      ...FULL,
+      'b2c-sociolla.sales-operation-dashboard-ovd-matrix': { read: '1', write: '1' },
+    });
+    await app.wrapper.find('form.sod-filters').trigger('submit');
+    await flushPromises();
+    const cog = app.wrapper.find('button[aria-label="Order Value Distribution Matrix"]');
+    await cog.trigger('click');
+    await flushPromises();
+    const dialog = () => document.body.querySelector('[role="dialog"]') as HTMLElement;
+    expect(dialog().textContent).toContain('0 - 100K');
+    expect(dialog().textContent).not.toContain('Delete'); // no delete access
+    const button = (name: string) =>
+      [...dialog().querySelectorAll('button')].find((b) => b.textContent.trim() === name) as HTMLButtonElement;
+    button('Add New').click();
+    await flushPromises();
+    const inputs = [...dialog().querySelectorAll('form input')] as HTMLInputElement[];
+    const type = (el: HTMLInputElement | undefined, v: string) => {
+      if (!el) throw new Error('input missing');
+      el.value = v;
+      el.dispatchEvent(new Event('input'));
+    };
+    type(inputs[0], '100K - 250K');
+    type(inputs[1], '250000');
+    type(inputs[2], '100001');
+    await flushPromises();
+    button('Save').click();
+    await flushPromises();
+    expect(dialog().textContent).toContain('From Value must be less than or equal to To Value.');
+    expect(app.requests.some((r) => r.url === MATRIX && r.method === 'post')).toBe(false);
+
+    type(inputs[1], '100001');
+    type(inputs[2], '250000');
+    await flushPromises();
+    const ovdBefore = app.requests.filter((r) => r.url === OVD).length;
+    const listBefore = app.requests.filter((r) => r.url === MATRIX && r.method === 'get').length;
+    button('Save').click();
+    await flushPromises();
+    await flushPromises();
+    const post = app.requests.find((r) => r.url === MATRIX && r.method === 'post');
+    expect(JSON.parse(String(post?.data))).toMatchObject({
+      range_type: '100K - 250K',
+      from_value: 100001,
+      to_value: 250000,
+    });
+    expect(app.requests.filter((r) => r.url === MATRIX && r.method === 'get').length).toBe(listBefore + 1);
+    expect(app.requests.filter((r) => r.url === OVD).length).toBe(ovdBefore + 1);
   });
 });

@@ -136,4 +136,19 @@ describe('UiChart', () => {
       vi.unstubAllGlobals();
     }
   });
+
+  it('can keep its caption for screen readers only, and let a wide plot scroll sideways', async () => {
+    const plain = await mountChart();
+    expect(plain.find('.ui-chart__scroll').exists()).toBe(false);
+    expect(plain.find('figcaption .jv-visually-hidden').exists()).toBe(false);
+    plain.unmount();
+
+    const wrapper = await mountChart({ captionHidden: true, minPlotWidth: 900 });
+    expect(wrapper.find('figcaption .jv-visually-hidden').text()).toBe('Daily visitors');
+    const scroll = wrapper.find('.ui-chart__scroll');
+    expect(scroll.attributes('tabindex')).toBe('0');
+    expect(scroll.attributes('aria-label')).toBe('Daily visitors, scrolls sideways');
+    expect(scroll.find('.ui-chart__plot').attributes('style')).toContain('min-width: 900px');
+    expect(wrapper.find('.ui-chart__toggle').exists()).toBe(true);
+  });
 });

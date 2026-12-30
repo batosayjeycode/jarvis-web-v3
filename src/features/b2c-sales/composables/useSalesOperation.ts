@@ -1,6 +1,7 @@
 // Page state for the Sales Operation Dashboard tab, following ADR-014 (explicit Search):
 //   filters    the form; editing it never requests anything.
 //   applied    set only by Search; every widget reads it.
+//   period, ovd  the period charts and Order Value Distribution searches, run with it.
 //   summary    the Sales Summary search (only for roles that may see sales of the chosen Value Type).
 // The URL keeps the last searched filters with legacy's keys; it refills the form and never loads data
 // (legacy loads nothing on open either). See ../README.md.
@@ -26,11 +27,15 @@ import {
   fetchGroupPlatforms,
   fetchOrderTypes,
   fetchPlatforms,
+  fetchOvd,
+  fetchPeriod,
   fetchSummary,
   ROLE_KEY,
   searchFilterOptions,
   type FilterOptionGroup,
   type PlatformOption,
+  type OvdResponse,
+  type PeriodResponse,
   type SummaryResponse,
 } from '../api/sales-operation';
 import {
@@ -77,6 +82,10 @@ export interface SalesOperation {
   searchOptions: (keyword: string) => void;
   optionResults: UseQueryReturnType<FilterOptionGroup[], Error>;
   summary: SearchQuery<AppliedSod, SummaryResponse>;
+  period: SearchQuery<AppliedSod, PeriodResponse>;
+  ovd: SearchQuery<AppliedSod, OvdResponse>;
+  /** Asks for Order Value Distribution again with the searched filters (after an OVD matrix change). */
+  reloadOvd: () => Promise<void>;
   searching: ComputedRef<boolean>;
   updatedAt: ComputedRef<number | null>;
   submit: () => Promise<void>;
@@ -135,13 +144,30 @@ export function useSalesOperation(): SalesOperation {
     scope: () => [country.value],
   });
 
+  const period = useSearchQuery<AppliedSod, PeriodResponse>({
+    key: (a) => ['b2c-sales', 'sod', 'period', country.value, a.params],
+    fetch: (a, signal) => fetchPeriod(http(), a.params, signal),
+    scope: () => [country.value],
+  });
+  const ovd = useSearchQuery<AppliedSod, OvdResponse>({
+    key: (a) => ['b2c-sales', 'sod', 'ovd', country.value, a.params],
+    fetch: (a, signal) => fetchOvd(http(), a.params, signal),
+    scope: () => [country.value],
+  });
+  const searches = [summary, period, ovd];
+
   const appliedRef = ref<AppliedSod | null>(null);
   watch(country, () => {
     appliedRef.value = null;
   });
   const applied = computed(() => appliedRef.value);
-  const searching = computed(() => summary.isLoading.value);
-  const updatedAt = computed(() => (searching.value ? null : summary.updatedAt.value));
+  const searching = computed(() => searches.some((q) => q.isLoading.value));
+  // "Results from": when the last widget answered.
+  const updatedAt = computed(() => {
+    if (searching.value) return null;
+    const times = searches.map((q) => q.updatedAt.value).filter((t): t is number => t !== null);
+    return times.length ? Math.max(...times) : null;
+  });
   const used = computed(() => (appliedRef.value ? filtersUsed(appliedRef.value.filters, businessUnitLabel) : []));
   const filtersChanged = computed(() => {
     const a = appliedRef.value;
@@ -198,14 +224,19 @@ export function useSalesOperation(): SalesOperation {
     const query = urlForm(f);
     if (!sameQuery(query, route.query)) await router.replace({ path: route.path, query });
     appliedRef.value = next;
-    if (canSeeSales(f.valueType)) await summary.submit(next);
-    else summary.clear();
+    if (!canSeeSales(f.valueType)) summary.clear();
+    // Each widget loads on its own; a slow one never holds the others back.
+    await Promise.all([
+      ...(canSeeSales(f.valueType) ? [summary.submit(next)] : []),
+      period.submit(next),
+      ovd.submit(next),
+    ]);
   }
 
   async function reset(): Promise<void> {
     filters.value = defaults();
     appliedRef.value = null;
-    summary.clear();
+    for (const q of searches) q.clear();
     await router.replace({ path: route.path, query: { ...baseQuery(), section: PAGE.section } });
   }
 
@@ -232,6 +263,12 @@ export function useSalesOperation(): SalesOperation {
     },
     optionResults,
     summary,
+    period,
+    ovd,
+    reloadOvd: async () => {
+      const a = ovd.applied.value;
+      if (a) await ovd.submit(a);
+    },
     searching,
     updatedAt,
     submit,

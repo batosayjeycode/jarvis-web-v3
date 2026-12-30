@@ -31,8 +31,12 @@ const props = withDefaults(
     height?: string;
     format?: ValueFormat;
     loading?: boolean;
+    /** The card around the chart already shows its name: keep the caption for screen readers only. */
+    captionHidden?: boolean;
+    /** Pixels. A plot narrower than this scrolls sideways (caption and table toggle stay in place). */
+    minPlotWidth?: number;
   }>(),
-  { height: '320px', format: defaultFormat, loading: false },
+  { height: '320px', format: defaultFormat, loading: false, captionHidden: false, minPlotWidth: 0 },
 );
 
 const VChart = defineAsyncComponent({
@@ -130,7 +134,9 @@ const cellText = (row: { cells: Record<string, string> }, column: DataColumn): s
 <template>
   <figure ref="root" class="ui-chart">
     <!-- figcaption must be the figure's first (or last) child: the toggle is placed beside it (top right). -->
-    <figcaption class="ui-chart__title">{{ title }}</figcaption>
+    <figcaption class="ui-chart__title">
+      <span :class="{ 'jv-visually-hidden': captionHidden }">{{ title }}</span>
+    </figcaption>
     <UiButton
       v-if="!problem && !empty && !loading"
       class="ui-chart__toggle jv-no-print"
@@ -146,6 +152,17 @@ const cellText = (row: { cells: Record<string, string> }, column: DataColumn): s
     <UiSkeleton v-if="loading" :height="height" />
     <p v-else-if="problem" class="ui-chart__message" role="alert">This chart can't be shown: {{ problem }}</p>
     <p v-else-if="empty" class="ui-chart__message">No data to show.</p>
+    <div
+      v-else-if="minPlotWidth"
+      class="ui-chart__scroll"
+      role="group"
+      tabindex="0"
+      :aria-label="`${title}, scrolls sideways`"
+    >
+      <div class="ui-chart__plot" role="img" :aria-label="summary" :style="{ height, minWidth: `${minPlotWidth}px` }">
+        <VChart v-if="option" :option="option" :autoresize="{ throttle: 100 }" aria-hidden="true" />
+      </div>
+    </div>
     <div v-else class="ui-chart__plot" role="img" :aria-label="summary" :style="{ height }">
       <VChart v-if="option" :option="option" :autoresize="{ throttle: 100 }" aria-hidden="true" />
     </div>
@@ -180,6 +197,16 @@ const cellText = (row: { cells: Record<string, string> }, column: DataColumn): s
   position: absolute;
   top: 0;
   right: 0;
+}
+
+.ui-chart__scroll {
+  overflow-x: auto;
+  min-width: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--jv-color-focus-ring);
+    outline-offset: 2px;
+  }
 }
 
 .ui-chart__plot {

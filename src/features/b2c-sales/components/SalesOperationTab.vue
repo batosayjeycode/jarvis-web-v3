@@ -1,13 +1,20 @@
 <script setup lang="ts">
 // Sales Operation Dashboard tab (legacy sales-new.vue, `section=sales-operation-dashboard`): the filters, then
 // after Search the filters used and the widgets. Nothing loads before Search, also from a link (legacy).
-// Built so far: Sales Summary. The other widgets come in later slices (see ../README.md).
+// Built so far: Sales Summary, the period charts, OVD and NRGA. The rest come in later slices (see ../README.md).
 import { UiEmptyState, UiResultBar, UiStaleNotice, UiTag } from '@/ui/primitives';
 import { useSalesOperation } from '../composables/useSalesOperation';
+import { PERIOD_CHARTS } from '../model/period';
+import NrgaCard from './NrgaCard.vue';
+import OvdCard from './OvdCard.vue';
+import PeriodChartCard from './PeriodChartCard.vue';
 import SalesSummaryCard from './SalesSummaryCard.vue';
 import SodFiltersForm from './SodFiltersForm.vue';
 
 const page = useSalesOperation();
+// Legacy order: the four period charts, OVD, then AUR.
+const beforeOvd = PERIOD_CHARTS.filter((c) => c.metric !== 'aur');
+const afterOvd = PERIOD_CHARTS.filter((c) => c.metric === 'aur');
 </script>
 
 <template>
@@ -32,15 +39,33 @@ const page = useSalesOperation();
       <UiResultBar :updated-at="page.updatedAt.value" :stale="page.filtersChanged.value" />
       <UiStaleNotice v-if="page.filtersChanged.value" />
       <SalesSummaryCard :page="page" />
+      <div class="sod__grid">
+        <PeriodChartCard v-for="c in beforeOvd" :key="c.metric" :page="page" :info="c" />
+        <OvdCard :page="page" />
+        <PeriodChartCard v-for="c in afterOvd" :key="c.metric" :page="page" :info="c" />
+      </div>
+      <NrgaCard :page="page" />
     </template>
   </div>
 </template>
 
 <style scoped lang="scss">
+@use '@/ui/tokens/breakpoints' as bp;
+
 .sod {
   display: grid;
   gap: var(--jv-space-4);
   min-width: 0;
+}
+
+.sod__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--jv-space-4);
+
+  @include bp.up(desktop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .sod__used {
