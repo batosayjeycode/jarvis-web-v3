@@ -110,4 +110,19 @@ describe('UiDataTable row details', () => {
     await wrapper.setProps({ expanded: [] });
     expect(wrapper.findAll('.ui-table__detail')).toHaveLength(0);
   });
+
+  it('a column marked `expands` carries the toggle before its text; no extra column', async () => {
+    const marked = columns.map((c) => (c.key === 'exit_a' ? { ...c, expands: true } : c));
+    const wrapper = mount(UiDataTable, { props: { columns: marked, rows, caption: 'Footfall' }, slots: detail });
+    expect(wrapper.findAll('thead th')).toHaveLength(columns.length);
+    expect(wrapper.find('.ui-table__toggle-cell').exists()).toBe(false);
+    const cell = must(wrapper.findAll('tbody tr')[0]).findAll('td')[1];
+    const toggle = cell?.find('.ui-table__expander > button.ui-table__toggle');
+    expect(toggle?.exists()).toBe(true);
+    expect(cell?.find('.ui-table__expander-main').text()).toBe('2');
+    // The header label lines up with the text after the toggle.
+    expect(wrapper.findAll('thead th')[2]?.find('.ui-table__head-space').exists()).toBe(true);
+    await toggle?.trigger('click');
+    expect(wrapper.find('.ui-table__detail td').attributes('colspan')).toBe(String(columns.length));
+  });
 });

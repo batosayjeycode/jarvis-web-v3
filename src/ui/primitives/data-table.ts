@@ -10,6 +10,11 @@ export interface DataColumn {
   sticky?: boolean;
   /** Pixels. Required for sticky columns (their offsets add up). */
   width?: number;
+  /**
+   * With row details (UiDataTable `detail` slot): this column's cells carry the expand toggle before their content,
+   * instead of a separate last column. Use it on the column whose text the details complete.
+   */
+  expands?: boolean;
 }
 
 /** A top header cell spanning `span` leaf columns (e.g. a store over its Enter and Exit columns). */

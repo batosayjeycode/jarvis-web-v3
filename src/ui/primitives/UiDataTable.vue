@@ -3,8 +3,9 @@
 // (`aria-sort`, one button per header), sticky leading columns, footer rows (e.g. Grand Total), a
 // dimension-matched skeleton while loading and an empty slot. The scroll area is keyboard-scrollable.
 // Large-data features (virtual rows, column resize) arrive with the pages that need them.
-// Optional row details: with a `detail` slot, each row (or each one `hasDetail` allows) gets a last-column
-// toggle (aria-expanded / aria-controls) that opens a full-width row under it, for text too long for a cell.
+// Optional row details: with a `detail` slot, each row (or each one `hasDetail` allows) gets a toggle
+// (aria-expanded / aria-controls) that opens a full-width row under it, for text too long for a cell. The toggle
+// sits in the column marked `expands` (before its content), or else in a narrow last column.
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useUiId } from './composables/useId';
 import UiIcon from './UiIcon.vue';
@@ -58,7 +59,10 @@ const isOpen = (row: R): boolean => open.value.has(row.id);
 function toggle(row: R): void {
   expanded.value = open.value.has(row.id) ? expanded.value.filter((id) => id !== row.id) : [...expanded.value, row.id];
 }
-const span = computed(() => props.columns.length + (withDetail.value ? 1 : 0));
+/** The column whose cells carry the toggle; null puts it in a last column of its own. */
+const toggleKey = computed(() => (withDetail.value ? (props.columns.find((c) => c.expands)?.key ?? null) : null));
+const toggleColumn = computed(() => withDetail.value && toggleKey.value === null);
+const span = computed(() => props.columns.length + (toggleColumn.value ? 1 : 0));
 // Details stay pinned to the visible width while the table scrolls sideways: the scroll area's width is measured
 // (only while some row is open) and the details box is sticky at its left edge with exactly that width.
 const scroller = ref<HTMLElement | null>(null);
@@ -135,7 +139,7 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
               <td v-if="!group.label" :colspan="group.span" class="ui-table__group-gap"></td>
               <th v-else scope="colgroup" :colspan="group.span" class="ui-table__group">{{ group.label }}</th>
             </template>
-            <td v-if="withDetail" class="ui-table__group-gap"></td>
+            <td v-if="toggleColumn" class="ui-table__group-gap"></td>
           </tr>
           <tr>
             <th
@@ -146,6 +150,8 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
               :style="cellStyle(column)"
               :aria-sort="ariaSort(column)"
             >
+              <!-- Lines the label up with the text after the row toggles below. -->
+              <span v-if="column.key === toggleKey" class="ui-table__head-space" aria-hidden="true"></span>
               <button
                 v-if="column.sortable"
                 type="button"
@@ -163,7 +169,7 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
               </button>
               <template v-else>{{ column.label }}</template>
             </th>
-            <th v-if="withDetail" scope="col" class="ui-table__toggle-cell">
+            <th v-if="toggleColumn" scope="col" class="ui-table__toggle-cell">
               <span class="jv-visually-hidden">Details</span>
             </th>
           </tr>
@@ -179,7 +185,7 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
               >
                 <UiSkeleton width="80%" height="14px" />
               </td>
-              <td v-if="withDetail" class="ui-table__toggle-cell"></td>
+              <td v-if="toggleColumn" class="ui-table__toggle-cell"></td>
             </tr>
           </template>
           <template v-for="row in rows" v-else :key="row.id">
@@ -191,17 +197,55 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
                   :class="[classes(column, i), cellClass?.(row, column)]"
                   :style="cellStyle(column)"
                 >
-                  <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
+                  <span v-if="column.key === toggleKey" class="ui-table__expander">
+                    <button
+                      v-if="rowHasDetail(row)"
+                      type="button"
+                      class="ui-table__toggle"
+                      :aria-expanded="isOpen(row)"
+                      :aria-controls="isOpen(row) ? `${detailId}-${row.id}` : undefined"
+                      :aria-label="detailLabel?.(row) ?? 'Details'"
+                      @click="toggle(row)"
+                    >
+                      <UiIcon name="chevron-down" :size="16" />
+                    </button>
+                    <span v-else class="ui-table__toggle-space" aria-hidden="true"></span>
+                    <span class="ui-table__expander-main">
+                      <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
+                        text(row, column)
+                      }}</slot>
+                    </span>
+                  </span>
+                  <slot v-else name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
                     text(row, column)
                   }}</slot>
                 </th>
                 <td v-else :class="[classes(column, i), cellClass?.(row, column)]" :style="cellStyle(column)">
-                  <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
+                  <span v-if="column.key === toggleKey" class="ui-table__expander">
+                    <button
+                      v-if="rowHasDetail(row)"
+                      type="button"
+                      class="ui-table__toggle"
+                      :aria-expanded="isOpen(row)"
+                      :aria-controls="isOpen(row) ? `${detailId}-${row.id}` : undefined"
+                      :aria-label="detailLabel?.(row) ?? 'Details'"
+                      @click="toggle(row)"
+                    >
+                      <UiIcon name="chevron-down" :size="16" />
+                    </button>
+                    <span v-else class="ui-table__toggle-space" aria-hidden="true"></span>
+                    <span class="ui-table__expander-main">
+                      <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
+                        text(row, column)
+                      }}</slot>
+                    </span>
+                  </span>
+                  <slot v-else name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
                     text(row, column)
                   }}</slot>
                 </td>
               </template>
-              <td v-if="withDetail" class="ui-table__toggle-cell">
+              <td v-if="toggleColumn" class="ui-table__toggle-cell">
                 <button
                   v-if="rowHasDetail(row)"
                   type="button"
@@ -241,7 +285,7 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
                 }}</slot>
               </td>
             </template>
-            <td v-if="withDetail" class="ui-table__toggle-cell"></td>
+            <td v-if="toggleColumn" class="ui-table__toggle-cell"></td>
           </tr>
         </tfoot>
       </table>
@@ -425,7 +469,31 @@ thead .ui-table__cell--sticky-first {
   text-align: center;
 }
 
+.ui-table__expander {
+  display: flex;
+  gap: var(--jv-space-1);
+  align-items: center;
+  min-width: 0;
+}
+
+.ui-table__expander-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-table__toggle-space {
+  flex: none;
+  width: 24px;
+}
+
+.ui-table__head-space {
+  display: inline-block;
+  // The toggle (24px) and the gap after it.
+  width: calc(24px + var(--jv-space-1));
+}
+
 .ui-table__toggle {
+  flex: none;
   display: inline-grid;
   place-items: center;
   width: 24px;
