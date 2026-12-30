@@ -293,12 +293,11 @@ describe('User Role tab', () => {
 });
 
 describe('tabs not rebuilt yet', () => {
-  it('User Logs links to the current Jarvis with the same section', async () => {
-    const { wrapper, requests } = await open(`${PATH}?section=user-logs`);
-    expect(wrapper.text()).toContain('User Logs is still in the current Jarvis');
-    expect(must(wrapper.findAll('a').find((a) => text(a.element) === 'Open User Logs')).attributes('href')).toMatch(
-      /\/general-config\/permission\?section=user-logs$/,
-    );
-    expect(requests.filter((r) => r.url === '/user-logs')).toHaveLength(0);
+  it('Password Policy Config links to the current Jarvis with the same section', async () => {
+    const { wrapper } = await open(`${PATH}?section=password-policy-config`);
+    expect(wrapper.text()).toContain('Password Policy Config is still in the current Jarvis');
+    expect(
+      must(wrapper.findAll('a').find((a) => text(a.element) === 'Open Password Policy Config')).attributes('href'),
+    ).toMatch(/\/general-config\/permission\?section=password-policy-config$/);
   });
 });

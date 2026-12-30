@@ -26,7 +26,19 @@ export interface TabFilters {
   clear: () => Promise<void>;
 }
 
-export function useTabFilters(fields: readonly FilterField[], section: string): TabFilters {
+export interface TabFilterOptions {
+  /** Values the form starts with when the URL does not set them (Reset returns to them). */
+  defaults?: (timeZone: string) => FilterValues;
+  /** Replaces the generic rules (e.g. a field whose filter depends on another). */
+  invalidReason?: (values: FilterValues) => string | null;
+  filterOf?: (values: FilterValues, timeZone: string) => Record<string, unknown>;
+}
+
+export function useTabFilters(
+  fields: readonly FilterField[],
+  section: string,
+  options: TabFilterOptions = {},
+): TabFilters {
   const route = useRoute();
   const router = useRouter();
   const session = useSessionStore();
@@ -41,30 +53,35 @@ export function useTabFilters(fields: readonly FilterField[], section: string): 
     };
   };
   const urlForm = (v: FilterValues) => ({ ...baseQuery(), ...valuesToQuery(v) });
+  const defaults = (): FilterValues => options.defaults?.(timeZone.value) ?? {};
+  const fromUrl = (query: typeof route.query): FilterValues => valuesFromQuery(fields, query, defaults());
 
-  const values = ref<FilterValues>(valuesFromQuery(fields, route.query));
+  const values = ref<FilterValues>(fromUrl(route.query));
   watch(
     () => route.query,
     (query) => {
       if (sameQuery(urlForm(values.value), query)) return; // our own Search wrote it
-      values.value = valuesFromQuery(fields, query);
+      values.value = fromUrl(query);
     },
   );
 
   async function apply(): Promise<{ values: FilterValues; filter: string } | null> {
     const snapshot: FilterValues = { ...values.value };
-    const reason = invalidReason(fields, snapshot);
+    const reason = options.invalidReason ? options.invalidReason(snapshot) : invalidReason(fields, snapshot);
     if (reason) {
       session.toastError(reason);
       return null;
     }
     const query = urlForm(snapshot);
     if (!sameQuery(query, route.query)) await router.replace({ path: route.path, query });
-    return { values: snapshot, filter: JSON.stringify(filterOf(fields, snapshot, timeZone.value)) };
+    const filter = options.filterOf
+      ? options.filterOf(snapshot, timeZone.value)
+      : filterOf(fields, snapshot, timeZone.value);
+    return { values: snapshot, filter: JSON.stringify(filter) };
   }
 
   async function clear(): Promise<void> {
-    values.value = emptyValues(fields);
+    values.value = { ...emptyValues(fields), ...defaults() };
     await router.replace({ path: route.path, query: baseQuery() });
   }
 

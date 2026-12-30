@@ -43,7 +43,7 @@ export const PERMISSION_TABS: readonly PermissionTab[] = [
     section: 'user-logs',
     roleKey: 'general-config.user-logs',
     menuName: 'config_user_logs',
-    rebuilt: false,
+    rebuilt: true,
   },
   {
     key: 'password-policy-config',

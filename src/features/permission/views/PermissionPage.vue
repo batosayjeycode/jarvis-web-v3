@@ -8,6 +8,7 @@ import { useSessionStore } from '@/app/session';
 import { hasAccess } from '@/platform/rbac';
 import { UiCard, UiIcon, UiPageHeader, UiTabs, type TabItem } from '@/ui/primitives';
 import LegacyTab from '../components/LegacyTab.vue';
+import LogsTab from '../components/LogsTab.vue';
 import RolesTab from '../components/RolesTab.vue';
 import UsersTab from '../components/UsersTab.vue';
 import { activeTab, configPermissionLink, permittedTabs, type PermissionTabKey } from '../model/tabs';
@@ -69,7 +70,7 @@ const active = computed({
       <UiTabs v-model="active" :tabs="items" label="Permission sections">
         <template #user><UsersTab /></template>
         <template #user-role><RolesTab /></template>
-        <template #user-logs><LegacyTab label="User Logs" section="user-logs" /></template>
+        <template #user-logs><LogsTab /></template>
         <template #password-policy-config>
           <LegacyTab label="Password Policy Config" section="password-policy-config" />
         </template>
