@@ -17,7 +17,7 @@ import {
   type MultiOption,
 } from '@/ui/primitives';
 import type { SalesOperation } from '../composables/useSalesOperation';
-import { useTopSales } from '../composables/useTopSales';
+import type { TopSales } from '../composables/useTopSales';
 import {
   MIN_SEARCH,
   RANK_BY_OPTIONS,
@@ -28,8 +28,8 @@ import {
 } from '../model/top-sales';
 import type { RankBy } from '../api/sales-operation';
 
-const props = defineProps<{ page: SalesOperation }>();
-const top = useTopSales(props.page);
+const props = defineProps<{ page: SalesOperation; top: TopSales }>();
+const top = props.top;
 const q = top.query;
 
 const TABLET_QUERY = '(min-width: 768px)'; // breakpoints.scss `tablet`

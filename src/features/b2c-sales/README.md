@@ -34,9 +34,12 @@ Slice 3, done:
 - **Top Sales**: Rank By (Brand, Default Product Category, Product Variant), Filter Option over the loaded rows,
   local paging and sorting, a Subtotal per page and the Grand Total.
 
-Next slice:
+Slice 4, done:
 
-4. Footfall, NPS, Customer Satisfaction, widget toggles, and the exports (PDF, Sales Summary Excel, Top Sales).
+- **Footfall** (store entries or OCR per store and period), **Net Promotor Score** (a line per store) and
+  **Customer Satisfaction** (responses per rating), each NPS/Footfall card with its own Period Type;
+- **Widgets**: switch any of the 13 widgets off or on (`arr_active_toggle`);
+- **Export** (`export-data`): PDF of the page, Sales Summary as Excel, Top Sales as Excel by email.
 
 Tests: `tests/features/b2c-sales/` (model, and the page through the real app).
 
@@ -64,6 +67,14 @@ Open: the deviations below need product-owner approval; not yet checked against 
 - Grand Total comes from jarvis-api; Subtotal and grouped rows use legacy's formulas (growth, achievement, AUT,
   ASP, AOV, AUR, OCR, customer shares, NPS, response rate).
 
+- Footfall, NPS and Customer Satisfaction load only for All or an offline business unit (the cards say so
+  otherwise); their Period Type starts at Monthly whatever the filter's. NPS and Customer Satisfaction share one
+  request. The NPS store search needs 3 characters.
+- Hidden widgets are not loaded; every widget is on unless the URL lists the active ones.
+- Sales Summary Excel: Sales Summary, Start Date, End Date, Group By (`A >> B`), Filter and Jarvis Link above the
+  rows; every row (grouped when Group By is set), then a Total row from the grand total; no No column, no
+  Subtotal. Top Sales Excel: the searched filters with the Rank By, built and emailed by the export worker.
+
 ## Deviations (need approval)
 
 - **Filters used** lists every filter with readable labels (legacy showed raw values and skipped some).
@@ -72,7 +83,8 @@ Open: the deviations below need product-owner approval; not yet checked against 
   legacy's Freeze toggle; the header stays visible when scrolling down. On phones they are narrower.
 - **Store name**: the store alias shows the full name on hover and to screen readers.
 - **Other tabs** open in the current Jarvis until they are rebuilt.
-- **Group By** is read from `?groups` on open, as in legacy, but is not written back.
+- **Group By** is read from `?groups` on open, as in legacy, but is not written back. The Sales Summary Excel
+  follows the Group By on screen.
 - **One value axis per chart.** Legacy drew amounts (bars) and growth (a line) on two axes. Each period chart
   now shows the values (MP and CP bars side by side; legacy showed MP only) or the growth, by a switch; NRGA
   shows the amounts (MP, CP, Target) or the percentages (Growth, Ach.). Every chart has View as table.
@@ -92,3 +104,12 @@ Open: the deviations below need product-owner approval; not yet checked against 
   net" note is shown under the title instead of in a tooltip; a product variant shows its code above its name.
 - **NRGA** follows the searched rows, not the Sales Summary Group By (legacy relabelled the bars with the group
   values without adding them up).
+- **Footfall** shows store entries or OCR by a switch (legacy drew both on two axes).
+- **NPS** shows the 8 stores with the most responses (a chart colours 8 lines at most); the store search finds
+  the others, and a note says how many stores match.
+- **Widgets** apply at once and can be switched back on after a Search (the widget then loads); at least one
+  stays on. The panel uses pressed tiles instead of legacy's checkbox list.
+- **Export** is one menu. The PDF is named `b2c_sales_operation_dashboard.pdf` (legacy added `.pdf` twice) and
+  checks the export permission with the server first.
+- **Top Sales Excel** exports every row of the Rank By: the Filter Option chosen on screen is written in the
+  file's filter label but does not narrow the rows (the rows on screen lack the IDs the export filter needs).

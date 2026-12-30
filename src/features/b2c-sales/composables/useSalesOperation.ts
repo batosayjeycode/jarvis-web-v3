@@ -27,6 +27,8 @@ import {
   fetchGroupPlatforms,
   fetchOrderTypes,
   fetchPlatforms,
+  fetchFootfall,
+  fetchNps,
   fetchOvd,
   fetchPeriod,
   fetchSummary,
@@ -34,6 +36,8 @@ import {
   searchFilterOptions,
   type FilterOptionGroup,
   type PlatformOption,
+  type FootfallResponse,
+  type NpsResponse,
   type OvdResponse,
   type PeriodResponse,
   type SummaryResponse,
@@ -48,6 +52,7 @@ import {
   type ValueType,
 } from '../model/filters';
 import { filtersUsed, type FilterUsed } from '../model/filter-info';
+import { activeFromQuery, activeToQuery } from '../model/widgets';
 
 export const MENU_NAME = 'b2c_sales_operation_dashboard';
 const PAGE = { path: '/b2c-sociolla/sales-new', section: 'sales-operation-dashboard' };
@@ -93,6 +98,15 @@ export interface SalesOperation {
   ovd: SearchQuery<AppliedSod, OvdResponse>;
   /** Asks for Order Value Distribution again with the searched filters (after an OVD matrix change). */
   reloadOvd: () => Promise<void>;
+  footfall: SearchQuery<AppliedSod, FootfallResponse>;
+  nps: SearchQuery<AppliedSod, NpsResponse>;
+  /** Footfall, NPS and Customer Satisfaction have data only for All or an offline business unit. */
+  offlineData: ComputedRef<boolean>;
+  /** Widget keys the tab shows (`arr_active_toggle`). */
+  active: ComputedRef<ReadonlySet<string>>;
+  setActive: (key: string, on: boolean) => Promise<void>;
+  /** Sales Summary Group By (read from `?groups` on open, as legacy). */
+  groupBy: Ref<string[]>;
   searching: ComputedRef<boolean>;
   updatedAt: ComputedRef<number | null>;
   submit: () => Promise<void>;
@@ -164,7 +178,34 @@ export function useSalesOperation(): SalesOperation {
     fetch: (a, signal) => fetchOvd(http(), a.params, signal),
     scope: () => [country.value],
   });
-  const searches = [summary, period, ovd];
+  const footfall = useSearchQuery<AppliedSod, FootfallResponse>({
+    key: (a) => ['b2c-sales', 'sod', 'footfall', country.value, a.params],
+    fetch: (a, signal) => fetchFootfall(http(), a.params, signal),
+    scope: () => [country.value],
+  });
+  const nps = useSearchQuery<AppliedSod, NpsResponse>({
+    key: (a) => ['b2c-sales', 'sod', 'nps', country.value, a.params],
+    fetch: (a, signal) => fetchNps(http(), a.params, signal),
+    scope: () => [country.value],
+  });
+  const searches = [summary, period, ovd, footfall, nps];
+
+  const active = computed<ReadonlySet<string>>(() => activeFromQuery(route.query['arr_active_toggle']));
+  async function setActive(key: string, on: boolean): Promise<void> {
+    const next = new Set(active.value);
+    if (on) next.add(key);
+    else next.delete(key);
+    if (!next.size) return; // at least one widget stays on
+    const value = activeToQuery(next);
+    const query: LocationQuery = { ...route.query };
+    if (value) query['arr_active_toggle'] = value;
+    else delete query['arr_active_toggle'];
+    await router.replace({ path: route.path, query });
+  }
+  const groups = route.query['groups'];
+  const groupBy = ref<string[]>(
+    (Array.isArray(groups) ? groups : [groups]).filter((v): v is string => typeof v === 'string' && v !== ''),
+  );
 
   const appliedRef = ref<AppliedSod | null>(null);
   watch(country, () => {
@@ -235,14 +276,39 @@ export function useSalesOperation(): SalesOperation {
     const query = { ...urlForm(f), ...kept };
     if (!sameQuery(query, route.query)) await router.replace({ path: route.path, query });
     appliedRef.value = next;
-    if (!canSeeSales(f.valueType)) summary.clear();
-    // Each widget loads on its own; a slow one never holds the others back.
-    await Promise.all([
-      ...(canSeeSales(f.valueType) ? [summary.submit(next)] : []),
-      period.submit(next),
-      ovd.submit(next),
-    ]);
+    for (const q of searches) q.clear();
+    await loadShown();
   }
+
+  const offlineData = computed(() => {
+    const bu = appliedRef.value?.filters.businessUnit ?? '';
+    return bu === '' || isOfflineBusinessUnit(bu);
+  });
+  /** Which search each widget reads. Hidden widgets, and searches the role or business unit rules out, never run. */
+  function wanted(): SearchQuery<AppliedSod, unknown>[] {
+    const a = appliedRef.value;
+    if (!a) return [];
+    const on = (...keys: string[]): boolean => keys.some((k) => active.value.has(k));
+    const out: SearchQuery<AppliedSod, unknown>[] = [];
+    if (on('sales_summary', 'net_revenue_growth_achievement') && canSeeSales(a.filters.valueType)) out.push(summary);
+    if (on('order_count', 'nmv', 'aut', 'aov', 'aur')) out.push(period);
+    if (on('ovd')) out.push(ovd);
+    if (offlineData.value && on('footfall')) out.push(footfall);
+    if (offlineData.value && on('nps', 'customer_satisfaction')) out.push(nps);
+    return out;
+  }
+  /** Loads every shown widget the current Search has not loaded yet (also after a widget is switched on). */
+  async function loadShown(): Promise<void> {
+    const a = appliedRef.value;
+    if (!a) return;
+    // Each widget loads on its own; a slow one never holds the others back.
+    await Promise.all(
+      wanted()
+        .filter((q) => q.applied.value !== a)
+        .map((q) => q.submit(a)),
+    );
+  }
+  watch(active, () => void loadShown());
 
   async function reset(): Promise<void> {
     filters.value = defaults();
@@ -276,6 +342,12 @@ export function useSalesOperation(): SalesOperation {
     summary,
     period,
     ovd,
+    footfall,
+    nps,
+    offlineData,
+    active,
+    setActive,
+    groupBy,
     reloadOvd: async () => {
       const a = ovd.applied.value;
       if (a) await ovd.submit(a);

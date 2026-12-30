@@ -81,7 +81,7 @@ export function useSalesContribution(page: SalesOperation): SalesContribution {
             ? fetchContributions(session.http(), a.params, signal)
             : fetchVisualInsight(session.http(), a.params, source, signal);
         },
-        enabled: page.applied.value !== null,
+        enabled: page.applied.value !== null && page.active.value.has('sales_contribution'),
         staleTime: Infinity,
         gcTime: 5 * 60_000,
         retry: 0,

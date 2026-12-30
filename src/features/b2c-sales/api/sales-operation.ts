@@ -381,3 +381,56 @@ export async function fetchTopSales(
     meta: (parsed.currency_meta ?? null) as CurrencyMeta | null,
   };
 }
+
+// ---- Footfall, Net Promotor Score, Customer Satisfaction (offline stores) ---------------------------------
+
+export interface FootfallResponse {
+  daily: Record<string, unknown>[];
+  monthly: Record<string, unknown>[];
+  yearly: Record<string, unknown>[];
+}
+
+const byObject = (data: unknown): Record<string, unknown> =>
+  typeof data === 'object' && data !== null ? (data as Record<string, unknown>) : {};
+const rowsOf = (value: unknown): Record<string, unknown>[] => listOf(record, value);
+
+/** GET /v2/footfalls: store entries, orders and OCR per day, month and year (keys `<field>_<period>`). */
+export async function fetchFootfall(
+  http: HttpClient,
+  params: SodParams,
+  signal?: AbortSignal,
+): Promise<FootfallResponse> {
+  const response = await http.get<{ data?: unknown }>('/v2/footfalls', { params, ...(signal ? { signal } : {}) });
+  const data = response.data.data;
+  rejectQueryPreview(data);
+  const d = byObject(data);
+  return { daily: rowsOf(d['daily']), monthly: rowsOf(d['monthly']), yearly: rowsOf(d['yearly']) };
+}
+
+export interface NpsResponse {
+  daily: Record<string, unknown>[];
+  monthly: Record<string, unknown>[];
+  yearly: Record<string, unknown>[];
+  /** Responses per rating (`very happy` … `very angry`). */
+  satisfaction: { rating: string; responses: number }[];
+}
+
+/** GET /v2/net-promotor-scores: NPS per store and period, and the Customer Satisfaction ratings. */
+export async function fetchNps(http: HttpClient, params: SodParams, signal?: AbortSignal): Promise<NpsResponse> {
+  const response = await http.get<{ data?: unknown }>('/v2/net-promotor-scores', {
+    params,
+    ...(signal ? { signal } : {}),
+  });
+  const data = response.data.data;
+  rejectQueryPreview(data);
+  const d = byObject(data);
+  return {
+    daily: rowsOf(d['net_promotor_scores_daily']),
+    monthly: rowsOf(d['net_promotor_scores_monthly']),
+    yearly: rowsOf(d['net_promotor_scores_yearly']),
+    satisfaction: listOf(
+      z.object({ rating: z.string(), total_response: z.union([z.string(), z.number()]).nullish() }),
+      d['customer_satisfactions'],
+    ).map((r) => ({ rating: r.rating, responses: Number(r.total_response ?? 0) || 0 })),
+  };
+}

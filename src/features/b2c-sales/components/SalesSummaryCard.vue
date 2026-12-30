@@ -3,7 +3,6 @@
 // offline business unit), or per Group By value. Every row arrives at once; paging, sorting and grouping are
 // local, never another request. Each page ends with its Subtotal and the Grand Total (from jarvis-api).
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
 import { useClientDataset } from '@/platform/data';
 import { isOfflineBusinessUnit, isOnlineBusinessUnit } from '@/platform/country/business-units';
 import { formatDisplayDate } from '@/platform/format/date-presets';
@@ -45,7 +44,6 @@ interface TableRow extends SummaryRow {
 }
 
 const props = defineProps<{ page: SalesOperation }>();
-const route = useRoute();
 const summary = props.page.summary;
 
 const applied = computed(() => summary.applied.value?.filters ?? null);
@@ -54,12 +52,8 @@ const online = computed(() => isOnlineBusinessUnit(applied.value?.businessUnit))
 const meta = computed<CurrencyMeta | null>(() => summary.data.value?.meta ?? null);
 const round = (v: number): number => roundAmount(v, meta.value);
 
-// Group By (legacy reads `?groups` on open but never writes it).
-const fromUrl = (): string[] => {
-  const g = route.query.groups;
-  return (Array.isArray(g) ? g : [g]).filter((v): v is string => typeof v === 'string' && v !== '');
-};
-const groupBy = ref<string[]>(fromUrl());
+// Group By lives in the page state (the Sales Summary export uses it); legacy reads `?groups` on open only.
+const groupBy = props.page.groupBy;
 const groupOptions = computed<MultiOption[]>(() =>
   groupByOptions(offline.value).map((o) => ({ value: o.value, label: o.label })),
 );

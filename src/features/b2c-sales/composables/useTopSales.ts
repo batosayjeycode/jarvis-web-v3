@@ -47,7 +47,7 @@ export function useTopSales(page: SalesOperation): TopSales {
       if (!a) throw new Error('No search');
       return fetchTopSales(session.http(), a.params, rankBy.value, signal);
     },
-    enabled: computed(() => page.applied.value !== null),
+    enabled: computed(() => page.applied.value !== null && page.active.value.has('top_sales')),
     staleTime: Infinity,
     gcTime: 5 * 60_000,
     retry: 0,

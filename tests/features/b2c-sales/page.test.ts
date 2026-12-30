@@ -32,6 +32,8 @@ const MATRIX = '/v2/order-value-distribution-config';
 const CONTRIB = '/v2/sales-operation-dashboard/sales-contributions';
 const INSIGHT = '/v2/sales-operation-dashboard/visual-insights';
 const TOP = '/v2/sales/top';
+const FOOTFALL = '/v2/footfalls';
+const NPS = '/v2/net-promotor-scores';
 const FULL = {
   'b2c-sociolla.sales-operation-dashboard': { read: '1', 'export-data': '1' },
   'b2c-sociolla.data-visibility': { 'read-sales-gross': '1' },
@@ -114,6 +116,25 @@ async function open(path: string, perms: Record<string, Record<string, string>> 
               { brand_name: 'Wardah', brand_type: 'Internal Brand', default_category: 'Serum', qty: '5', qty_cp: '4' },
             ],
             data_footer: { grand_total: { qty: '50', qty_cp: '40' } },
+          },
+        };
+      if (c.url === FOOTFALL)
+        return {
+          success: true,
+          data: {
+            daily: [],
+            monthly: [{ offlinestore_store_alias: 'PIM', total_entered_202612: '500', ocr_202612: '8' }],
+            yearly: [],
+          },
+        };
+      if (c.url === NPS)
+        return {
+          success: true,
+          data: {
+            net_promotor_scores_monthly: [
+              { offlinestore_store_name: 'Pondok Indah', offlinestore_store_alias: 'PIM', nps_202612: '40' },
+            ],
+            customer_satisfactions: [{ rating: 'very happy', total_response: '3' }],
           },
         };
       if (c.url === SUMMARY)
@@ -342,5 +363,73 @@ describe('B2C Sociolla › Sales', () => {
     expect(app.wrapper.findAll('.chart-stub').map((c) => c.text())).toContain(
       JSON.stringify({ x: ['Female (Dec 2026)'], series: ['Total Order Count (Customer Gender)'] }),
     );
+  });
+  it('loads Footfall and NPS only for All or an offline business unit', async () => {
+    const search = async (app: Awaited<ReturnType<typeof open>>) => {
+      await app.wrapper.find('form.sod-filters').trigger('submit');
+      await flushPromises();
+      await flushPromises();
+    };
+    const offline = await open(`${PATH}?business_unit=SRI`);
+    await search(offline);
+    expect(offline.requests.filter((r) => r.url === FOOTFALL)).toHaveLength(1);
+    expect(offline.requests.filter((r) => r.url === NPS)).toHaveLength(1); // NPS and Customer Satisfaction share it
+    expect(offline.wrapper.text()).toContain('Footfall');
+    expect(offline.wrapper.text()).toContain('Pondok Indah (PIM)');
+    expect(offline.wrapper.text()).toContain('Very Happy');
+    offline.wrapper.unmount();
+
+    const online = await open(`${PATH}?business_unit=SBI`);
+    await search(online);
+    expect(online.requests.some((r) => r.url === FOOTFALL || r.url === NPS)).toBe(false);
+    expect(online.wrapper.text()).toContain('For offline stores only');
+  });
+
+  it('hides switched-off widgets, skips their requests and loads one switched on after Search', async () => {
+    const app = await open(`${PATH}?business_unit=SRI&arr_active_toggle=sales_summary&arr_active_toggle=nps`);
+    await app.wrapper.find('form.sod-filters').trigger('submit');
+    await flushPromises();
+    await flushPromises();
+    const urls = app.requests.map((r) => r.url);
+    expect(urls).toContain(SUMMARY);
+    expect(urls).toContain(NPS);
+    for (const hidden of [PERIOD, OVD, CONTRIB, TOP, FOOTFALL]) expect(urls).not.toContain(hidden);
+    expect(app.wrapper.text()).not.toContain('Top Sales');
+    expect(app.router.currentRoute.value.query['arr_active_toggle']).toEqual(['sales_summary', 'nps']);
+
+    await app.wrapper
+      .findAll('button')
+      .find((b) => b.text().startsWith('Widgets'))
+      ?.trigger('click');
+    await flushPromises();
+    const tile = must(
+      [...document.body.querySelectorAll<HTMLButtonElement>('.widgets__tile')].find((b) =>
+        b.textContent.includes('Footfall'),
+      ),
+    );
+    expect(tile.getAttribute('aria-pressed')).toBe('false');
+    tile.click();
+    await flushPromises();
+    await flushPromises();
+    expect(app.requests.filter((r) => r.url === FOOTFALL)).toHaveLength(1);
+    expect(app.router.currentRoute.value.query['arr_active_toggle']).toEqual(['sales_summary', 'footfall', 'nps']);
+  });
+
+  it('offers Export only with export-data', async () => {
+    const exportButton = (app: Awaited<ReturnType<typeof open>>) =>
+      app.wrapper.findAll('button').some((b) => b.text() === 'Export');
+    const allowed = await open(PATH);
+    await allowed.wrapper.find('form.sod-filters').trigger('submit');
+    await flushPromises();
+    expect(exportButton(allowed)).toBe(true);
+    allowed.wrapper.unmount();
+
+    const readOnly = await open(PATH, {
+      ...FULL,
+      'b2c-sociolla.sales-operation-dashboard': { read: '1' },
+    });
+    await readOnly.wrapper.find('form.sod-filters').trigger('submit');
+    await flushPromises();
+    expect(exportButton(readOnly)).toBe(false);
   });
 });
