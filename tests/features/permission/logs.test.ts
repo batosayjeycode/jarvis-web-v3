@@ -10,12 +10,8 @@ import {
   defaultLogValues,
   logsFilterOf,
   logsInvalidReason,
-  pageLabel,
   payloadOf,
-  rankDownloads,
-  rankVisits,
   sizeRule,
-  successRate,
 } from '@/features/permission/model/logs';
 import { logSortParam } from '@/features/permission/api/permission';
 import { valuesFromQuery } from '@/features/permission/model/filters';
@@ -93,42 +89,12 @@ describe('User Logs model', () => {
     expect(logSortParam({ key: 'payload', direction: 'asc' })).toBe('-created_at,-_id');
   });
 
-  it('payload is the URL query; page labels follow legacy', () => {
+  it('payload is the URL query', () => {
     expect(payloadOf('https://jarvis.test/soco?start_date=2026-12-01&brand=a%20b')).toEqual([
       ['start_date', '2026-12-01'],
       ['brand', 'a b'],
     ]);
     expect(payloadOf('https://jarvis.test/home')).toEqual([]);
-    expect(pageLabel('https://jarvis.test/google-service?section=audience-overview', true)).toBe(
-      'google-service[Section:audience-overview]',
-    );
-    expect(pageLabel('https://jarvis.test/google-service?section=x', false)).toBe('google-service');
-  });
-
-  it('ranks pages: grouped by label, top 10, and how many more', () => {
-    const visits = Array.from({ length: 12 }, (_, i) => ({
-      url: `https://j.test/p${String(i)}?x=${String(i)}`,
-      count: i,
-    }));
-    visits.push({ url: 'https://j.test/p11?y=1', count: 5 }); // same page as p11
-    const r = rankVisits(visits);
-    expect(r.rows[0]).toEqual({ url: 'p11', count: 16 });
-    expect(r.rows).toHaveLength(10);
-    expect(r.others).toBe(2);
-    const d = rankDownloads([
-      { url: 'https://j.test/a?s=1', success: 5, failed: 0 },
-      { url: 'https://j.test/b', success: 1, failed: 2 },
-      { url: 'https://j.test/a?s=2', success: 1, failed: 1 },
-    ]);
-    expect(d.rows).toEqual([
-      { url: 'b', success: 1, failed: 2 },
-      { url: 'a', success: 6, failed: 1 },
-    ]);
-  });
-
-  it('success rate: succeeded of all downloads; none is no rate', () => {
-    expect(successRate(50, 45)).toEqual({ total: 50, succeeded: 45, failed: 5, percent: 90 });
-    expect(successRate(0, 0).percent).toBeNull();
   });
 });
 
@@ -165,19 +131,7 @@ async function open(path: string, opts: { perms?: object; fail?: StartOptions['f
     respond: (c: InternalAxiosRequestConfig) => {
       if (isExportRequest(c)) return queuedExport('User Logs.csv');
       if (c.url === '/v2/check-permission') return { success: true };
-      if (c.url === '/user-logs/statistics/url-track') {
-        return { success: true, data: [{ _id: 'https://jarvis.test/home', count: 30 }] };
-      }
-      if (c.url === '/user-logs/statistics/download-csv') {
-        return { success: true, data: [{ _id: 'https://jarvis.test/soco', success: 45, failed: 5 }] };
-      }
-      if (c.url === '/user-logs/count') {
-        const f = JSON.parse((c.params as { filter: string }).filter) as Record<string, unknown>;
-        const keys = Object.keys(f).sort().join(',');
-        if (keys === 'action,created_at' && f.action === 'download_csv') return { success: true, data: 50 };
-        if (keys === 'action,created_at,filesize') return { success: true, data: 45 };
-        return { success: true, data: logs.length };
-      }
+      if (c.url === '/user-logs/count') return { success: true, data: logs.length };
       if (c.url === '/user-logs') {
         const p = c.params as { skip: number; limit: number };
         return { success: true, data: logs.slice(p.skip, p.skip + p.limit) };
@@ -202,41 +156,33 @@ async function search(w: VueWrapper): Promise<void> {
   await w.find('form.tab-filters').trigger('submit');
   await settle();
 }
-const field = (w: VueWrapper, label: string) =>
-  must(
-    w.findAll('.jv-field').find((f) => text(f.find('label').element).startsWith(label)),
-    label,
-  ).find('input');
 const filterParam = (c: InternalAxiosRequestConfig): unknown => JSON.parse((c.params as { filter: string }).filter);
 
 describe('User Logs tab', () => {
   it('opens in v3 with this month filled in and loads nothing until Search', async () => {
     const { wrapper, requests } = await open(PATH);
     expect(wrapper.text()).toContain('Choose a period, then press Search');
-    expect((field(wrapper, 'Timestamp From').element as HTMLInputElement).value).toBe('2026-12-01T00:00');
-    expect((field(wrapper, 'Timestamp To').element as HTMLInputElement).value).toBe('2026-12-31T23:59');
+    // The shared period picker, with times: this month's first day 00:00 to today 23:59.
+    const picker = must(
+      wrapper.findAll('.jv-field').find((f) => text(f.find('label').element).startsWith('Timestamp')),
+      'Timestamp field',
+    ).find('button');
+    expect(text(picker.element)).toBe('01/Dec/2026 00:00 – 31/Dec/2026 23:59');
     expect(requests.filter((r) => r.url?.startsWith('/user-logs') && r.method === 'get')).toHaveLength(0);
   });
 
-  it('Search loads the first 100 logs newest first, their count, and the period summary', async () => {
-    const { wrapper, calls, router } = await open(`${PATH}&action=action=url_track`);
+  it('Search loads the first 100 logs newest first and their count, nothing else', async () => {
+    const app = await open(`${PATH}&action=action=url_track`);
+    const { wrapper, calls, router } = app;
     await search(wrapper);
     const period = { $gte: '2026-11-30T17:00:00.000Z', $lte: '2026-12-31T16:59:59.999Z' };
     const list = calls('/user-logs');
     expect(list).toHaveLength(1);
     expect(list[0]?.params).toMatchObject({ sort: '-created_at,-_id', skip: 0, limit: 100 });
     expect(filterParam(must(list[0]))).toEqual({ created_at: period, action: 'url_track' });
-    expect(calls('/user-logs/statistics/url-track')[0]?.params).toMatchObject({
-      start_date: period.$gte,
-      end_date: period.$lte,
-    });
-    expect(calls('/user-logs/statistics/download-csv')).toHaveLength(1);
-    expect(calls('/user-logs/count').map(filterParam)).toEqual(
-      expect.arrayContaining([
-        { created_at: period, action: 'download_csv' },
-        { created_at: period, action: 'download_csv', filesize: { $gt: 1 } },
-      ]),
-    );
+    expect(calls('/user-logs/count').map(filterParam)).toEqual([{ created_at: period, action: 'url_track' }]);
+    expect(app.requests.some((r) => r.url?.startsWith('/user-logs/statistics'))).toBe(false);
+    expect(wrapper.text()).not.toContain('Summary of the period');
     expect(wrapper.text()).toContain('120 logs');
     expect(wrapper.text()).toContain('100 loaded');
     expect(router.currentRoute.value.query).toMatchObject({ section: 'user-logs', ...PERIOD, action: 'url_track' });
@@ -254,26 +200,6 @@ describe('User Logs tab', () => {
       'https://files.test/report.csv',
     );
     expect(must(wrapper.findAll('tbody tr')[2]).find('a').exists()).toBe(false); // view_page: no link
-  });
-
-  it('the summary: success rate and both rankings, for the searched period', async () => {
-    const { wrapper } = await open(PATH);
-    await search(wrapper);
-    const summary = text(wrapper.find('.logs-tab__summary').element);
-    expect(summary).toContain('01/Dec/2026 00:00 – 31/Dec/2026 23:59');
-    expect(summary).toContain('90.0%');
-    expect(summary).toContain('45 of 50 downloads produced a file; 5 failed.');
-    expect(summary).toContain('Most visited pages (top 1)');
-    expect(summary).toContain('CSV downloads by page, most failures first (top 1)');
-  });
-
-  it('a failed summary shows its own error; the table still shows', async () => {
-    const { wrapper } = await open(PATH, {
-      fail: (c) => (c.url?.startsWith('/user-logs/statistics') ? 500 : undefined),
-    });
-    await search(wrapper);
-    expect(wrapper.text()).toContain('120 logs');
-    expect(wrapper.find('.logs-tab__summary [role="alert"], .logs-tab__summary .ui-error-state').exists()).toBe(true);
   });
 
   it('an invalid size filter is reported and nothing is requested', async () => {

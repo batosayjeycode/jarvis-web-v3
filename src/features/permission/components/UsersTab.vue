@@ -98,6 +98,7 @@ const onImageError = (id: string): void => {
       :can-export="tab.canExport.value"
       :has-results="search.status.value === 'success' && totalCount > 0"
       id-prefix="users"
+      :time-zone="tab.timeZone.value"
       @search="tab.submit"
       @reset="tab.reset"
       @export="exportOpen = true"

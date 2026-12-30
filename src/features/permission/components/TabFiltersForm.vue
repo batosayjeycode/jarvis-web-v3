@@ -16,6 +16,8 @@ const props = defineProps<{
   hasResults: boolean;
   /** Prefix for element ids. */
   idPrefix: string;
+  /** The country's zone (date-and-time presets). */
+  timeZone: string;
 }>();
 const emit = defineEmits<{ search: []; reset: []; export: [] }>();
 
@@ -31,7 +33,7 @@ const moreId = computed(() => `${props.idPrefix}-more-filters`);
 <template>
   <form class="tab-filters" novalidate @submit.prevent="emit('search')">
     <div class="tab-filters__grid">
-      <FilterFieldInput v-for="field in main" :key="field.key" v-model="model" :field="field" />
+      <FilterFieldInput v-for="field in main" :key="field.key" v-model="model" :field="field" :time-zone="timeZone" />
     </div>
     <template v-if="more.length">
       <button
@@ -46,7 +48,7 @@ const moreId = computed(() => `${props.idPrefix}-more-filters`);
         <span aria-hidden="true">{{ showMore ? '−' : '+' }}</span>
       </button>
       <div v-show="showMore" :id="moreId" class="tab-filters__grid tab-filters__grid--more">
-        <FilterFieldInput v-for="field in more" :key="field.key" v-model="model" :field="field" />
+        <FilterFieldInput v-for="field in more" :key="field.key" v-model="model" :field="field" :time-zone="timeZone" />
       </div>
     </template>
 
@@ -67,10 +69,19 @@ const moreId = computed(() => `${props.idPrefix}-more-filters`);
 </template>
 
 <style scoped lang="scss">
+@use '@/ui/tokens/breakpoints' as bp;
+
 .tab-filters__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: var(--jv-space-3) var(--jv-space-4);
+
+  // A date-and-time range needs room for "01/Dec/2026 00:00 – 31/Dec/2026 23:59"; phones have one column.
+  @include bp.up(tablet) {
+    :deep(.filter-field--wide) {
+      grid-column: span 2;
+    }
+  }
 
   &--more {
     margin-top: var(--jv-space-2);

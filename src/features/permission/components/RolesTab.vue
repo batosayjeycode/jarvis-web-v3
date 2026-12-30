@@ -115,6 +115,7 @@ const inUse = (role: RoleListRow): boolean => role.total_user_applied !== 0;
       :can-export="tab.canExport.value"
       :has-results="search.status.value === 'success' && total > 0"
       id-prefix="roles"
+      :time-zone="tab.timeZone.value"
       @search="tab.submit"
       @reset="tab.reset"
       @export="exportOpen = true"

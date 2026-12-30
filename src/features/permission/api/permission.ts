@@ -4,13 +4,13 @@
 //                              columns are plain fields, not permission keys); `limit` capped at 700.
 //   POST /user-roles/copy      { role_name, ref_role_id }: a new role with the reference role's permissions.
 //   DELETE /user-roles/:id     legacy allows it only for a role no user has (total_user_applied 0).
-//   GET /user-logs, /user-logs/count, /user-logs/statistics/{url-track,download-csv}   the User Logs tab.
+//   GET /user-logs, /user-logs/count   the User Logs tab.
 // Rows are parsed with Zod; a malformed row is dropped, as legacy showed what it could.
 
 import { z } from 'zod';
 import type { HttpClient } from '@/platform/http';
 import type { DatasetPage, DatasetSort, DatasetSource } from '@/platform/data';
-import type { LogRow, UrlCount, UrlOutcome } from '../model/logs';
+import type { LogRow } from '../model/logs';
 import type { RoleListRow, UserRow } from '../model/rows';
 
 export const USERS_ENDPOINT = '/users';
@@ -237,7 +237,7 @@ export async function deleteRole(http: HttpClient, id: string): Promise<void> {
   if (response.data.success !== true) throw new Error('Delete failed');
 }
 
-// ---- User Logs (routes/users.js: /user-logs, /user-logs/count, /user-logs/statistics/*) ----
+// ---- User Logs (routes/users.js: /user-logs, /user-logs/count) ----
 
 export const LOGS_ENDPOINT = '/user-logs';
 export const LOGS_KEY = 'general-config.user-logs';
@@ -320,56 +320,5 @@ export function logsSource(http: HttpClient, filter: string): DatasetSource<LogR
     maxLimit: LOGS_MAX_LIMIT,
     canSortOnServer: (sort) => Object.hasOwn(LOG_SORT_FIELDS, sort.key),
     defaultCompare: newestFirst,
-  };
-}
-
-const urlCount = z.object({ _id: text, count: count });
-const urlOutcome = z.object({ _id: text, success: count, failed: count });
-
-export interface LogSummary {
-  visits: UrlCount[];
-  downloads: UrlOutcome[];
-  /** Every download_csv log in the period. */
-  downloadTotal: number;
-  /** download_csv logs with a file over 1 KB. */
-  downloadSucceeded: number;
-}
-
-/**
- * The summaries under the table, for the searched period (the statistics endpoints take only a period):
- * url_track and download_csv by URL, and legacy's two download counts for the success rate.
- */
-export async function fetchLogSummary(
-  http: HttpClient,
-  period: { $gte: string; $lte: string },
-  signal?: AbortSignal,
-): Promise<LogSummary> {
-  const opts = signal ? { signal } : {};
-  const dates = { start_date: period.$gte, end_date: period.$lte };
-  const countOf = (extra: Record<string, unknown>) =>
-    http.get<{ data?: unknown }>(`${LOGS_ENDPOINT}/count`, {
-      params: { filter: JSON.stringify({ created_at: period, action: 'download_csv', ...extra }) },
-      ...opts,
-    });
-  const [visits, downloads, total, succeeded] = await Promise.all([
-    http.get<{ data?: unknown }>(`${LOGS_ENDPOINT}/statistics/url-track`, { params: dates, ...opts }),
-    http.get<{ data?: unknown }>(`${LOGS_ENDPOINT}/statistics/download-csv`, { params: dates, ...opts }),
-    countOf({}),
-    countOf({ filesize: { $gt: 1 } }),
-  ]);
-  const list = <T>(data: unknown, schema: z.ZodType<T>): T[] =>
-    (Array.isArray(data) ? data : []).flatMap((raw: unknown) => {
-      const p = schema.safeParse(raw);
-      return p.success ? [p.data] : [];
-    });
-  return {
-    visits: list(visits.data.data, urlCount).map((v) => ({ url: v._id, count: v.count })),
-    downloads: list(downloads.data.data, urlOutcome).map((d) => ({
-      url: d._id,
-      success: d.success,
-      failed: d.failed,
-    })),
-    downloadTotal: count.parse(total.data.data),
-    downloadSucceeded: count.parse(succeeded.data.data),
   };
 }

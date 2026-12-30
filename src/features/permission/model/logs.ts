@@ -1,5 +1,4 @@
-// User Logs tab (legacy permission.vue `section=user-logs`, tableStructureUserLogs): filters, rows, cells and
-// the summaries shown under the table.
+// User Logs tab (legacy permission.vue `section=user-logs`, tableStructureUserLogs): filters, rows and cells.
 //
 // Legacy rules kept:
 //   - Timestamp From and To are required; the form starts at the first day of this month 00:00 → today 23:59
@@ -10,8 +9,6 @@
 // any part, or exactly with `action=<value>`); a legacy link's Action is mapped onto the choice.
 
 import { TZDate } from '@date-fns/tz';
-import { format } from 'date-fns';
-import type { ChartSpec } from '@/ui/chart';
 import type { DataColumn } from '@/ui/primitives';
 import { dateFromKey, dateToKey, filterOf, invalidReason, type FilterField, type FilterValues } from './filters';
 import { formatCountryDate } from './rows';
@@ -152,107 +149,4 @@ export function logCellText(row: LogRow, key: string, timeZone: string): string 
     default:
       return '';
   }
-}
-
-// ---- Summaries (the statistics endpoints, over the searched period) ----
-
-export interface UrlCount {
-  url: string;
-  count: number;
-}
-export interface UrlOutcome {
-  url: string;
-  success: number;
-  failed: number;
-}
-
-/** Legacy getUrlTrackLabel: the path without the leading slash, with its `section` as `[Section:x]`. */
-export function pageLabel(url: string, withSection: boolean): string {
-  try {
-    const { pathname, searchParams } = new URL(url, 'https://jarvis.invalid');
-    const path = pathname.replace(/^\//, '') || url;
-    const section = withSection ? searchParams.get('section') : null;
-    return section ? `${path}[Section:${section}]` : path;
-  } catch {
-    return url;
-  }
-}
-
-export const TOP_PAGES = 10;
-
-export interface Ranked<T> {
-  rows: T[];
-  /** Pages beyond the top ones. */
-  others: number;
-}
-
-/** url_track counts by page (and section), highest first, top TOP_PAGES. */
-export function rankVisits(rows: readonly UrlCount[]): Ranked<UrlCount> {
-  const grouped = new Map<string, number>();
-  for (const r of rows) {
-    const label = pageLabel(r.url, true);
-    grouped.set(label, (grouped.get(label) ?? 0) + r.count);
-  }
-  const all = [...grouped].map(([url, count]) => ({ url, count })).sort((a, b) => b.count - a.count);
-  return { rows: all.slice(0, TOP_PAGES), others: Math.max(0, all.length - TOP_PAGES) };
-}
-
-/** download_csv outcomes by page, most failures first (then successes; legacy User Logs Chart order). */
-export function rankDownloads(rows: readonly UrlOutcome[]): Ranked<UrlOutcome> {
-  const grouped = new Map<string, UrlOutcome>();
-  for (const r of rows) {
-    const label = pageLabel(r.url, false);
-    const g = grouped.get(label) ?? { url: label, success: 0, failed: 0 };
-    grouped.set(label, { url: label, success: g.success + r.success, failed: g.failed + r.failed });
-  }
-  const all = [...grouped.values()].sort((a, b) => b.failed - a.failed || b.success - a.success);
-  return { rows: all.slice(0, TOP_PAGES), others: Math.max(0, all.length - TOP_PAGES) };
-}
-
-export const visitsChart = (r: Ranked<UrlCount>): ChartSpec => ({
-  kind: 'bar',
-  horizontal: true,
-  categories: r.rows.map((x) => x.url),
-  series: [{ name: 'Visits', values: r.rows.map((x) => x.count) }],
-});
-
-export const downloadsChart = (r: Ranked<UrlOutcome>): ChartSpec => ({
-  kind: 'bar',
-  horizontal: true,
-  stacked: true,
-  categories: r.rows.map((x) => x.url),
-  series: [
-    { name: 'Succeeded', values: r.rows.map((x) => x.success) },
-    { name: 'Failed', values: r.rows.map((x) => x.failed) },
-  ],
-});
-
-/** Plot height for a ranking: room per bar plus axis and legend. */
-export const rankHeight = (bars: number, legend: boolean): string =>
-  `${String(Math.max(160, bars * 32 + (legend ? 72 : 48)))}px`;
-
-export interface SuccessRate {
-  total: number;
-  succeeded: number;
-  failed: number;
-  /** 0–100, or null with no downloads. */
-  percent: number | null;
-}
-
-/** Legacy Export Activity: every download_csv log; succeeded = a file over 1 KB, failed = the rest. */
-export function successRate(total: number, succeeded: number): SuccessRate {
-  const ok = Math.min(succeeded, total);
-  return { total, succeeded: ok, failed: Math.max(0, total - ok), percent: total > 0 ? (ok / total) * 100 : null };
-}
-
-/** The searched period as text, e.g. "01/Dec/2026 00:00 – 31/Dec/2026 23:59". */
-export function periodText(values: FilterValues): string {
-  const show = (v: string): string => {
-    const [day = '', time = ''] = v.split('T');
-    const [y, m, d] = day.split('-').map(Number) as [number, number, number];
-    return `${format(new Date(y, m - 1, d), 'dd/MMM/yyyy')} ${time}`;
-  };
-  const from = values[dateFromKey('created_at')] ?? '';
-  const to = values[dateToKey('created_at')] ?? '';
-  return from && to ? `${show(from)} – ${show(to)}` : '';
 }
