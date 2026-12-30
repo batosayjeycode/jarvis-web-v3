@@ -21,6 +21,7 @@ export { default as UiInput } from './UiInput.vue';
 export { default as UiKpiCard } from './UiKpiCard.vue';
 export { default as UiModal } from './UiModal.vue';
 export { default as UiPageHeader } from './UiPageHeader.vue';
+export { providePageIcon } from './page-context';
 export { default as UiPopover } from './UiPopover.vue';
 export { default as UiSearchInput } from './UiSearchInput.vue';
 export { default as UiSelect } from './UiSelect.vue';

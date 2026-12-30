@@ -10,13 +10,22 @@ import { RouterLink, useRoute } from 'vue-router';
 import { useSessionStore } from '@/app/session';
 import AppSidebar from './AppSidebar.vue';
 import AppTopBar from './AppTopBar.vue';
-import { UiIcon } from '@/ui/primitives';
+import { providePageIcon, UiIcon } from '@/ui/primitives';
+import { menuIcon, type MenuNode } from '@/features/navigation';
 import TimeoutDialog from './TimeoutDialog.vue';
 import { ExportTray } from '@/app/export';
 
 const session = useSessionStore();
 const route = useRoute();
 const drawerOpen = ref(false);
+
+// Page headers show the icon of the top-level sidebar menu holding the current page (as the sidebar marks it).
+const here = (r: string | undefined): boolean => !!r && route.path === r.split('?')[0];
+const holds = (node: MenuNode): boolean => here(node.route) || (node.childrens ?? []).some(holds);
+providePageIcon(() => {
+  const menu = session.sidebar.find(holds);
+  return menu ? menuIcon(menu.icon) : null;
+});
 
 // Pinned by default: the full sidebar, as in legacy.
 const pinned = ref(preferenceStorage.getSidebarPinned() ?? true);
