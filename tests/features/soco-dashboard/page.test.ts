@@ -170,14 +170,14 @@ async function search(w: VueWrapper): Promise<void> {
 }
 const section = (w: VueWrapper, title: string): DOMWrapper<Element> =>
   must(
-    w.findAll('section.soco-section').find((s) => s.find('h2').exists() && s.find('h2').text() === title),
+    w.findAll('section.ui-report-card').find((s) => s.find('h2').exists() && s.find('h2').text() === title),
     `section ${title}`,
   );
 /** A chart card has no heading of its own: it is found by the chart's caption. */
 const chartCard = (w: VueWrapper, caption: string): DOMWrapper<Element> =>
   must(
     w
-      .findAll('section.soco-section')
+      .findAll('section.ui-report-card')
       .find((s) => s.find('figcaption').exists() && s.find('figcaption').text() === caption),
     `chart ${caption}`,
   );
@@ -228,8 +228,8 @@ describe('ADR-014: reports load only on Search', () => {
       registration_funnel: ['organic', 'google_ads'],
       country_code: 'id',
     });
-    expect(wrapper.find('.soco-applied__heading').text()).toBe('Showing results for');
-    const applied = wrapper.findAll('.soco-applied__item').map((d) => [d.find('dt').text(), d.find('dd').text()]);
+    expect(wrapper.find('.ui-results-summary__heading').text()).toBe('Showing results for');
+    const applied = wrapper.findAll('.ui-results-summary__item').map((d) => [d.find('dt').text(), d.find('dd').text()]);
     expect(applied).toEqual([
       ['Period', '01/Nov/2026 – 02/Nov/2026'],
       ['Acquisition Source', 'Organic, Google Ads'],

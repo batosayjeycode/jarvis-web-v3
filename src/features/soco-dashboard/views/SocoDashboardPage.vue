@@ -10,16 +10,17 @@ import {
   UiIcon,
   UiPageHeader,
   UiPagination,
+  UiReportCard,
+  UiResultsSummary,
   UiStaleNotice,
+  type ResultsSummaryItem,
   type DataSort,
 } from '@/ui/primitives';
 import { UiChart } from '@/ui/chart';
 import { formatDisplayDate } from '@/platform/format/date-presets';
 import { formatPrice } from '@/platform/format/number';
 import SocoDashboardFilters from '../components/SocoDashboardFilters.vue';
-import SocoSection from '../components/SocoSection.vue';
 import ReportList from '../components/ReportList.vue';
-import SocoAppliedFilters, { type AppliedItem } from '../components/SocoAppliedFilters.vue';
 import { MENU_NAME, useSocoDashboard, type TopSection } from '../composables/useSocoDashboard';
 import { startCase, type SocoFilters } from '../model/filters';
 import {
@@ -56,7 +57,7 @@ const period = computed(() => page.applied.value?.filters ?? null);
 const hasResults = computed(() => page.applied.value !== null && !page.loading.value);
 
 /** What the shown results were searched with (legacy "Filter :" line; it is also in the PDF). */
-const appliedSummary = computed<AppliedItem[]>(() => {
+const appliedSummary = computed<ResultsSummaryItem[]>(() => {
   const f = period.value;
   if (!f) return [];
   const places = f.area === 'city' ? f.cities : f.provinces;
@@ -160,7 +161,7 @@ const productError = computed(() => reports.product.error.value);
 
       <div v-else ref="reportArea" class="soco-dashboard__report" :class="{ 'jv-pdf': page.exportingPdf.value }">
         <div class="soco-dashboard__summary">
-          <SocoAppliedFilters :items="appliedSummary" :updated-at="page.updatedAt.value" :stale="stale" />
+          <UiResultsSummary :items="appliedSummary" :updated-at="page.updatedAt.value" :stale="stale" />
           <UiStaleNotice v-if="stale" class="jv-no-print" />
           <!-- Only in the PDF (and on paper), so whoever reads it can open the same report in Jarvis (legacy). -->
           <p class="jv-print-only soco-dashboard__link">
@@ -172,7 +173,7 @@ const productError = computed(() => reports.product.error.value);
              each report's chart follows its totals: on narrow screens the cards stack in that order. -->
         <div class="soco-dashboard__reports">
           <div class="soco-dashboard__stack">
-            <SocoSection
+            <UiReportCard
               title="All Time Users Report"
               :loading="reports.userAllTime.isLoading.value"
               :error="reports.userAllTime.error.value"
@@ -180,8 +181,8 @@ const productError = computed(() => reports.product.error.value);
               @retry="reports.userAllTime.retry"
             >
               <ReportList v-if="reports.userAllTime.data.value" :items="allTimeItems(reports.userAllTime.data.value)" />
-            </SocoSection>
-            <SocoSection
+            </UiReportCard>
+            <UiReportCard
               class="soco-dashboard__grow"
               title="Users Report"
               :loading="reports.user.isLoading.value"
@@ -190,9 +191,9 @@ const productError = computed(() => reports.product.error.value);
               @retry="reports.user.retry"
             >
               <ReportList v-if="reports.user.data.value" :items="userItems(reports.user.data.value)" />
-            </SocoSection>
+            </UiReportCard>
           </div>
-          <SocoSection
+          <UiReportCard
             :loading="reports.user.isLoading.value"
             :error="reports.user.error.value"
             skeleton-height="360px"
@@ -204,9 +205,9 @@ const productError = computed(() => reports.product.error.value);
               title="User Registered & Completed Beauty Profile"
               :format="format"
             />
-          </SocoSection>
+          </UiReportCard>
 
-          <SocoSection
+          <UiReportCard
             title="Newsfeed Report"
             :loading="reports.newsfeed.isLoading.value"
             :error="reports.newsfeed.error.value"
@@ -214,17 +215,17 @@ const productError = computed(() => reports.product.error.value);
             @retry="reports.newsfeed.retry"
           >
             <ReportList v-if="reports.newsfeed.data.value" :items="newsfeedItems(reports.newsfeed.data.value)" />
-          </SocoSection>
-          <SocoSection
+          </UiReportCard>
+          <UiReportCard
             :loading="reports.newsfeed.isLoading.value"
             :error="reports.newsfeed.error.value"
             skeleton-height="360px"
             @retry="reports.newsfeed.retry"
           >
             <UiChart v-if="newsfeedChart" :spec="newsfeedChart" title="NewsFeed" :format="format" />
-          </SocoSection>
+          </UiReportCard>
 
-          <SocoSection
+          <UiReportCard
             title="Review Report"
             :loading="reports.review.isLoading.value"
             :error="reports.review.error.value"
@@ -232,19 +233,19 @@ const productError = computed(() => reports.product.error.value);
             @retry="reports.review.retry"
           >
             <ReportList v-if="reports.review.data.value" :items="reviewItems(reports.review.data.value)" />
-          </SocoSection>
-          <SocoSection
+          </UiReportCard>
+          <UiReportCard
             :loading="reports.review.isLoading.value"
             :error="reports.review.error.value"
             skeleton-height="360px"
             @retry="reports.review.retry"
           >
             <UiChart v-if="reviewChart" :spec="reviewChart" title="General & Trusted Review" :format="format" />
-          </SocoSection>
+          </UiReportCard>
         </div>
 
         <div class="soco-dashboard__tops">
-          <SocoSection
+          <UiReportCard
             v-for="t in page.tops"
             :key="t.key"
             :title="t.title"
@@ -276,7 +277,7 @@ const productError = computed(() => reports.product.error.value);
                 @notice="page.notify"
               />
             </template>
-          </SocoSection>
+          </UiReportCard>
         </div>
       </div>
     </template>
@@ -360,7 +361,7 @@ const productError = computed(() => reports.product.error.value);
   min-width: 0;
 }
 
-.soco-dashboard__stack > :deep(.soco-section) {
+.soco-dashboard__stack > :deep(.ui-report-card) {
   height: auto;
 }
 

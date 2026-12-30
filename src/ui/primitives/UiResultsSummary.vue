@@ -1,25 +1,27 @@
 <script setup lang="ts">
 // "Showing results for": what the shown results were searched with, as labelled chips, with the time of the
-// results on the right (UiResultBar's pill, which turns to the warning tone once the form has changed). It is
-// part of the PDF, so the reader knows which period and filters the numbers belong to (legacy "Filter :" line).
-import { UiIcon, UiResultBar, type IconName } from '@/ui/primitives';
+// results on the right (UiResultBar's pill, which turns to the warning tone once the form has changed). Report
+// pages put it above their results (and in their PDF), so the reader knows which filters the numbers belong to.
+import UiIcon from './UiIcon.vue';
+import UiResultBar from './UiResultBar.vue';
+import type { IconName } from './icons';
 
-export interface AppliedItem {
+export interface ResultsSummaryItem {
   label: string;
   value: string;
   icon: IconName;
 }
 
-defineProps<{ items: readonly AppliedItem[]; updatedAt: number | null; stale: boolean }>();
+defineProps<{ items: readonly ResultsSummaryItem[]; updatedAt: number | null; stale: boolean }>();
 </script>
 
 <template>
-  <div class="soco-applied" :class="{ 'soco-applied--stale': stale }">
-    <UiResultBar class="soco-applied__bar" :updated-at="updatedAt" :stale="stale">
-      <div class="soco-applied__body">
-        <p class="soco-applied__heading">Showing results for</p>
-        <dl class="soco-applied__list">
-          <div v-for="item in items" :key="item.label" class="soco-applied__item">
+  <div class="ui-results-summary" :class="{ 'ui-results-summary--stale': stale }">
+    <UiResultBar class="ui-results-summary__bar" :updated-at="updatedAt" :stale="stale">
+      <div class="ui-results-summary__body">
+        <p class="ui-results-summary__heading">Showing results for</p>
+        <dl class="ui-results-summary__list">
+          <div v-for="item in items" :key="item.label" class="ui-results-summary__item">
             <dt>
               <UiIcon :name="item.icon" :size="14" />
               {{ item.label }}
@@ -33,7 +35,7 @@ defineProps<{ items: readonly AppliedItem[]; updatedAt: number | null; stale: bo
 </template>
 
 <style scoped lang="scss">
-.soco-applied {
+.ui-results-summary {
   padding: var(--jv-space-3) var(--jv-space-4);
   border: 1px solid var(--jv-color-border);
   border-left: 3px solid var(--jv-color-action-primary);
@@ -46,18 +48,18 @@ defineProps<{ items: readonly AppliedItem[]; updatedAt: number | null; stale: bo
   }
 }
 
-.soco-applied__bar {
+.ui-results-summary__bar {
   margin: 0;
 }
 
-.soco-applied__body {
+.ui-results-summary__body {
   display: flex;
   flex-direction: column;
   gap: var(--jv-space-2);
   min-width: 0;
 }
 
-.soco-applied__heading {
+.ui-results-summary__heading {
   margin: 0;
   color: var(--jv-color-text-muted);
   font-size: var(--jv-font-size-xs);
@@ -66,7 +68,7 @@ defineProps<{ items: readonly AppliedItem[]; updatedAt: number | null; stale: bo
   text-transform: uppercase;
 }
 
-.soco-applied__list {
+.ui-results-summary__list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--jv-space-2);
@@ -74,7 +76,7 @@ defineProps<{ items: readonly AppliedItem[]; updatedAt: number | null; stale: bo
 }
 
 // One chip per filter: a quiet label, then the value in the strong ink.
-.soco-applied__item {
+.ui-results-summary__item {
   display: inline-flex;
   gap: var(--jv-space-2);
   align-items: center;

@@ -113,7 +113,8 @@ describe('app boot', () => {
 
   it('routes not rebuilt are marked legacy; redirects keep the query', async () => {
     const { router } = await start('/');
-    expect(router.resolve('/all-sociolla/search-report').meta.legacy).toBe(true);
+    expect(router.resolve('/all-sociolla/sales').meta.legacy).toBe(true);
+    expect(router.resolve('/all-sociolla/search-report').meta.legacy).toBe(false);
     expect(router.resolve('/').meta.legacy).toBe(false);
     await router.push('/b2b-sociolla/customer-purchase?country_code=id');
     expect(router.currentRoute.value.fullPath).toBe(

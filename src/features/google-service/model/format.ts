@@ -24,15 +24,7 @@ export const formatCount = (v: unknown): string => formatPrice(v);
 export const formatRate = (v: unknown): string =>
   toNumber(v).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/** Legacy `startCase` for column heads made from keys (`operating_system` → `Operating System`). */
-export function startCase(key: string): string {
-  return key
-    .replace(/([a-z\d])([A-Z])/g, '$1 $2')
-    .split(/[^A-Za-z\d]+/)
-    .filter(Boolean)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-}
+export { startCase } from '@/platform/format/text';
 
 /** Sum of a column over rows (legacy footer: numbers summed, text ignored). */
 export const sumOf = (rows: readonly Readonly<Record<string, unknown>>[], key: string): number =>

@@ -8,6 +8,7 @@ import { socoProductView } from '@/features/soco-product';
 import { productWishlistView } from '@/features/product-wishlist';
 import { sinclairFootfallView } from '@/features/sinclair-footfall';
 import { socoDashboardView } from '@/features/soco-dashboard';
+import { searchReportView } from '@/features/search-report';
 import { googleServiceView } from '@/features/google-service';
 import table from './route-table.generated.json';
 
@@ -36,6 +37,7 @@ const REBUILT: Readonly<Record<string, () => Promise<RouteComponent>>> = {
   B2CProductWishlist: productWishlistView,
   SinclairFootfall: sinclairFootfallView,
   SocoDashboard: socoDashboardView,
+  AllSociollaSearchReport: searchReportView,
   GoogleService: googleServiceView,
 };
 

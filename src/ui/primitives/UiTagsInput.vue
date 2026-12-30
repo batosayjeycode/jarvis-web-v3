@@ -67,33 +67,43 @@ function update(value: unknown): void {
   }
 }
 
+// Same chip as UiMultiSelect's tags: a brand-tinted pill with its remove button.
 .ui-tags__tag {
   display: inline-flex;
   gap: 2px;
   align-items: center;
-  min-height: 26px;
-  padding: 0 2px 0 var(--jv-space-2);
-  border: 1px solid var(--jv-color-border);
-  border-radius: var(--jv-radius-xs);
-  background: var(--jv-color-bg-subtle);
+  max-width: 100%;
+  min-height: 24px;
+  padding: 0 3px 0 10px;
+  border: 1px solid color-mix(in srgb, var(--jv-color-action-primary) 22%, var(--jv-color-bg-surface));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--jv-color-action-primary) 8%, var(--jv-color-bg-surface));
   color: var(--jv-color-text-strong);
   font-size: var(--jv-font-size-sm);
 
   &[data-state='active'] {
     outline: 2px solid var(--jv-color-focus-ring);
+    outline-offset: 1px;
   }
+}
+
+.ui-tags__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ui-tags__remove {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   padding: 0;
   border: 0;
-  border-radius: var(--jv-radius-sm);
+  border-radius: 50%;
   background: none;
-  color: var(--jv-color-text-control);
+  color: var(--jv-color-text-muted);
   cursor: pointer;
 
   &:hover {
