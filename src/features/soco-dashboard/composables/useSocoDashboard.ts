@@ -6,11 +6,12 @@
 // The Top tables are loaded whole; sort, page and page size are local. The URL keeps the last searched filters
 // (legacy keys); it refills the form and never loads data. See ../README.md.
 
-import { computed, ref, watch, type ComputedRef, type Ref } from 'vue';
+import { computed, nextTick, ref, watch, type ComputedRef, type Ref } from 'vue';
 import { useRoute, useRouter, type LocationQuery } from 'vue-router';
 import { useQuery, type UseQueryReturnType } from '@tanstack/vue-query';
 import { useSessionStore } from '@/app/session';
 import { checkFreshAccess, hasAccess } from '@/platform/rbac';
+import { saveElementAsPdf } from '@/platform/export';
 import { sameQuery } from '@/platform/url';
 import { countryTimezone } from '@/platform/country';
 import { todayIn } from '@/platform/format/date-presets';
@@ -92,9 +93,9 @@ export interface SocoDashboard {
   tops: TopSection[];
   submit: () => Promise<void>;
   reset: () => Promise<void>;
-  /** PDF: a fresh export-data check, then the browser's print dialog (Save as PDF). */
-  printing: Ref<boolean>;
-  print: () => Promise<void>;
+  /** PDF: a fresh export-data check, then `soco_dashboard.pdf` of the report area is downloaded (legacy). */
+  exportingPdf: Ref<boolean>;
+  exportPdf: (report: HTMLElement | null) => Promise<void>;
 }
 
 export function useSocoDashboard(): SocoDashboard {
@@ -207,19 +208,24 @@ export function useSocoDashboard(): SocoDashboard {
     await router.replace({ path: route.path, query: baseQuery() });
   }
 
-  const printing = ref(false);
-  async function print(): Promise<void> {
-    if (printing.value) return;
-    printing.value = true;
+  const exportingPdf = ref(false);
+  async function exportPdf(report: HTMLElement | null): Promise<void> {
+    if (exportingPdf.value || !report) return;
+    exportingPdf.value = true;
     try {
-      // Printing happens in the browser, so no API call checks export-data: ask the server (legacy checkFreshAccess).
+      // The PDF is drawn in the browser, so no API call checks export-data: ask the server (legacy checkFreshAccess).
       if (!(await checkFreshAccess(http(), ROLE_KEY))) {
         notify(NO_PERMISSION_MESSAGE);
         return;
       }
-      window.print();
+      // `exportingPdf` puts the report in its PDF look (no pagers, the Jarvis link): let it render first.
+      await nextTick();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      await saveElementAsPdf(report, 'soco_dashboard');
+    } catch {
+      notify('The PDF could not be created. Please try again.');
     } finally {
-      printing.value = false;
+      exportingPdf.value = false;
     }
   }
 
@@ -241,7 +247,7 @@ export function useSocoDashboard(): SocoDashboard {
     tops,
     submit,
     reset,
-    printing,
-    print,
+    exportingPdf,
+    exportPdf,
   };
 }

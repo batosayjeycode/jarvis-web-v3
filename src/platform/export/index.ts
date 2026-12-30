@@ -9,6 +9,7 @@ export {
   type ServerExportInput,
   type ServerExportRequest,
 } from './server';
+export { HTML2PDF_SRC, LEGACY_PDF_OPTIONS, saveElementAsPdf } from './pdf';
 export { fetchFile, formatOfLink, linkExpiry, pollDelay, probeFile, waitDeadline, MAX_WAIT_MS } from './poll';
 export {
   chooseStrategy,

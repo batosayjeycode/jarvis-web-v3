@@ -325,4 +325,16 @@ thead .ui-table__cell--sticky-first {
 .ui-table__empty {
   padding: var(--jv-space-5) 0;
 }
+
+// In a PDF (`jv-pdf`, platform/export/pdf) or on paper the idle sort arrows are noise; the active one shows the order.
+// The whole selector sits in :global(): `:global(.jv-pdf) .x` would compile to `.jv-pdf` alone and hide the report.
+:global(.jv-pdf .ui-table__sort-idle) {
+  display: none;
+}
+
+@media print {
+  .ui-table__sort-idle {
+    display: none;
+  }
+}
 </style>

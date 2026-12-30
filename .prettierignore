@@ -6,3 +6,5 @@ package-lock.json
 storybook-static/
 test-results/
 playwright-report/
+# Third-party bundles copied as they are (public/vendor/*/README.md)
+public/vendor/

@@ -19,7 +19,8 @@ const time = computed(() =>
     <div class="ui-result-bar__start">
       <slot />
     </div>
-    <p class="ui-result-bar__time" :class="{ 'ui-result-bar__time--stale': stale }" aria-live="polite">
+    <!-- jv-no-pdf: the pill's mixed colours draw black in a PDF picture; a PDF page prints the time as text. -->
+    <p class="ui-result-bar__time jv-no-pdf" :class="{ 'ui-result-bar__time--stale': stale }" aria-live="polite">
       <template v-if="time">
         <UiIcon :name="stale ? 'alert-triangle' : 'check-circle'" :size="16" />
         <span>

@@ -3,9 +3,26 @@
 import { enableAutoUnmount, flushPromises, type DOMWrapper, type VueWrapper } from '@vue/test-utils';
 import { defineComponent, h } from 'vue';
 import type { InternalAxiosRequestConfig } from 'axios';
+import type * as ExportModuleNs from '@/platform/export';
 import { start, type StartOptions } from '../../helpers/app-harness';
 import { must } from '../../helpers/must';
 import { sessionNamed } from '../../fixtures/sessions';
+
+type ExportModule = typeof ExportModuleNs;
+
+// Records how the report looked at the moment the PDF was drawn (the PDF look ends as soon as it is saved).
+const pdf = vi.hoisted(() => {
+  const seen: { classes: string[]; text: string }[] = [];
+  const save = vi.fn((el: HTMLElement, _name: string) => {
+    seen.push({ classes: [...el.classList], text: el.textContent });
+    return Promise.resolve();
+  });
+  return { save, seen };
+});
+vi.mock('@/platform/export', async (importOriginal) => ({
+  ...(await importOriginal<ExportModule>()),
+  saveElementAsPdf: pdf.save,
+}));
 
 vi.mock('@/ui/chart/echarts', () => ({
   default: defineComponent({
@@ -324,27 +341,55 @@ describe('Top tables', () => {
 });
 
 describe('PDF and permissions', () => {
-  it('PDF re-checks export-data, then opens the print dialog', async () => {
-    const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+  it('PDF re-checks export-data, then downloads soco_dashboard.pdf of the report area (legacy)', async () => {
+    pdf.save.mockClear();
     const { wrapper, requests } = await open(PATH);
     await search(wrapper);
     await must(wrapper.findAll('button').find((b) => b.text() === 'PDF')).trigger('click');
-    await settle();
+    await vi.waitFor(() => {
+      expect(pdf.save).toHaveBeenCalledTimes(1);
+    });
     expect(requests.find((r) => r.url === '/v2/check-permission')?.params).toMatchObject({
       permission: ROLE,
       action: 'export-data',
     });
-    expect(print).toHaveBeenCalledTimes(1);
+    const [element, name] = must(pdf.save.mock.calls[0]);
+    expect(name).toBe('soco_dashboard');
+    // The PDF shows the report area in its PDF look: the Jarvis link and generation time join, the pagers leave.
+    const drawn = must(pdf.seen.at(-1));
+    expect(drawn.classes).toEqual(expect.arrayContaining(['soco-dashboard__report', 'jv-pdf']));
+    expect(drawn.text).toContain('Jarvis link: ');
+    expect(drawn.text).toContain('Data generated on ');
+    await settle();
+    expect(element.classList.contains('jv-pdf')).toBe(false);
+  });
+
+  it('a PDF that fails says so and can be tried again', async () => {
+    pdf.save.mockClear();
+    pdf.save.mockRejectedValueOnce(new Error('The PDF tool could not be loaded.'));
+    const { wrapper, session } = await open(PATH);
+    const toast = vi.spyOn(session, 'toastError');
+    await search(wrapper);
+    const button = must(wrapper.findAll('button').find((b) => b.text() === 'PDF'));
+    await button.trigger('click');
+    await vi.waitFor(() => {
+      expect(toast).toHaveBeenCalledWith('The PDF could not be created. Please try again.');
+    });
+    await settle();
+    await button.trigger('click');
+    await vi.waitFor(() => {
+      expect(pdf.save).toHaveBeenCalledTimes(2);
+    });
   });
 
   it('a revoked export right stops the PDF with a message', async () => {
-    const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+    pdf.save.mockClear();
     const { wrapper, session } = await open(PATH, { allowExport: false });
     const toast = vi.spyOn(session, 'toastError');
     await search(wrapper);
     await must(wrapper.findAll('button').find((b) => b.text() === 'PDF')).trigger('click');
     await settle();
-    expect(print).not.toHaveBeenCalled();
+    expect(pdf.save).not.toHaveBeenCalled();
     expect(toast).toHaveBeenCalledWith('You no longer have permission to export this data.');
   });
 

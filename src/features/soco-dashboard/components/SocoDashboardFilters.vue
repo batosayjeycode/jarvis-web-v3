@@ -24,11 +24,12 @@ const props = defineProps<{
   optionsLoading: { cities: boolean; provinces: boolean; sources: boolean };
   searching: boolean;
   canExport: boolean;
-  printing: boolean;
+  /** The PDF is being made. */
+  exporting: boolean;
   /** PDF needs a finished search. */
   hasResults: boolean;
 }>();
-const emit = defineEmits<{ search: []; reset: []; print: [] }>();
+const emit = defineEmits<{ search: []; reset: []; export: [] }>();
 
 const patch = (change: Partial<SocoFilters>): void => {
   model.value = { ...model.value, ...change };
@@ -128,8 +129,8 @@ const provinceValues = province.values;
         variant="info"
         icon="download"
         :disabled="!hasResults"
-        :loading="printing"
-        @click="emit('print')"
+        :loading="exporting"
+        @click="emit('export')"
       >
         PDF
       </UiButton>

@@ -131,6 +131,32 @@ body {
   display: none;
 }
 
+// While a page draws a report into a PDF file (platform/export/pdf), its report root carries `jv-pdf`: the same
+// screen-only parts leave the picture and the paper-only parts join it.
+.jv-pdf .jv-no-print {
+  display: none !important;
+}
+
+.jv-pdf .jv-print-only {
+  display: block;
+}
+
+// html2canvas (the PDF drawer) measures each word with the page's font, then paints it with a canvas font built
+// from the computed style. A canvas rejects a font holding `tabular-nums` (font-variant) or the system-ui /
+// -apple-system keywords and falls back to 10px sans-serif, so words came out small with wide gaps. Inside a PDF
+// picture: plain numerals, a stack of names a canvas reads (same free families, nothing embedded) and normal
+// spacing. It also draws color-mix() colours black, so parts that rely on them (`jv-no-pdf`) stay out.
+.jv-pdf,
+.jv-pdf * {
+  font-family: Roboto, 'Noto Sans', sans-serif !important;
+  font-variant: normal !important;
+  letter-spacing: normal !important;
+}
+
+.jv-pdf .jv-no-pdf {
+  display: none !important;
+}
+
 @media print {
   .jv-no-print {
     display: none !important;

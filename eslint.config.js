@@ -22,7 +22,14 @@ const noFeatureInternals = {
 export default defineConfigWithVueTs(
   {
     name: 'app/ignores',
-    ignores: ['dist/**', 'coverage/**', 'storybook-static/**', 'node_modules/**', 'tests/fixtures/**'],
+    ignores: [
+      'dist/**',
+      'coverage/**',
+      'storybook-static/**',
+      'node_modules/**',
+      'tests/fixtures/**',
+      'public/vendor/**',
+    ],
   },
   pluginVue.configs['flat/recommended'],
   vueTsConfigs.strictTypeChecked,

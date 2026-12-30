@@ -22,7 +22,7 @@ No backend change is needed.
 ## Permissions
 
 - Page: `soco.dashboard-widget` `read` (route guard; the page also says so if read is missing).
-- PDF: `export-data` (DE-12377), re-checked with `/v2/check-permission` before printing.
+- PDF: `export-data` (DE-12377), re-checked with `/v2/check-permission` before the PDF is made.
 - Config Permission: `general-config.user-roles` `read`, links to `menu_name=soco_dashboard`.
 
 ## Filters and URL
@@ -64,23 +64,22 @@ sent no row for (legacy `buildMonthlySeries`); editing the form never redraws it
 
 ## PDF
 
-The PDF button re-checks export-data, then opens the browser's print dialog, where the user saves the page as a
-PDF. The print layout leaves out the sidebar, top bar, form, pagers and toasts, and adds a "Jarvis link" line so
-whoever reads the PDF can open the same report (legacy). Charts keep their colours; the Top tables print their
-current page.
+As legacy: the PDF button re-checks export-data, then downloads `soco_dashboard.pdf` straight away, drawn with the
+same html2pdf.js v0.9.2 bundle and options legacy uses (A2 portrait, 10 mm margins; `platform/export/pdf`). The
+script is served from `public/vendor/html2pdf/` and loaded on the first PDF only. The PDF holds the report area:
+the applied filters, a "Data generated on … · Jarvis link: …" line (legacy), the three columns and the Top tables
+at their current page, without pagers or the stale notice. Like legacy's, the PDF is a picture, so its text cannot
+be selected. Printing the page (Ctrl+P) gives the same layout through the shared print styles.
 
 ## Deviations from legacy (need product-owner approval)
 
-1. **PDF through the print dialog** instead of a direct `soco_dashboard.pdf` download. Legacy took a picture of
-   the page with the `html2pdf` script; v3 has no such library and adding one needs a new dependency. The print
-   dialog's PDF keeps text selectable.
-2. **Each report shows its own error with Try again.** Legacy showed "No More Content To Load" for a failed report.
-3. **One empty state before the first Search**, instead of an empty placeholder per section.
-4. **Charts draw grouped bars** side by side. Legacy drew the series over each other, largest first (DE-12181);
+1. **Each report shows its own error with Try again.** Legacy showed "No More Content To Load" for a failed report.
+2. **One empty state before the first Search**, instead of an empty placeholder per section.
+3. **Charts draw grouped bars** side by side. Legacy drew the series over each other, largest first (DE-12181);
    grouped bars keep every series visible without hiding any through the legend.
-5. **Month labels read `Nov 2026`** (legacy: `NOVEMBER 2026`).
-6. **The applied-filter line** shows names (Period, Acquisition Source, City/Province; "All" when none) instead of
+4. **Month labels read `Nov 2026`** (legacy: `NOVEMBER 2026`).
+5. **The applied-filter line** shows names (Period, Acquisition Source, City/Province; "All" when none) instead of
    legacy's raw `Filter :` list.
-7. **Report columns stack** below 1280px; three side by side from there.
-8. **"Results from"** shows when the last report answered (legacy had a "Data generated on" line under each chart
-   with the time the chart was drawn).
+6. **Report columns stack** below 1280px; three side by side from there.
+7. **"Results from"** shows when the last report answered (legacy had a "Data generated on" line under each chart
+   with the time the chart was drawn); the PDF keeps the "Data generated on" line.
