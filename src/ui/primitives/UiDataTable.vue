@@ -278,6 +278,17 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
   background: var(--jv-color-bg-surface);
 }
 
+// Whole-pixel row heights: sticky cells are painted on their own layer, which rounds a fractional row edge
+// differently from the scrolling cells, so a 1px row border could vanish or double beside them on dense screens.
+.ui-table__table th,
+.ui-table__table td {
+  line-height: var(--jv-line-height-base);
+
+  @supports (line-height: round(1.5em, 1px)) {
+    line-height: round(calc(var(--jv-line-height-base) * 1em), 1px);
+  }
+}
+
 .ui-table__cell--sticky-last {
   @include bp.up(tablet) {
     box-shadow: inset -1px 0 0 var(--jv-color-border);

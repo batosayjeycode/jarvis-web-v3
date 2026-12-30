@@ -36,6 +36,8 @@ export interface ExportPlan {
   fileName: string;
   /** Permission re-checked right before exporting (never cached). */
   roleKey: string;
+  /** Action re-checked on `roleKey`; `export-data` by default (some menus, e.g. Config Permission, have none). */
+  action?: string;
   formats: readonly ExportFormat[];
   /** Defaults to `server` (legacy behaviour). */
   strategy?: ExportStrategy | 'auto';

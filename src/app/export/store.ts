@@ -202,7 +202,7 @@ export const useExportStore = defineStore('exports', () => {
   async function run(plan: ExportPlan, choice: ExportChoice): Promise<ExportStrategy> {
     const strategy = chooseStrategy(plan, choice.format);
     const http = session.http();
-    if (!(await checkFreshAccess(http, plan.roleKey))) throw new Error(NO_PERMISSION_MESSAGE);
+    if (!(await checkFreshAccess(http, plan.roleKey, plan.action))) throw new Error(NO_PERMISSION_MESSAGE);
     logExport();
 
     if (strategy === 'client') {
