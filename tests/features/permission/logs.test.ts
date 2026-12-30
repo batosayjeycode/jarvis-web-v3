@@ -205,7 +205,10 @@ describe('User Logs tab', () => {
     expect(link.attributes('href')).toBe('https://jarvis.test/soco-dashboard?start_date=2026-12-01&tag=a');
     expect(text(link.element)).toBe('/soco-dashboard');
     expect(wrapper.findAll('thead th').map((h) => text(h.element))).not.toContain('Payload');
-    const toggle = first.find('button.ui-table__toggle');
+    // The toggle sits in the URL Accessed cell, before the path; there is no separate details column.
+    const urlCell = must(first.findAll('td').find((c) => c.text().includes('/soco-dashboard')));
+    const toggle = urlCell.find('.ui-table__expander > button.ui-table__toggle');
+    expect(first.find('.ui-table__toggle-cell').exists()).toBe(false);
     expect(toggle.attributes('aria-expanded')).toBe('false');
     expect(toggle.attributes('aria-label')).toMatch(/^Details for /);
     await toggle.trigger('click');

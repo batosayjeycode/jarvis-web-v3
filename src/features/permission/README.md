@@ -34,8 +34,8 @@ User Logs (legacy rules): the Timestamp range (date and time, country time zone;
 time, whose presets cover whole days) is required and starts at this
 month's first day 00:00 → today 23:59. CSV Download Size needs a download Action; `<N` / `>N` are smaller / larger
 than N KB, a plain number is exact. Download sizes link to the file when one was recorded; URLs link for `url_track`
-and `pre_download_csv`; every row is one line: URL Accessed shows the page path only, and the
-chevron at the row's end opens its details under it (the full URL with Copy URL / Open page, and the payload
+and `pre_download_csv`; every row is one line: URL Accessed shows the page path only, and the chevron
+before the path opens the row's details under it (Expand all / Collapse all act on the page) (the full URL with Copy URL / Open page, and the payload
 parameters).
 
 ## Deviations from legacy (for product-owner approval)

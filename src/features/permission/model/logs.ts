@@ -108,7 +108,7 @@ export const LOG_COLUMNS: readonly DataColumn[] = [
   { key: 'user_name', label: 'User Name', sortable: true },
   { key: 'user_role', label: 'User Role', sortable: true },
   { key: 'action', label: 'Action', sortable: true },
-  { key: 'url', label: 'URL Accessed', sortable: true },
+  { key: 'url', label: 'URL Accessed', sortable: true, expands: true },
   { key: 'filesize', label: 'CSV Size (KB)', sortable: true, align: 'end' },
 ];
 
