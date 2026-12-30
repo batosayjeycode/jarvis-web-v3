@@ -426,34 +426,88 @@
 // ---- tabs ---------------------------------------------------------------------------------------
 // Underline tabs: sentence case, the selected one in ink with a brand bar.
 .jv-tabs {
+  position: relative; // the tabs' offsetParent, so UiTabs can scroll the current one into view
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--jv-space-5);
+  gap: var(--jv-space-1);
   margin: 0;
   padding: 0;
+  overflow-x: auto; // phones: one row that scrolls sideways instead of wrapping
   border-bottom: 1px solid var(--jv-color-border);
   list-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 
   &__tab {
-    margin-bottom: -1px;
-    padding: 10px 2px;
+    position: relative;
+    flex: none;
+    padding: 10px var(--jv-space-4);
     border: 0;
-    border-bottom: 2px solid transparent;
+    border-radius: var(--jv-radius-sm) var(--jv-radius-sm) 0 0;
     background: none;
     color: var(--jv-color-tab-inactive);
     font-weight: 500;
+    white-space: nowrap;
     cursor: pointer;
     transition:
       color var(--jv-motion-fast),
-      border-color var(--jv-motion-fast);
+      background-color var(--jv-motion-fast);
 
-    &:hover {
+    // The underline: 3px of the brand colour, flush with the list's bottom border.
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: transparent;
+      transition: background-color var(--jv-motion-fast);
+    }
+
+    &:hover:not([aria-selected='true']):not(:disabled) {
+      background: var(--jv-color-bg-subtle);
       color: var(--jv-color-text-strong);
     }
 
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    // The current tab: brand text on a faint brand tint, with the brand underline.
     &[aria-selected='true'] {
-      border-bottom-color: var(--jv-color-action-primary);
-      color: var(--jv-color-text-strong);
+      background: color-mix(in srgb, var(--jv-color-action-primary) 8%, var(--jv-color-bg-surface));
+      color: var(--jv-color-action-primary);
+      font-weight: 600;
+
+      &::after {
+        background: var(--jv-color-action-primary);
+      }
+    }
+  }
+
+  // Tabs inside a tab's panel (a second level): underline only, so the two levels read apart.
+  .ui-tabs__panel & {
+    gap: var(--jv-space-2);
+  }
+
+  .ui-tabs__panel &__tab {
+    padding-inline: var(--jv-space-2);
+
+    &[aria-selected='true'] {
+      background: none;
+
+      &::after {
+        height: 2px;
+      }
+    }
+
+    &:hover:not([aria-selected='true']):not(:disabled) {
+      background: none;
     }
   }
 }

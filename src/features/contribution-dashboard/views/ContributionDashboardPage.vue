@@ -70,69 +70,63 @@ const isEmptyResult = computed(() => page.table.value !== null && page.table.val
     <p v-if="!page.tab.value" class="contribution-page__none">
       You don't have access to any Contribution Dashboard tab.
     </p>
-    <template v-else>
+    <UiCard v-else>
       <UiTabs v-model="activeSection" :tabs="tabItems" label="Contribution dashboards">
         <template v-for="item in tabItems" :key="item.value" #[item.value]>
-          <UiCard class="contribution-page__panel">
-            <ContributionFilters
-              v-if="filterModel"
-              v-model="filterModel"
-              :tab="page.tab.value"
-              :time-zone="page.timeZone.value"
-              :stores="page.stores.data.value ?? []"
-              :stores-loading="page.stores.isLoading.value"
-              :brands="page.brands.data.value ?? []"
-              :brands-loading="page.brands.isLoading.value"
-              :searching="search.isLoading.value"
-              :can-export="page.canExport.value"
-              @search="page.submit"
-              @reset="page.reset"
-              @export="exportOpen = true"
-            />
-            <hr class="contribution-page__rule" />
+          <ContributionFilters
+            v-if="filterModel"
+            v-model="filterModel"
+            :tab="page.tab.value"
+            :time-zone="page.timeZone.value"
+            :stores="page.stores.data.value ?? []"
+            :stores-loading="page.stores.isLoading.value"
+            :brands="page.brands.data.value ?? []"
+            :brands-loading="page.brands.isLoading.value"
+            :searching="search.isLoading.value"
+            :can-export="page.canExport.value"
+            @search="page.submit"
+            @reset="page.reset"
+            @export="exportOpen = true"
+          />
+          <hr class="contribution-page__rule" />
 
-            <UiResultBar :updated-at="resultsAt" :stale="stale" />
-            <UiStaleNotice v-if="stale" />
-            <UiEmptyState
-              v-if="search.status.value === 'idle'"
-              variant="first-time"
-              title="Choose your filters, then press Search"
-              :description="`Shows each store's share of the top ${page.tab.value.label.toLowerCase()} items.`"
-            />
-            <UiErrorState
-              v-else-if="search.status.value === 'error'"
-              :status="errorStatus"
-              v-bind="errorText && !errorStatus ? { description: errorText } : {}"
-              @retry="search.retry"
-            />
-            <UiEmptyState
-              v-else-if="isEmptyResult"
-              variant="no-match"
-              title="No contribution data for these filters"
-              description="Try a longer period or fewer stores."
-              @clear-filters="page.reset"
-            />
-            <ContributionTable
-              v-else
-              v-model:sort="sortModel"
-              :columns="page.table.value?.columns ?? []"
-              :rows="page.rows.value"
-              :loading="search.isLoading.value"
-              :caption="`${page.tab.value.label} contribution by store`"
-            />
-          </UiCard>
+          <UiResultBar :updated-at="resultsAt" :stale="stale" />
+          <UiStaleNotice v-if="stale" />
+          <UiEmptyState
+            v-if="search.status.value === 'idle'"
+            variant="first-time"
+            title="Choose your filters, then press Search"
+            :description="`Shows each store's share of the top ${page.tab.value.label.toLowerCase()} items.`"
+          />
+          <UiErrorState
+            v-else-if="search.status.value === 'error'"
+            :status="errorStatus"
+            v-bind="errorText && !errorStatus ? { description: errorText } : {}"
+            @retry="search.retry"
+          />
+          <UiEmptyState
+            v-else-if="isEmptyResult"
+            variant="no-match"
+            title="No contribution data for these filters"
+            description="Try a longer period or fewer stores."
+            @clear-filters="page.reset"
+          />
+          <ContributionTable
+            v-else
+            v-model:sort="sortModel"
+            :columns="page.table.value?.columns ?? []"
+            :rows="page.rows.value"
+            :loading="search.isLoading.value"
+            :caption="`${page.tab.value.label} contribution by store`"
+          />
         </template>
       </UiTabs>
-    </template>
+    </UiCard>
     <ExportDialog v-model:open="exportOpen" :plan="page.exportPlan.value" />
   </div>
 </template>
 
 <style scoped lang="scss">
-.contribution-page__panel {
-  margin-top: var(--jv-space-3);
-}
-
 .contribution-page__rule {
   margin: var(--jv-space-4) 0;
   border: 0;
