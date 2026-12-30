@@ -256,6 +256,35 @@ describe('UiDateRangePicker', () => {
     expect(q('.ui-drp__content')).toBeNull();
   });
 
+  it('presets come in groups; the draft shows its day count and whether it is a preset or a custom range', async () => {
+    const { w } = pickerHost({}, { start: '2026-12-01', end: '2026-12-02' });
+    await w.get('button').trigger('click');
+    await flushPromises();
+    expect(qa('.ui-drp__group-label').map((g) => g.textContent.trim())).toEqual([
+      'Days',
+      'Weeks',
+      'Months',
+      'Quarters',
+      'Years',
+    ]);
+    expect(qa('.ui-drp__preset')).toHaveLength(17);
+    expect(q('.ui-drp__days')?.textContent).toBe('2 days');
+    expect(q('.ui-drp__mode')?.textContent).toBe('Custom range');
+    await click(byText('.ui-drp__preset', 'Last 7 days') ?? null);
+    expect(q('.ui-drp__days')?.textContent).toBe('8 days');
+    expect(q('.ui-drp__mode')?.textContent).toBe('Last 7 days');
+    await click(byText('.ui-drp__preset', 'Yesterday') ?? null);
+    expect(q('.ui-drp__days')?.textContent).toBe('1 day');
+  });
+
+  it('only the allowed presets show, and an empty group is left out', async () => {
+    const { w } = pickerHost({ presets: ['yesterday', 'lastMonth'] });
+    await w.get('button').trigger('click');
+    await flushPromises();
+    expect(qa('.ui-drp__group-label').map((g) => g.textContent.trim())).toEqual(['Days', 'Months']);
+    expect(qa('.ui-drp__preset').map((b) => b.textContent.trim())).toEqual(['Yesterday', 'Last month']);
+  });
+
   it('Cancel discards the draft', async () => {
     const { w, value } = pickerHost({}, { start: '2026-12-01', end: '2026-12-02' });
     await w.get('button').trigger('click');
