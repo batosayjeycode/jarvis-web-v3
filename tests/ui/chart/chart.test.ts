@@ -156,6 +156,14 @@ describe('buildOption (ECharts)', () => {
     expect(at(o, 'grid.outerBoundsContain')).toBe('axisLabel');
   });
 
+  it('line charts keep half the widest category label free on the right, so an edge label is never cut', () => {
+    const long = { ...line, categories: line.categories.map((_, i) => `${String(i + 10)}/Dec/2026`) };
+    const right = at(opt(long), 'grid.right') as number;
+    expect(right).toBeGreaterThan(16);
+    expect(right).toBeGreaterThanOrEqual((11 * 12 * 0.6) / 2);
+    expect(at(opt({ ...long, kind: 'bar' }), 'grid.right')).toBe(16);
+  });
+
   it('line marks: 2px lines, 8px markers, gaps stay gaps; axis tooltip', () => {
     const o = opt(line);
     expect(at(o, 'series.0.lineStyle.width')).toBe(2);

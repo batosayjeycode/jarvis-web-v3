@@ -119,6 +119,11 @@ const LEGEND_ROW = 24;
  * Legend rows when the items wrap within `width` (px). Text width is estimated from the font size (no
  * canvas needed); a wide item takes a row of its own. Unknown width (0) counts as one row.
  */
+/** Estimated width of the widest category label (same 0.6em-per-character estimate as the legend). */
+export function edgeLabelWidth(categories: readonly string[], fontSize: number): number {
+  return categories.reduce((widest, c) => Math.max(widest, c.length * fontSize * 0.6), 0);
+}
+
 export function legendRows(names: readonly string[], width: number, fontSize: number): number {
   if (names.length === 0) return 0;
   if (width <= 0) return 1;
@@ -206,12 +211,16 @@ export function buildOption(spec: ChartSpec, theme: ChartTheme, settings: Option
   }
 
   const stacked = spec.kind === 'bar' && Boolean(spec.stacked);
+  // Lines run edge to edge, so a label centred on the last points hangs past the plot by up to half its width
+  // (ECharts may skip labels, so it is not always the last category): keep that much room on the right.
+  const rightRoom =
+    spec.kind === 'bar' ? 16 : Math.max(16, Math.ceil((edgeLabelWidth(spec.categories, theme.fontSize) + 4) / 2));
   return {
     ...common,
     // Axis labels stay inside the plot box (first/last category labels and long store names included).
     grid: {
       left: 8,
-      right: 16,
+      right: rightRoom,
       top: legendHeight + 16,
       bottom: 8,
       outerBoundsMode: 'same',
@@ -223,7 +232,11 @@ export function buildOption(spec: ChartSpec, theme: ChartTheme, settings: Option
       boundaryGap: spec.kind === 'bar',
       axisLine: { lineStyle: { color: theme.axis } },
       axisTick: { show: false },
-      axisLabel: { ...text, color: theme.muted, hideOverlap: true },
+      axisLabel: {
+        ...text,
+        color: theme.muted,
+        hideOverlap: true,
+      },
     },
     yAxis: {
       type: 'value',
