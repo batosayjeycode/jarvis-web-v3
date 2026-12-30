@@ -5,7 +5,9 @@ import {
   collapseValue,
   expandValue,
   filterOptions,
+  fitTags,
   selectAllFlat,
+  selectedTags,
   summaryLabel,
   toggleNode,
   type MultiOption,
@@ -115,5 +117,26 @@ describe('flat helpers', () => {
   it('selects all enabled visible options, keeping existing values and order', () => {
     expect(selectAllFlat(flat, ['c'])).toEqual(['c', 'a']);
     expect(selectAllFlat([must(flat[1])], [])).toEqual([]);
+  });
+});
+
+describe('selectedTags / fitTags', () => {
+  it('labels values in selection order; an unknown value keeps its raw value', () => {
+    const options: MultiOption[] = [
+      { value: 'a', label: 'Alpha' },
+      { value: 'c', label: 'Gamma' },
+    ];
+    expect(selectedTags(options, ['c', 'a', 'zz'])).toEqual([
+      { value: 'c', label: 'Gamma' },
+      { value: 'a', label: 'Alpha' },
+      { value: 'zz', label: 'zz' },
+    ]);
+  });
+
+  it('fits tags on one line, keeping room for +N; at least one tag always shows', () => {
+    expect(fitTags([], 300, 4, 44)).toBe(0);
+    expect(fitTags([80, 80, 80], 250, 4, 44)).toBe(3); // 248: all fit, no +N needed
+    expect(fitTags([80, 80, 80, 80], 250, 4, 44)).toBe(2); // a third would need 248 + 4 + 44 for +N
+    expect(fitTags([400, 80], 300, 4, 44)).toBe(1); // the first shortens
   });
 });

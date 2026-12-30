@@ -28,12 +28,12 @@ Built on Reka UI (ADR-004, `docs/adr/`):
 Stories: `stories/*.stories.ts` (`npm run storybook`). `tests/ui/stories-a11y.test.ts` runs axe on
 every story in CI (contrast is covered by the token test).
 
-| Primitive           | Roadmap  | Notes                                                                                                                                                                                                                        |
-| ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `UiMultiSelect`     | P1-UI-05 | Flat, grouped or tree (`mode`). Search with highlighted matches, Select all / Clear, live count, virtualized above 200 options, `remote` emits a debounced `search`                                                          |
-| `UiDateRangePicker` | P1-UI-06 | Legacy presets resolved in the country zone (`timeZone`), two-month calendar, optional comparison; a draft until Apply. Model `{ start, end }` in `yyyy-MM-dd`, plus `preset` and `compare`                                  |
-| `UiDataTable`       | P1-UI-04 | Generic table: `v-model:sort` (one sort button per header, `aria-sort`), sticky leading columns (only the first on phones), `<tfoot>` rows, row headers, skeleton while empty, a progress bar (not dimming) while refreshing |
-| `UiTagsInput`       | P1-UI-05 | Free-text tags (Enter adds, labelled remove buttons); the focus ring is on the wrapper via `:focus-within`                                                                                                                   |
+| Primitive           | Roadmap  | Notes                                                                                                                                                                                                                                                                    |
+| ------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `UiMultiSelect`     | P1-UI-05 | Flat, grouped or tree (`mode`). Selections show as removable tags on one control-height line (then "+N") and again in the list; search with highlighted matches, Select all / Clear, check-mark rows, virtualized above 200 options, `remote` emits a debounced `search` |
+| `UiDateRangePicker` | P1-UI-06 | Legacy presets resolved in the country zone (`timeZone`), two-month calendar, optional comparison; a draft until Apply. Model `{ start, end }` in `yyyy-MM-dd`, plus `preset` and `compare`                                                                              |
+| `UiDataTable`       | P1-UI-04 | Generic table: `v-model:sort` (one sort button per header, `aria-sort`), sticky leading columns (only the first on phones), `<tfoot>` rows, row headers, skeleton while empty, a progress bar (not dimming) while refreshing                                             |
+| `UiTagsInput`       | P1-UI-05 | Free-text tags (Enter adds, labelled remove buttons); the focus ring is on the wrapper via `:focus-within`                                                                                                                                                               |
 
 Tree values follow legacy vue-treeselect: a branch whose children are all selected is stored as the
 branch (`treeValue: 'leaf'` stores leaves only). The rules live in `multi-select.ts`.

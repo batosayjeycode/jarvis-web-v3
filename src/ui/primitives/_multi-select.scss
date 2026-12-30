@@ -1,23 +1,70 @@
 // Styles for UiMultiSelect and its list/tree parts (portalled to <body>, so not scoped).
+// The control: an input-looking box, exactly one control height, holding the tags and the open button.
+.ui-ms__control {
+  position: relative;
+  display: flex;
+  gap: var(--jv-space-1);
+  align-items: center;
+  height: var(--jv-control-height);
+  padding-block: 0;
+  cursor: pointer;
+  // The tags never widen the control (a row of them has a large minimum width): it takes its field's width and
+  // shows as many tags as fit, then "+N".
+  contain: inline-size;
+
+  &--filled {
+    padding-left: var(--jv-space-1);
+  }
+
+  &--open {
+    border-color: var(--jv-color-focus-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--jv-color-focus-ring) 18%, transparent);
+  }
+
+  &--disabled {
+    background: var(--jv-color-bg-muted);
+    box-shadow: none;
+    color: var(--jv-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--jv-color-text-danger);
+  }
+}
+
+// The open button: the whole box while empty (placeholder and chevron); just the chevron once tags show.
 .ui-ms__trigger {
   display: flex;
+  flex: 1 1 auto;
+  order: 2;
   gap: var(--jv-space-2);
   align-items: center;
   justify-content: space-between;
-  // Exactly one control height (padding + line height made it 37px), so it lines up with buttons and inputs.
-  height: var(--jv-control-height);
-  padding-block: 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   text-align: left;
-  cursor: pointer;
+  cursor: inherit;
+  outline: 0;
+
+  .ui-ms__control--filled & {
+    flex: none;
+    justify-content: center;
+    width: 24px;
+  }
+
+  > svg {
+    flex: none;
+    color: var(--jv-color-text-control);
+  }
 
   &--placeholder .ui-ms__summary {
     color: var(--jv-color-text-muted);
-  }
-
-  &:disabled {
-    background: var(--jv-color-bg-muted);
-    color: var(--jv-color-text-disabled);
-    cursor: not-allowed;
   }
 }
 
@@ -25,6 +72,61 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.ui-ms__tags {
+  display: flex;
+  flex: 1 1 auto;
+  order: 1;
+  gap: 4px; // TAG_GAP in UiMultiSelect.vue
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+// A selected option in the control or the list: a compact brand-tinted chip with its remove button.
+.ui-ms__tag.ui-tag,
+.ui-ms__selected-tags .ui-tag {
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 24px;
+  border-color: color-mix(in srgb, var(--jv-color-action-primary) 22%, var(--jv-color-bg-surface));
+  background: color-mix(in srgb, var(--jv-color-action-primary) 8%, var(--jv-color-bg-surface));
+  white-space: nowrap;
+
+  > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// The first tag may shorten (ellipsis) so a long name never leaves only "+N".
+.ui-ms__tags .ui-ms__tag:first-child {
+  flex-shrink: 1;
+}
+
+.ui-ms__more {
+  flex: none;
+  min-width: 32px;
+  padding: 2px var(--jv-space-2);
+  border-radius: 999px;
+  background: var(--jv-color-bg-muted);
+  color: var(--jv-color-text-strong);
+  font-size: var(--jv-font-size-xs);
+  font-weight: 600;
+  text-align: center;
+}
+
+// Off-screen copy of every tag at its natural width, for the fit count.
+.ui-ms__measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 4px;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .ui-ms__content {
@@ -39,17 +141,76 @@
   animation: jv-pop var(--jv-motion-fast) ease-out;
 }
 
-.ui-ms__toolbar {
+// In the list: every selection as a tag (three rows, then it scrolls), its count and Clear.
+.ui-ms__selected {
+  margin: var(--jv-space-2) 0 0;
+  padding: var(--jv-space-2);
+  border: 1px solid var(--jv-color-border-subtle);
+  border-radius: var(--jv-radius-md);
+  background: var(--jv-color-bg-subtle);
+}
+
+.ui-ms__selected-head {
   display: flex;
-  gap: var(--jv-space-1);
   align-items: center;
-  margin: var(--jv-space-2) 0;
+  justify-content: space-between;
+  margin-bottom: var(--jv-space-2);
 }
 
 .ui-ms__count {
-  margin-left: auto;
   color: var(--jv-color-text-muted);
+  font-size: var(--jv-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ui-ms__selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jv-space-1);
+  max-height: calc(3 * 24px + 2 * var(--jv-space-1)); // exactly three rows of tags, then it scrolls
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+
+  > li {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+.ui-ms__toolbar {
+  display: flex;
+  align-items: center;
+  margin: var(--jv-space-2) 0 var(--jv-space-1);
+  padding: 0 var(--jv-space-2);
+}
+
+.ui-ms__link {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--jv-color-text-link);
   font-size: var(--jv-font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: var(--jv-radius-xs);
+    outline: 2px solid var(--jv-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    color: var(--jv-color-text-disabled);
+    cursor: not-allowed;
+  }
 }
 
 .ui-ms__empty {
@@ -92,6 +253,29 @@
     color: var(--jv-color-text-disabled);
     cursor: not-allowed;
   }
+
+  // Flat list: a chosen option is tinted and bold, with a check on the right.
+  &[data-state='checked']:not(:has(.ui-ms-item__box)) {
+    background: color-mix(in srgb, var(--jv-color-action-primary) 8%, var(--jv-color-bg-surface));
+    color: var(--jv-color-action-primary);
+    font-weight: 600;
+
+    &[data-highlighted] {
+      background: color-mix(in srgb, var(--jv-color-action-primary) 14%, var(--jv-color-bg-surface));
+    }
+  }
+}
+
+.ui-ms-item__label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ui-ms-item__check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--jv-color-action-primary);
 }
 
 .ui-ms-item__box {

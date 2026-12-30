@@ -67,7 +67,7 @@ function multiHost(props: Record<string, unknown> = {}, initial: string[] = [], 
 }
 
 describe('UiMultiSelect — flat', () => {
-  it('is labelled by its field, shows the placeholder, then the label or a count', async () => {
+  it('is labelled by its field, shows the placeholder, then each selection as a removable tag', async () => {
     const { w, value } = multiHost();
     const trigger = w.get('button');
     expect(w.get('label').attributes('for')).toBe(trigger.attributes('id'));
@@ -75,10 +75,38 @@ describe('UiMultiSelect — flat', () => {
     expect(trigger.text()).toBe('All brands');
     value.value = ['cosrx'];
     await flushPromises();
-    expect(trigger.text()).toBe('COSRX');
+    expect(w.findAll('.ui-ms__tags .ui-tag').map((t) => t.text())).toEqual(['COSRX']);
+    expect(trigger.text()).toBe('COSRX'); // spoken by the open button
     value.value = ['cosrx', 'wardah'];
     await flushPromises();
-    expect(trigger.text()).toBe('2 selected');
+    expect(w.findAll('.ui-ms__tags .ui-tag').map((t) => t.text())).toEqual(['COSRX', 'Wardah']);
+    expect(trigger.text()).toBe('2 selected: COSRX, Wardah');
+  });
+
+  it("a tag's remove button drops that value without opening the list", async () => {
+    const { w, value } = multiHost({}, ['cosrx', 'wardah']);
+    await w.get('button[aria-label="Remove COSRX"]').trigger('click');
+    await flushPromises();
+    expect(value.value).toEqual(['wardah']);
+    expect(q('.ui-ms__content')).toBeNull();
+  });
+
+  it("a click on the control's empty space opens the list, which repeats every selection as removable tags", async () => {
+    const { w, value } = multiHost({}, ['cosrx', 'emina']);
+    await w.get('.ui-ms__control').trigger('click');
+    await flushPromises();
+    expect(q('.ui-ms__content')).not.toBeNull();
+    expect(q('.ui-ms__count')?.textContent).toBe('2 selected');
+    expect(qa('.ui-ms__selected-tags .ui-tag').map((t) => t.textContent.trim())).toEqual(['COSRX', 'Emina']);
+    await click(q('.ui-ms__selected-tags button[aria-label="Remove Emina"]'));
+    expect(value.value).toEqual(['cosrx']);
+    expect(q('.ui-ms__content')).not.toBeNull();
+  });
+
+  it('a disabled control shows its tags without remove buttons', () => {
+    const { w } = multiHost({ disabled: true }, ['cosrx']);
+    expect(w.findAll('.ui-ms__tags .ui-tag').map((t) => t.text())).toEqual(['COSRX']);
+    expect(w.find('.ui-ms__tags button').exists()).toBe(false);
   });
 
   it('names itself with `label` outside a field', () => {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // UiMultiSelect, flat/grouped mode: Reka Listbox (multi, toggle) with its filter input, so arrow
-// keys move through options while typing. Above `virtualizeAbove` options the list is virtualized
+// keys move through options while typing. A chosen option is tinted with a check on the right (no checkboxes). Above `virtualizeAbove` options the list is virtualized
 // (group headings then show as a suffix).
 import { computed } from 'vue';
 import {
@@ -59,11 +59,9 @@ const byValue = computed(() => new Map(props.options.map((o) => [o.value, o])));
         :text-content="(v: string) => byValue.get(v)?.label ?? v"
       >
         <ListboxItem :value="option" :disabled="byValue.get(option)?.disabled ?? false" class="ui-ms-item">
-          <span class="ui-ms-item__box" aria-hidden="true"
-            ><ListboxItemIndicator><UiIcon name="check" :size="12" /></ListboxItemIndicator
-          ></span>
-          <UiHighlight :text="byValue.get(option)?.label ?? option" :query="query" />
+          <UiHighlight class="ui-ms-item__label" :text="byValue.get(option)?.label ?? option" :query="query" />
           <span v-if="byValue.get(option)?.group" class="ui-ms-item__group">{{ byValue.get(option)?.group }}</span>
+          <ListboxItemIndicator class="ui-ms-item__check"><UiIcon name="check" :size="16" /></ListboxItemIndicator>
         </ListboxItem>
       </ListboxVirtualizer>
       <template v-else>
@@ -76,10 +74,8 @@ const byValue = computed(() => new Map(props.options.map((o) => [o.value, o])));
             :disabled="o.disabled ?? false"
             class="ui-ms-item"
           >
-            <span class="ui-ms-item__box" aria-hidden="true"
-              ><ListboxItemIndicator><UiIcon name="check" :size="12" /></ListboxItemIndicator
-            ></span>
-            <UiHighlight :text="o.label" :query="query" />
+            <UiHighlight class="ui-ms-item__label" :text="o.label" :query="query" />
+            <ListboxItemIndicator class="ui-ms-item__check"><UiIcon name="check" :size="16" /></ListboxItemIndicator>
           </ListboxItem>
         </ListboxGroup>
       </template>

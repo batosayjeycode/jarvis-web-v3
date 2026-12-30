@@ -112,3 +112,29 @@ export function selectAllFlat(visible: readonly MultiOption[], values: readonly 
   for (const o of visible) if (!o.disabled && !next.includes(o.value)) next.push(o.value);
   return next;
 }
+
+/** The selected values as tags, in selection order. A value no option knows keeps its raw value as label. */
+export function selectedTags(
+  options: readonly MultiOption[],
+  values: readonly string[],
+): { value: string; label: string }[] {
+  const index = indexByValue(options);
+  return values.map((value) => ({ value, label: index.get(value)?.label ?? value }));
+}
+
+/**
+ * How many tags fit on one line of `available` px, keeping room for a "+N" chip of `moreWidth` px when some
+ * do not fit. At least one tag always shows (it shortens with an ellipsis rather than leaving only "+N").
+ */
+export function fitTags(widths: readonly number[], available: number, gap: number, moreWidth: number): number {
+  let used = 0;
+  let count = 0;
+  for (const [i, width] of widths.entries()) {
+    const next = used + (count ? gap : 0) + width;
+    const rest = widths.length - (i + 1);
+    if (next + (rest ? gap + moreWidth : 0) > available) break;
+    used = next;
+    count += 1;
+  }
+  return widths.length ? Math.max(count, 1) : 0;
+}
