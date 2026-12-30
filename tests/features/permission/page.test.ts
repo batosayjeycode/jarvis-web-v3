@@ -291,13 +291,3 @@ describe('User Role tab', () => {
     expect(wrapper.findAll('th').map((t) => text(t.element))).not.toContain('Action');
   });
 });
-
-describe('tabs not rebuilt yet', () => {
-  it('Password Policy Config links to the current Jarvis with the same section', async () => {
-    const { wrapper } = await open(`${PATH}?section=password-policy-config`);
-    expect(wrapper.text()).toContain('Password Policy Config is still in the current Jarvis');
-    expect(
-      must(wrapper.findAll('a').find((a) => text(a.element) === 'Open Password Policy Config')).attributes('href'),
-    ).toMatch(/\/general-config\/permission\?section=password-policy-config$/);
-  });
-});

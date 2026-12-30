@@ -14,8 +14,6 @@ export interface PermissionTab {
   menuName: string;
   /** Legacy Add New page; only on User and User Role. */
   addNew?: string;
-  /** Rebuilt in v3; the others link to the current Jarvis. */
-  rebuilt: boolean;
 }
 
 export const PERMISSION_TABS: readonly PermissionTab[] = [
@@ -26,7 +24,6 @@ export const PERMISSION_TABS: readonly PermissionTab[] = [
     roleKey: 'general-config.users',
     menuName: 'config_user_page',
     addNew: '/general-config/user/update',
-    rebuilt: true,
   },
   {
     key: 'user-role',
@@ -35,7 +32,6 @@ export const PERMISSION_TABS: readonly PermissionTab[] = [
     roleKey: 'general-config.user-roles',
     menuName: 'config_user_role',
     addNew: '/general-config/user-role/update',
-    rebuilt: true,
   },
   {
     key: 'user-logs',
@@ -43,7 +39,6 @@ export const PERMISSION_TABS: readonly PermissionTab[] = [
     section: 'user-logs',
     roleKey: 'general-config.user-logs',
     menuName: 'config_user_logs',
-    rebuilt: true,
   },
   {
     key: 'password-policy-config',
@@ -51,7 +46,6 @@ export const PERMISSION_TABS: readonly PermissionTab[] = [
     section: 'password-policy-config',
     roleKey: 'general-config.password-policy-configuration',
     menuName: 'config_permission_password_policy_configuration',
-    rebuilt: false,
   },
 ];
 

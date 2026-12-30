@@ -5,12 +5,16 @@
 //   POST /user-roles/copy      { role_name, ref_role_id }: a new role with the reference role's permissions.
 //   DELETE /user-roles/:id     legacy allows it only for a role no user has (total_user_applied 0).
 //   GET /user-logs, /user-logs/count   the User Logs tab.
+//   GET /password-policy-configs       { data: { data: [{ id, key, value }] } }, ordered by id.
+//   PUT /password-policy-configs/:id   { key, value }: the API matches id and key, refuses an empty or negative
+//                                      value, and clears the login policy cache.
 // Rows are parsed with Zod; a malformed row is dropped, as legacy showed what it could.
 
 import { z } from 'zod';
 import type { HttpClient } from '@/platform/http';
 import type { DatasetPage, DatasetSort, DatasetSource } from '@/platform/data';
 import type { LogRow } from '../model/logs';
+import type { PolicyRow } from '../model/password-policy';
 import type { RoleListRow, UserRow } from '../model/rows';
 
 export const USERS_ENDPOINT = '/users';
@@ -321,4 +325,36 @@ export function logsSource(http: HttpClient, filter: string): DatasetSource<LogR
     canSortOnServer: (sort) => Object.hasOwn(LOG_SORT_FIELDS, sort.key),
     defaultCompare: newestFirst,
   };
+}
+
+// ---- Password Policy Config (routes/global-configs.js) ----
+
+export const POLICY_ENDPOINT = '/password-policy-configs';
+export const POLICY_KEY = 'general-config.password-policy-configuration';
+
+const policySchema = z.object({ id: z.union([z.number(), z.string().min(1)]), key: z.string().min(1), value: text });
+const parsePolicy = (raw: unknown): PolicyRow | null => {
+  const p = policySchema.safeParse(raw);
+  return p.success ? { id: String(p.data.id), key: p.data.key, value: p.data.value } : null;
+};
+
+/** Every policy row, in the API's order (by id). */
+export async function fetchPolicies(http: HttpClient, signal?: AbortSignal): Promise<PolicyRow[]> {
+  const response = await http.get<{ data?: { data?: unknown } }>(POLICY_ENDPOINT, signal ? { signal } : {});
+  const rows = response.data.data?.data;
+  return (Array.isArray(rows) ? rows : []).flatMap((raw: unknown) => {
+    const row = parsePolicy(raw);
+    return row ? [row] : [];
+  });
+}
+
+/** Saves a value (validate with valueProblem first); resolves to the stored row. Rejects unless `success: true`. */
+export async function updatePolicy(http: HttpClient, row: PolicyRow, value: string): Promise<PolicyRow> {
+  const response = await http.put<{ success?: unknown; data?: unknown }>(
+    `${POLICY_ENDPOINT}/${encodeURIComponent(row.id)}`,
+    { key: row.key, value },
+    { silent: true, skipCancellation: true },
+  );
+  if (response.data.success !== true) throw new Error('Update failed');
+  return parsePolicy(response.data.data) ?? { ...row, value };
 }

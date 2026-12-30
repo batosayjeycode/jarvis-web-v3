@@ -1210,9 +1210,14 @@
           "name": "Password Policy Configuration"
         }
       ],
-      "redirect": null,
+      "redirect": {
+        "path": "/general-config/permission",
+        "query": {
+          "section": "password-policy-config"
+        }
+      },
       "redirectPreservesQuery": false,
-      "status": "not-started",
+      "status": "in-progress",
       "task": "P4-PAGE-07"
     },
     {
@@ -1233,9 +1238,14 @@
           "name": "Password Policy Configuration"
         }
       ],
-      "redirect": null,
-      "redirectPreservesQuery": false,
-      "status": "not-started",
+      "redirect": {
+        "path": "/general-config/permission",
+        "query": {
+          "section": "password-policy-config"
+        }
+      },
+      "redirectPreservesQuery": true,
+      "status": "in-progress",
       "task": "P4-PAGE-07"
     },
     {
