@@ -1,4 +1,6 @@
 import { mount } from '@vue/test-utils';
+import { h } from 'vue';
+import { must } from '../../helpers/must';
 import { UiDataTable, type DataColumn } from '@/ui/primitives';
 
 const columns: DataColumn[] = [
@@ -39,5 +41,73 @@ describe('UiDataTable header groups', () => {
     const wrapper = mount(UiDataTable, { props: { columns, rows, caption: 'Footfall' } });
     expect(wrapper.findAll('thead tr')).toHaveLength(1);
     expect(wrapper.findAll('colgroup')).toHaveLength(0);
+  });
+});
+
+describe('UiDataTable row details', () => {
+  const detail = { detail: ({ row }: { row: { id: string } }) => h('p', { class: 'd' }, `More about ${row.id}`) };
+
+  it('without a detail slot there is no toggle column', () => {
+    const wrapper = mount(UiDataTable, { props: { columns, rows, caption: 'Footfall' } });
+    expect(wrapper.find('.ui-table__toggle').exists()).toBe(false);
+    expect(wrapper.findAll('thead th')).toHaveLength(columns.length);
+  });
+
+  it('a last-column toggle opens a full-width row under its row, wired with aria-expanded / aria-controls', async () => {
+    const wrapper = mount(UiDataTable, {
+      props: { columns, rows, caption: 'Footfall', detailLabel: (r: { id: string }) => `Details for ${r.id}` },
+      slots: detail,
+    });
+    expect(wrapper.find('thead th:last-child').text()).toBe('Details');
+    const toggle = wrapper.findAll('.ui-table__toggle')[0];
+    expect(toggle?.attributes('aria-expanded')).toBe('false');
+    expect(toggle?.attributes('aria-controls')).toBeUndefined();
+    expect(toggle?.attributes('aria-label')).toBe(`Details for ${must(rows[0]).id}`);
+    await toggle?.trigger('click');
+    const opened = wrapper.find('.ui-table__detail');
+    expect(toggle?.attributes('aria-expanded')).toBe('true');
+    expect(opened.attributes('id')).toBe(toggle?.attributes('aria-controls'));
+    expect(opened.find('td').attributes('colspan')).toBe(String(columns.length + 1));
+    expect(opened.text()).toBe(`More about ${must(rows[0]).id}`);
+    // The details sit right after their row.
+    const bodyRows = wrapper.findAll('tbody tr');
+    expect(bodyRows[1]?.classes()).toContain('ui-table__detail');
+    await toggle?.trigger('click');
+    expect(wrapper.find('.ui-table__detail').exists()).toBe(false);
+  });
+
+  it('hasDetail limits the toggle to some rows; rows that leave the list close', async () => {
+    const two = [...rows, { ...must(rows[0]), id: '2' }];
+    const wrapper = mount(UiDataTable, {
+      props: { columns, rows: two, caption: 'Footfall', hasDetail: (r: { id: string }) => r.id === '1' },
+      slots: detail,
+    });
+    expect(wrapper.findAll('.ui-table__toggle')).toHaveLength(1);
+    expect(wrapper.findAll('tbody td.ui-table__toggle-cell')).toHaveLength(2); // the column stays aligned
+    await wrapper.find('.ui-table__toggle').trigger('click');
+    expect(wrapper.find('.ui-table__detail').exists()).toBe(true);
+    await wrapper.setProps({ rows: two.slice(1) });
+    await wrapper.setProps({ rows: two });
+    expect(wrapper.find('.ui-table__detail').exists()).toBe(false);
+  });
+
+  it('v-model:expanded opens and closes rows from outside, and reports the toggles', async () => {
+    const two = [...rows, { ...must(rows[0]), id: '2' }];
+    const updates: (readonly string[])[] = [];
+    const wrapper = mount(UiDataTable, {
+      props: {
+        columns,
+        rows: two,
+        caption: 'Footfall',
+        expanded: ['1', '2'],
+        'onUpdate:expanded': (v: readonly string[]) => updates.push(v),
+      },
+      slots: detail,
+    });
+    expect(wrapper.findAll('.ui-table__detail')).toHaveLength(2);
+    await wrapper.findAll('.ui-table__toggle')[0]?.trigger('click');
+    expect(updates.at(-1)).toEqual(['2']);
+    await wrapper.setProps({ expanded: [] });
+    expect(wrapper.findAll('.ui-table__detail')).toHaveLength(0);
   });
 });

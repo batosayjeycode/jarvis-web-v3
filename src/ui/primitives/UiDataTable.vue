@@ -3,7 +3,10 @@
 // (`aria-sort`, one button per header), sticky leading columns, footer rows (e.g. Grand Total), a
 // dimension-matched skeleton while loading and an empty slot. The scroll area is keyboard-scrollable.
 // Large-data features (virtual rows, column resize) arrive with the pages that need them.
-import { computed } from 'vue';
+// Optional row details: with a `detail` slot, each row (or each one `hasDetail` allows) gets a last-column
+// toggle (aria-expanded / aria-controls) that opens a full-width row under it, for text too long for a cell.
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { useUiId } from './composables/useId';
 import UiIcon from './UiIcon.vue';
 import UiSkeleton from './UiSkeleton.vue';
 import { nextSort, stickyOffsets, type DataColumn, type DataHeaderGroup, type DataSort } from './data-table';
@@ -24,13 +27,63 @@ const props = withDefaults(
     cellText?: (row: R, column: DataColumn) => string;
     /** Extra class for a body/footer cell (e.g. a colour band that fills the cell). */
     cellClass?: (row: R, column: DataColumn) => string | undefined;
+    /** With a `detail` slot: which rows have details (default all). */
+    hasDetail?: (row: R) => boolean;
+    /** With a `detail` slot: the toggle's accessible name for a row (default "Details"). */
+    detailLabel?: (row: R) => string;
   }>(),
   { footRows: () => [], headerGroups: () => [], loading: false, skeletonRows: 5 },
 );
-defineSlots<{
+const slots = defineSlots<{
   cell?: (props: { row: R; column: DataColumn; text: string; foot: boolean }) => unknown;
   empty?: () => unknown;
+  detail?: (props: { row: R }) => unknown;
 }>();
+
+// Row details: open rows by id (`v-model:expanded` lets the page open or close them all); rows that leave the
+// list (another page, a new search) close.
+const expanded = defineModel<readonly string[]>('expanded', { default: () => [] });
+const withDetail = computed(() => !!slots.detail);
+const detailId = useUiId('row-detail');
+const open = computed(() => new Set(expanded.value));
+watch(
+  () => props.rows.map((r) => r.id),
+  (ids) => {
+    const keep = new Set(ids);
+    if (expanded.value.some((id) => !keep.has(id))) expanded.value = expanded.value.filter((id) => keep.has(id));
+  },
+);
+const rowHasDetail = (row: R): boolean => withDetail.value && (props.hasDetail?.(row) ?? true);
+const isOpen = (row: R): boolean => open.value.has(row.id);
+function toggle(row: R): void {
+  expanded.value = open.value.has(row.id) ? expanded.value.filter((id) => id !== row.id) : [...expanded.value, row.id];
+}
+const span = computed(() => props.columns.length + (withDetail.value ? 1 : 0));
+// Details stay pinned to the visible width while the table scrolls sideways: the scroll area's width is measured
+// (only while some row is open) and the details box is sticky at its left edge with exactly that width.
+const scroller = ref<HTMLElement | null>(null);
+const viewWidth = ref(0);
+let resize: ResizeObserver | null = null;
+watch(
+  () => open.value.size > 0 && scroller.value !== null,
+  (active) => {
+    resize?.disconnect();
+    resize = null;
+    const el = scroller.value;
+    if (!active || !el) return;
+    viewWidth.value = el.clientWidth;
+    if (typeof ResizeObserver === 'function') {
+      resize = new ResizeObserver(() => {
+        viewWidth.value = el.clientWidth;
+      });
+      resize.observe(el);
+    }
+  },
+);
+onBeforeUnmount(() => {
+  resize?.disconnect();
+});
+const detailStyle = computed(() => (viewWidth.value ? { width: `${String(viewWidth.value)}px` } : {}));
 
 const offsets = computed(() => stickyOffsets(props.columns));
 const lastSticky = computed(() => [...offsets.value.keys()].at(-1));
@@ -66,7 +119,7 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
   <div class="ui-table" :class="{ 'ui-table--busy': loading }">
     <div v-if="loading" class="ui-table__busy" aria-hidden="true"></div>
     <div v-if="showEmpty && $slots.empty" class="ui-table__empty"><slot name="empty" /></div>
-    <div v-else class="ui-table__scroll" role="region" :aria-label="caption" tabindex="0">
+    <div v-else ref="scroller" class="ui-table__scroll" role="region" :aria-label="caption" tabindex="0">
       <table class="jv-table ui-table__table" :aria-busy="loading || undefined">
         <caption class="jv-visually-hidden">
           {{
@@ -82,6 +135,7 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
               <td v-if="!group.label" :colspan="group.span" class="ui-table__group-gap"></td>
               <th v-else scope="colgroup" :colspan="group.span" class="ui-table__group">{{ group.label }}</th>
             </template>
+            <td v-if="withDetail" class="ui-table__group-gap"></td>
           </tr>
           <tr>
             <th
@@ -109,6 +163,9 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
               </button>
               <template v-else>{{ column.label }}</template>
             </th>
+            <th v-if="withDetail" scope="col" class="ui-table__toggle-cell">
+              <span class="jv-visually-hidden">Details</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -122,27 +179,48 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
               >
                 <UiSkeleton width="80%" height="14px" />
               </td>
+              <td v-if="withDetail" class="ui-table__toggle-cell"></td>
             </tr>
           </template>
-          <tr v-for="row in rows" v-else :key="row.id">
-            <template v-for="(column, i) in columns" :key="column.key">
-              <th
-                v-if="i === 0"
-                scope="row"
-                :class="[classes(column, i), cellClass?.(row, column)]"
-                :style="cellStyle(column)"
-              >
-                <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
-                  text(row, column)
-                }}</slot>
-              </th>
-              <td v-else :class="[classes(column, i), cellClass?.(row, column)]" :style="cellStyle(column)">
-                <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
-                  text(row, column)
-                }}</slot>
+          <template v-for="row in rows" v-else :key="row.id">
+            <tr :class="{ 'ui-table__row--open': isOpen(row) }">
+              <template v-for="(column, i) in columns" :key="column.key">
+                <th
+                  v-if="i === 0"
+                  scope="row"
+                  :class="[classes(column, i), cellClass?.(row, column)]"
+                  :style="cellStyle(column)"
+                >
+                  <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
+                    text(row, column)
+                  }}</slot>
+                </th>
+                <td v-else :class="[classes(column, i), cellClass?.(row, column)]" :style="cellStyle(column)">
+                  <slot name="cell" :row="row" :column="column" :text="text(row, column)" :foot="false">{{
+                    text(row, column)
+                  }}</slot>
+                </td>
+              </template>
+              <td v-if="withDetail" class="ui-table__toggle-cell">
+                <button
+                  v-if="rowHasDetail(row)"
+                  type="button"
+                  class="ui-table__toggle"
+                  :aria-expanded="isOpen(row)"
+                  :aria-controls="isOpen(row) ? `${detailId}-${row.id}` : undefined"
+                  :aria-label="detailLabel?.(row) ?? 'Details'"
+                  @click="toggle(row)"
+                >
+                  <UiIcon name="chevron-down" :size="16" />
+                </button>
               </td>
-            </template>
-          </tr>
+            </tr>
+            <tr v-if="isOpen(row) && rowHasDetail(row)" :id="`${detailId}-${row.id}`" class="ui-table__detail">
+              <td :colspan="span">
+                <div class="ui-table__detail-box" :style="detailStyle"><slot name="detail" :row="row" /></div>
+              </td>
+            </tr>
+          </template>
         </tbody>
         <tfoot v-if="footRows.length && !showSkeleton">
           <tr v-for="row in footRows" :key="row.id">
@@ -163,6 +241,7 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
                 }}</slot>
               </td>
             </template>
+            <td v-if="withDetail" class="ui-table__toggle-cell"></td>
           </tr>
         </tfoot>
       </table>
@@ -335,6 +414,66 @@ thead .ui-table__cell--sticky-first {
 
 .ui-table__empty {
   padding: var(--jv-space-5) 0;
+}
+
+// Row details: a narrow last column with the toggle; the open row and its details read as one block.
+.ui-table__toggle-cell {
+  width: 40px;
+  min-width: 40px;
+  padding-right: var(--jv-space-2);
+  padding-left: var(--jv-space-2);
+  text-align: center;
+}
+
+.ui-table__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jv-radius-sm);
+  vertical-align: middle;
+  background: none;
+  color: var(--jv-color-text-muted);
+  cursor: pointer;
+
+  :deep(svg) {
+    transition: transform var(--jv-motion-fast) ease-out;
+  }
+
+  &[aria-expanded='true'] :deep(svg) {
+    transform: rotate(180deg);
+  }
+
+  &:hover {
+    background: var(--jv-color-bg-muted);
+    color: var(--jv-color-text-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--jv-color-focus-ring);
+    outline-offset: 1px;
+  }
+}
+
+.ui-table__table tbody > tr.ui-table__row--open > * {
+  border-bottom-color: transparent;
+  background: var(--jv-color-bg-row-hover);
+}
+
+.ui-table__table tbody > tr.ui-table__detail > td {
+  padding: 0;
+  background: var(--jv-color-bg-row-hover);
+  white-space: normal;
+}
+
+.ui-table__detail-box {
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0 var(--jv-space-3) var(--jv-space-3);
 }
 
 // In a PDF (`jv-pdf`, platform/export/pdf) or on paper the idle sort arrows are noise; the active one shows the order.
