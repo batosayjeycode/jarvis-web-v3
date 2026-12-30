@@ -104,13 +104,12 @@ export interface LogRow {
 }
 
 export const LOG_COLUMNS: readonly DataColumn[] = [
-  { key: 'created_at', label: 'Timestamp', sortable: true, width: 168 },
+  { key: 'created_at', label: 'Timestamp', sortable: true },
   { key: 'user_name', label: 'User Name', sortable: true },
   { key: 'user_role', label: 'User Role', sortable: true },
   { key: 'action', label: 'Action', sortable: true },
-  { key: 'url', label: 'URL Accessed', sortable: true, width: 320 },
-  { key: 'payload', label: 'Payload', width: 280 },
-  { key: 'filesize', label: 'CSV Download Size (KB)', sortable: true, align: 'end' },
+  { key: 'url', label: 'URL Accessed', sortable: true },
+  { key: 'filesize', label: 'CSV Size (KB)', sortable: true, align: 'end' },
 ];
 
 /** Legacy shows a link only for these actions (the URL a user opened, or the report a CSV came from). */
@@ -129,6 +128,19 @@ export function payloadOf(url: string): [string, string][] {
   }
 }
 
+/**
+ * The page a log points at, as the table shows it: the path only (`/soco-dashboard`). The host is the same on
+ * every log and the query is the payload; both are in the row's details with the full URL.
+ */
+export function pagePath(url: string): string {
+  try {
+    const u = new URL(url);
+    return u.pathname === '/' ? u.host : decodeURIComponent(u.pathname);
+  } catch {
+    return url.split('?')[0] ?? url;
+  }
+}
+
 const fmt = (n: number): string => n.toLocaleString('en-US');
 
 export function logCellText(row: LogRow, key: string, timeZone: string): string {
@@ -137,10 +149,6 @@ export function logCellText(row: LogRow, key: string, timeZone: string): string 
       return formatCountryDate(row.created_at, timeZone);
     case 'filesize':
       return row.filesize === null ? '' : fmt(row.filesize);
-    case 'payload':
-      return payloadOf(row.url)
-        .map(([k, v]) => `${k}: ${v}`)
-        .join(', ');
     case 'user_name':
     case 'user_role':
     case 'action':

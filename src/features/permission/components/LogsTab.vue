@@ -1,12 +1,13 @@
 <script setup lang="ts">
 // User Logs tab (legacy permission.vue `section=user-logs`): the logs matching the filters, loaded in chunks.
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { ExportDialog } from '@/app/export';
 import { DatasetChangedError } from '@/platform/data';
 import {
   UiDataTable,
   UiEmptyState,
   UiErrorState,
+  UiButton,
   UiPagination,
   UiResultBar,
   UiStaleNotice,
@@ -14,7 +15,16 @@ import {
   type DataSort,
 } from '@/ui/primitives';
 import { useLogsTab } from '../composables/useLogsTab';
-import { hasFile, LOG_COLUMNS, LOG_FILTERS, logCellText, linksUrl, payloadOf, type LogRow } from '../model/logs';
+import {
+  hasFile,
+  LOG_COLUMNS,
+  LOG_FILTERS,
+  logCellText,
+  linksUrl,
+  payloadOf,
+  pagePath,
+  type LogRow,
+} from '../model/logs';
 import TabFiltersForm from './TabFiltersForm.vue';
 
 const tab = useLogsTab();
@@ -69,6 +79,40 @@ const pageSizeModel = computed({
   },
 });
 const text = (row: LogRow, column: DataColumn): string => logCellText(row, column.key, tab.timeZone.value);
+const TIME_COLUMN: DataColumn = { key: 'created_at', label: 'Timestamp' };
+
+// Row details: the full URL (copy / open) and its parameters, under the row.
+const hasDetail = (row: LogRow): boolean => row.url !== '';
+// Open rows on this page; Expand all / Collapse all act on the rows shown (paging closes them).
+const expanded = ref<string[]>([]);
+const expandable = computed(() => table.visibleRows.value.filter(hasDetail).map((r) => r.id));
+const allOpen = computed(
+  () => expandable.value.length > 0 && expandable.value.every((id) => expanded.value.includes(id)),
+);
+const expandAll = (): void => {
+  expanded.value = [...expandable.value];
+};
+const collapseAll = (): void => {
+  expanded.value = [];
+};
+const detailLabel = (row: LogRow): string => `Details for ${row.user_name}, ${text(row, TIME_COLUMN)}`;
+const copied = ref<string | null>(null);
+let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+async function copyUrl(row: LogRow): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(row.url);
+    copied.value = row.id;
+    clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(() => {
+      copied.value = null;
+    }, 2000);
+  } catch {
+    tab.notify('The URL could not be copied; select it and copy it instead.');
+  }
+}
+onBeforeUnmount(() => {
+  clearTimeout(copiedTimer);
+});
 </script>
 
 <template>
@@ -96,6 +140,14 @@ const text = (row: LogRow, column: DataColumn): string => logCellText(row, colum
           >
         </template>
       </p>
+      <div v-if="expandable.length && !chunkError" class="logs-tab__tools" role="group" aria-label="Row details">
+        <UiButton size="sm" variant="ghost" icon="chevron-down" :disabled="allOpen" @click="expandAll">
+          Expand all
+        </UiButton>
+        <UiButton size="sm" variant="ghost" icon="chevron-up" :disabled="expanded.length === 0" @click="collapseAll">
+          Collapse all
+        </UiButton>
+      </div>
     </UiResultBar>
     <UiStaleNotice v-if="stale" />
 
@@ -103,7 +155,7 @@ const text = (row: LogRow, column: DataColumn): string => logCellText(row, colum
       v-if="logs.status.value === 'idle'"
       variant="first-time"
       title="Choose a period, then press Search"
-      description="Lists what users opened and downloaded in the period, newest first, with a summary below."
+      description="Lists what users opened and downloaded in the period, newest first."
     />
     <UiErrorState
       v-else-if="logs.status.value === 'error'"
@@ -127,28 +179,26 @@ const text = (row: LogRow, column: DataColumn): string => logCellText(row, colum
     <template v-else>
       <UiDataTable
         v-model:sort="sortModel"
+        v-model:expanded="expanded"
         :columns="columns"
         :rows="table.visibleRows.value"
         :cell-text="text"
         :loading="logs.isLoading.value || table.loading.value"
         caption="User logs"
+        :has-detail="hasDetail"
+        :detail-label="detailLabel"
       >
         <template #cell="{ row, column, text: cell }">
+          <!-- The page path only, on one line; the full URL and its parameters are in the row's details. -->
           <a
             v-if="column.key === 'url' && linksUrl(row) && row.url"
             :href="row.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="logs-tab__url"
-            >{{ cell }}</a
+            class="logs-tab__path"
+            >{{ pagePath(row.url) }}</a
           >
-          <span v-else-if="column.key === 'url'" class="logs-tab__url">{{ cell }}</span>
-          <dl v-else-if="column.key === 'payload' && payloadOf(row.url).length" class="logs-tab__payload">
-            <div v-for="([key, value], i) in payloadOf(row.url)" :key="i" class="logs-tab__pair">
-              <dt>{{ key }}</dt>
-              <dd>{{ value }}</dd>
-            </div>
-          </dl>
+          <span v-else-if="column.key === 'url'" class="logs-tab__path">{{ pagePath(row.url) }}</span>
           <a
             v-else-if="column.key === 'filesize' && hasFile(row)"
             :href="row.fileurl"
@@ -158,6 +208,40 @@ const text = (row: LogRow, column: DataColumn): string => logCellText(row, colum
             >{{ cell }}</a
           >
           <template v-else>{{ cell }}</template>
+        </template>
+        <template #detail="{ row }">
+          <div class="logs-detail">
+            <section class="logs-detail__block" :aria-label="`Full URL, ${detailLabel(row)}`">
+              <p class="logs-detail__label">Full URL</p>
+              <p class="logs-detail__url">{{ row.url }}</p>
+              <div class="logs-detail__actions">
+                <UiButton size="sm" icon="copy" @click="copyUrl(row)">
+                  {{ copied === row.id ? 'Copied' : 'Copy URL' }}
+                </UiButton>
+                <a
+                  v-if="linksUrl(row)"
+                  :href="row.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="jv-button jv-button--sm"
+                  >Open page</a
+                >
+              </div>
+              <span class="jv-visually-hidden" aria-live="polite">{{ copied === row.id ? 'URL copied' : '' }}</span>
+            </section>
+            <section class="logs-detail__block" :aria-label="`Payload, ${detailLabel(row)}`">
+              <p class="logs-detail__label">
+                Payload <span class="logs-detail__count">{{ payloadOf(row.url).length }}</span>
+              </p>
+              <dl v-if="payloadOf(row.url).length" class="logs-detail__params">
+                <div v-for="([key, value], i) in payloadOf(row.url)" :key="i" class="logs-detail__param">
+                  <dt>{{ key }}</dt>
+                  <dd>{{ value || '(empty)' }}</dd>
+                </div>
+              </dl>
+              <p v-else class="logs-detail__none">No parameters in this URL.</p>
+            </section>
+          </div>
         </template>
       </UiDataTable>
       <UiPagination
@@ -187,6 +271,11 @@ const text = (row: LogRow, column: DataColumn): string => logCellText(row, colum
   border-top: 1px solid var(--jv-color-border);
 }
 
+.logs-tab__tools {
+  display: flex;
+  gap: var(--jv-space-1);
+}
+
 .logs-tab__count,
 .logs-tab__note {
   margin: 0;
@@ -198,29 +287,102 @@ const text = (row: LogRow, column: DataColumn): string => logCellText(row, colum
   margin-top: var(--jv-space-2);
 }
 
-.logs-tab__url {
+.logs-tab__path {
+  display: block;
+  max-width: 228px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Date and time on one line, so every row has the same height.
+.logs-tab :deep(tbody th[scope='row']) {
+  white-space: nowrap;
+}
+
+// Row details: the full URL beside its parameters (stacked on narrow screens). The table keeps them in view while
+// it scrolls sideways.
+.logs-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--jv-space-4) var(--jv-space-6);
+  max-width: 960px;
+  padding: var(--jv-space-3) var(--jv-space-4);
+  border: 1px solid var(--jv-color-border);
+  border-radius: var(--jv-radius-md);
+  background: var(--jv-color-bg-surface);
+
+  @include bp.up(tablet) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.logs-detail__label {
+  display: flex;
+  gap: var(--jv-space-2);
+  align-items: center;
+  margin: 0 0 var(--jv-space-2);
+  color: var(--jv-color-text-muted);
+  font-size: var(--jv-font-size-xs);
+  font-weight: var(--jv-font-weight-heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.logs-detail__count {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--jv-color-bg-muted);
+  color: var(--jv-color-text-strong);
+  letter-spacing: 0;
+}
+
+.logs-detail__url {
+  margin: 0 0 var(--jv-space-2);
+  font-size: var(--jv-font-size-sm);
   overflow-wrap: anywhere;
 }
 
-.logs-tab__payload {
+.logs-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jv-space-2);
+}
+
+.logs-detail__params {
   display: grid;
-  gap: 2px;
+  gap: 0;
+  max-height: 240px;
   margin: 0;
+  overflow-y: auto;
   font-size: var(--jv-font-size-sm);
 }
 
-.logs-tab__pair {
+.logs-detail__param {
   display: grid;
-  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
-  gap: var(--jv-space-2);
+  grid-template-columns: minmax(96px, 2fr) minmax(0, 3fr);
+  gap: var(--jv-space-3);
+  padding: var(--jv-space-1) 0;
+  border-bottom: 1px solid var(--jv-color-border-row);
+
+  &:last-child {
+    border-bottom: 0;
+  }
 
   dt {
     color: var(--jv-color-text-muted);
+    overflow-wrap: anywhere;
   }
 
   dd {
     margin: 0;
     overflow-wrap: anywhere;
   }
+}
+
+.logs-detail__none {
+  margin: 0;
+  color: var(--jv-color-text-muted);
+  font-size: var(--jv-font-size-sm);
 }
 </style>

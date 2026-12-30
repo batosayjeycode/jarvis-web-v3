@@ -12,6 +12,7 @@ import {
   logsInvalidReason,
   payloadOf,
   sizeRule,
+  pagePath,
 } from '@/features/permission/model/logs';
 import { logSortParam } from '@/features/permission/api/permission';
 import { valuesFromQuery } from '@/features/permission/model/filters';
@@ -87,6 +88,13 @@ describe('User Logs model', () => {
     expect(logSortParam(null)).toBe('-created_at,-_id');
     expect(logSortParam({ key: 'filesize', direction: 'asc' })).toBe('filesize,_id');
     expect(logSortParam({ key: 'payload', direction: 'asc' })).toBe('-created_at,-_id');
+  });
+
+  it('the table shows the page path only', () => {
+    expect(pagePath('https://jarvis.test/soco/review?brand=a#top')).toBe('/soco/review');
+    expect(pagePath('https://jarvis.test/b2c%20x/list')).toBe('/b2c x/list');
+    expect(pagePath('https://jarvis.test/?a=1')).toBe('jarvis.test');
+    expect(pagePath('/relative?a=1')).toBe('/relative');
   });
 
   it('payload is the URL query', () => {
@@ -192,14 +200,61 @@ describe('User Logs tab', () => {
     const { wrapper } = await open(PATH);
     await search(wrapper);
     const first = must(wrapper.findAll('tbody tr')[0]);
-    expect(first.find('a').attributes('href')).toBe('https://jarvis.test/soco-dashboard?start_date=2026-12-01&tag=a');
-    expect(first.findAll('dt').map((d) => text(d.element))).toEqual(['start_date', 'tag']);
+    // The page path only; the full URL and its parameters open under the row.
+    const link = first.find('a');
+    expect(link.attributes('href')).toBe('https://jarvis.test/soco-dashboard?start_date=2026-12-01&tag=a');
+    expect(text(link.element)).toBe('/soco-dashboard');
+    expect(wrapper.findAll('thead th').map((h) => text(h.element))).not.toContain('Payload');
+    const toggle = first.find('button.ui-table__toggle');
+    expect(toggle.attributes('aria-expanded')).toBe('false');
+    expect(toggle.attributes('aria-label')).toMatch(/^Details for /);
+    await toggle.trigger('click');
+    await settle();
+    expect(toggle.attributes('aria-expanded')).toBe('true');
+    const detail = wrapper.find(`#${must(toggle.attributes('aria-controls'))}`);
+    expect(text(detail.find('.logs-detail__url').element)).toBe(
+      'https://jarvis.test/soco-dashboard?start_date=2026-12-01&tag=a',
+    );
+    expect(detail.findAll('dt').map((d) => text(d.element))).toEqual(['start_date', 'tag']);
+    expect(detail.findAll('dd').map((d) => text(d.element))).toEqual(['2026-12-01', 'a']);
+    expect(detail.find('a').text()).toBe('Open page');
+    // Copy URL puts the full URL on the clipboard and says so.
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    await must(detail.findAll('button').find((b) => b.text().includes('Copy URL'))).trigger('click');
+    await settle();
+    expect(writeText).toHaveBeenCalledWith('https://jarvis.test/soco-dashboard?start_date=2026-12-01&tag=a');
+    expect(detail.text()).toContain('Copied');
+    await toggle.trigger('click');
+    await settle();
+    expect(wrapper.find('.ui-table__detail').exists()).toBe(false);
     expect(text(first.element)).toContain('30/Dec/2026 10:00:00');
     const second = must(wrapper.findAll('tbody tr')[1]);
     expect(second.find('a[aria-label="Download the 2,048 KB file"]').attributes('href')).toBe(
       'https://files.test/report.csv',
     );
     expect(must(wrapper.findAll('tbody tr')[2]).find('a').exists()).toBe(false); // view_page: no link
+  });
+
+  it('Expand all opens every row on the page, Collapse all closes them; paging closes them too', async () => {
+    const { wrapper } = await open(PATH);
+    await search(wrapper);
+    const button = (label: string) => must(wrapper.findAll('.logs-tab__tools button').find((b) => b.text() === label));
+    expect(button('Collapse all').attributes('disabled')).toBeDefined();
+    await button('Expand all').trigger('click');
+    await settle();
+    expect(wrapper.findAll('.ui-table__detail')).toHaveLength(10);
+    expect(wrapper.findAll('button.ui-table__toggle[aria-expanded="true"]')).toHaveLength(10);
+    expect(button('Expand all').attributes('disabled')).toBeDefined();
+    await button('Collapse all').trigger('click');
+    await settle();
+    expect(wrapper.findAll('.ui-table__detail')).toHaveLength(0);
+    await button('Expand all').trigger('click');
+    await settle();
+    await must(wrapper.findAll('.ui-pagination button').find((b) => b.text().includes('Next'))).trigger('click');
+    await settle();
+    expect(wrapper.findAll('.ui-table__detail')).toHaveLength(0);
+    expect(button('Collapse all').attributes('disabled')).toBeDefined();
   });
 
   it('an invalid size filter is reported and nothing is requested', async () => {

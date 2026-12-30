@@ -34,7 +34,9 @@ User Logs (legacy rules): the Timestamp range (date and time, country time zone;
 time, whose presets cover whole days) is required and starts at this
 month's first day 00:00 → today 23:59. CSV Download Size needs a download Action; `<N` / `>N` are smaller / larger
 than N KB, a plain number is exact. Download sizes link to the file when one was recorded; URLs link for `url_track`
-and `pre_download_csv`; Payload lists the URL's query parameters.
+and `pre_download_csv`; every row is one line: URL Accessed shows the page path only, and the
+chevron at the row's end opens its details under it (the full URL with Copy URL / Open page, and the payload
+parameters).
 
 ## Deviations from legacy (for product-owner approval)
 
@@ -57,5 +59,8 @@ and `pre_download_csv`; Payload lists the URL's query parameters.
 8. **User Logs Action is a choice** of the five stored values, matched exactly. Legacy matched any part of a typed
    text, or exactly with `action=<value>`; a legacy link's Action is mapped onto the choice when it names one action.
 9. **Timestamp To includes its whole minute** (…:59.999). Legacy ended at second 0 of that minute.
-10. Edit, Permission and Add New open the legacy pages (`/general-config/user/update`, `/general-config/user-role/…`),
+10. **No Payload column; URL Accessed shows the path.** Legacy showed the full URL and every parameter in two
+    columns, so rows grew several lines tall. The full URL and the parameters are in each row's details instead,
+    and the size column is titled "CSV Size (KB)" (legacy "CSV Download Size (KB)") so the table fits a laptop.
+11. Edit, Permission and Add New open the legacy pages (`/general-config/user/update`, `/general-config/user-role/…`),
     which are not rebuilt yet.
