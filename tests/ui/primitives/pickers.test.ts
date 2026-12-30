@@ -359,6 +359,74 @@ describe('UiDateRangePicker', () => {
     expect(w.get('button').text()).toContain('vs 11/Dec/2026 – 18/Dec/2026');
   });
 
+  describe('with a time of day', () => {
+    const range = { start: '2026-12-01', end: '2026-12-02', startTime: '08:30', endTime: '17:45' };
+    const timeSelect = (name: string): HTMLElement => must(q(`.ui-drp__times button[aria-label="${name}"]`), name);
+    async function choose(name: string, option: string): Promise<void> {
+      timeSelect(name).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      await flushPromises();
+      const item = must(byText('[role="option"]', option), option);
+      item.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerType: 'mouse' }));
+      await flushPromises();
+    }
+
+    it('shows both times on the trigger and in the draft; the field label names only the trigger', async () => {
+      const { w } = pickerHost({ withTime: true }, range);
+      const trigger = w.get('button');
+      expect(trigger.text()).toBe('01/Dec/2026 08:30 – 02/Dec/2026 17:45');
+      await trigger.trigger('click');
+      await flushPromises();
+      expect(q('.ui-drp__draft')?.textContent).toBe('01/Dec/2026 08:30 – 02/Dec/2026 17:45');
+      expect(timeSelect('Start hour').textContent.trim()).toBe('08');
+      expect(timeSelect('Start minute').textContent.trim()).toBe('30');
+      expect(timeSelect('End hour').textContent.trim()).toBe('17');
+      expect(timeSelect('End minute').textContent.trim()).toBe('45');
+      // The selects have their own ids, not the field's.
+      const ids = qa('.ui-drp__times button').map((b) => b.id);
+      expect(ids).not.toContain(trigger.attributes('id'));
+      expect(new Set(ids).size).toBe(4);
+    });
+
+    it('a changed time is applied with the dates', async () => {
+      const { w, value } = pickerHost({ withTime: true }, range);
+      await w.get('button').trigger('click');
+      await flushPromises();
+      await choose('Start hour', '06');
+      await choose('End minute', '59');
+      await click(byText('button', 'Apply') ?? null);
+      expect(value.value).toEqual({ ...range, startTime: '06:30', endTime: '17:59' });
+    });
+
+    it('a preset covers whole days: 00:00 to 23:59', async () => {
+      const { w, value } = pickerHost({ withTime: true }, range);
+      await w.get('button').trigger('click');
+      await flushPromises();
+      await click(byText('.ui-drp__preset', 'Yesterday') ?? null);
+      await click(byText('button', 'Apply') ?? null);
+      expect(value.value).toEqual({ start: '2026-12-25', end: '2026-12-25', startTime: '00:00', endTime: '23:59' });
+    });
+
+    it('on one day the end time cannot be before the start time', async () => {
+      const { w, value } = pickerHost(
+        { withTime: true },
+        { start: '2026-12-01', end: '2026-12-01', startTime: '10:00', endTime: '12:00' },
+      );
+      await w.get('button').trigger('click');
+      await flushPromises();
+      await choose('End hour', '09');
+      expect(q('.ui-drp__time-error')?.textContent).toBe('On one day, the end time must not be before the start time.');
+      expect(byText('button', 'Apply')?.hasAttribute('disabled')).toBe(true);
+      expect(value.value?.endTime).toBe('12:00');
+    });
+
+    it('without withTime there are no time selects and the model has no times', async () => {
+      const { w } = pickerHost({}, range);
+      await w.get('button').trigger('click');
+      await flushPromises();
+      expect(q('.ui-drp__times')).toBeNull();
+    });
+  });
+
   it('presets resolve in the country zone, not the device zone', async () => {
     // 00:30 on 26 Dec in Jakarta is 25 Dec in UTC: Yesterday must be 25 Dec.
     const { w, value } = pickerHost({ now: () => new Date('2026-12-25T17:30:00Z') });

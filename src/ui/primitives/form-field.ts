@@ -11,10 +11,18 @@ export interface FormFieldContext {
   labelled: boolean;
 }
 
-const KEY: InjectionKey<FormFieldContext> = Symbol('ui-form-field');
+const KEY: InjectionKey<FormFieldContext | null> = Symbol('ui-form-field');
 
 export const provideFormField = (ctx: FormFieldContext): void => {
   provide(KEY, ctx);
+};
+
+/**
+ * For a control that contains other controls (a picker with its own selects): the field's label names the
+ * outer control only, so the inner ones fall back to their own ids and labels.
+ */
+export const isolateFormField = (): void => {
+  provide(KEY, null);
 };
 
 /** Inside a UiFormField: its context. Standalone: the control's own values. */

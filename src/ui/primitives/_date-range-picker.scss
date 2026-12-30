@@ -450,3 +450,37 @@
   color: var(--jv-color-text-muted);
   font-size: var(--jv-font-size-sm);
 }
+
+// Time of day for each end (withTime): under the calendar, one row per end on phones.
+.ui-drp__times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jv-space-2) var(--jv-space-6);
+  margin: var(--jv-space-3) 0 0;
+  padding: var(--jv-space-3) 0 0;
+  border-top: 1px solid var(--jv-color-border);
+}
+
+.ui-drp__time {
+  display: flex;
+  gap: var(--jv-space-1);
+  align-items: center;
+
+  .ui-select__trigger {
+    width: 4.5rem;
+  }
+}
+
+.ui-drp__time-label {
+  min-width: 5.5rem;
+  color: var(--jv-color-text-strong);
+  font-size: var(--jv-font-size-sm);
+  font-weight: var(--jv-font-weight-heading);
+}
+
+.ui-drp__time-error {
+  width: 100%;
+  margin: 0;
+  color: var(--jv-color-text-danger, var(--jv-color-danger));
+  font-size: var(--jv-font-size-sm);
+}

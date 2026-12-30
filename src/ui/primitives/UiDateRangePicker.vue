@@ -2,7 +2,8 @@
 // Date-range picker (roadmap P1-UI-06): presets (legacy list, resolved in the country zone), a
 // two-month range calendar (Reka RangeCalendar: arrow keys by day, PageUp/PageDown by month) and
 // an optional comparison range. Changes are a draft until Apply, like the legacy picker's Validate.
-// The model is the API format (`yyyy-MM-dd`); `preset` keeps a relative choice relative.
+// The model is the API format (`yyyy-MM-dd`); `preset` keeps a relative choice relative. With `withTime`, an
+// hour and a minute for each end sit under the calendar and are applied with the dates (`startTime`/`endTime`).
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
 import { fromDate, parseDate, toCalendarDate, type DateValue } from '@internationalized/date';
 import {
@@ -32,7 +33,8 @@ import {
   type CompareMode,
   type DatePresetKey,
 } from '@/platform/format/date-presets';
-import { useFormField } from './form-field';
+import UiSelect, { type SelectOption } from './UiSelect.vue';
+import { isolateFormField, useFormField } from './form-field';
 import type { DateRangeValue } from './date-range';
 import { useUiId } from './composables/useId';
 
@@ -54,6 +56,8 @@ const props = withDefaults(
     disabled?: boolean;
     invalid?: boolean;
     now?: () => Date;
+    /** Also pick a time of day for each end. */
+    withTime?: boolean;
   }>(),
   {
     label: 'Date range',
@@ -64,6 +68,7 @@ const props = withDefaults(
     disabled: false,
     invalid: false,
     now: () => new Date(),
+    withTime: false,
   },
 );
 
@@ -79,6 +84,7 @@ onBeforeUnmount(() => tabletList?.removeEventListener('change', onTabletChange))
 const monthsShown = computed(() => (isTablet.value ? props.numberOfMonths : 1));
 
 const field = useFormField({ id: useUiId('daterange'), invalid: () => props.invalid, required: () => false });
+isolateFormField(); // the field's label names the trigger, not the time selects inside
 const open = ref(false);
 const presetList = computed(() => DATE_PRESETS.filter((p) => props.presets.includes(p.key)));
 // Presets in groups (days, weeks, months, quarters, years) so 17 of them scan quickly; a group with none of the
@@ -117,6 +123,29 @@ const draftStart = shallowRef<DateValue | undefined>();
 const draftEnd = shallowRef<DateValue | undefined>();
 const draftPreset = ref<DatePresetKey | null>(null);
 const draftCompare = ref<CompareMode | null>(null);
+const DAY_START = '00:00';
+const DAY_END = '23:59';
+const draftStartTime = ref(DAY_START);
+const draftEndTime = ref(DAY_END);
+const pad = (n: number): string => String(n).padStart(2, '0');
+const HOURS: SelectOption[] = Array.from({ length: 24 }, (_, i) => ({ value: pad(i), label: pad(i) }));
+const MINUTES: SelectOption[] = Array.from({ length: 60 }, (_, i) => ({ value: pad(i), label: pad(i) }));
+const TIME = /^([01]\d|2[0-3]):([0-5]\d)$/;
+const validTime = (t: string | undefined, fallback: string): string => (t && TIME.test(t) ? t : fallback);
+/** One part (0 hour, 1 minute) of a draft time, as a select model. */
+const timePart = (time: typeof draftStartTime, part: 0 | 1) =>
+  computed<string | null>({
+    get: () => time.value.split(':')[part] ?? '00',
+    set: (v) => {
+      if (v === null) return;
+      const [h = '00', m = '00'] = time.value.split(':');
+      time.value = part === 0 ? `${v}:${m}` : `${h}:${v}`;
+    },
+  });
+const startHour = timePart(draftStartTime, 0);
+const startMinute = timePart(draftStartTime, 1);
+const endHour = timePart(draftEndTime, 0);
+const endMinute = timePart(draftEndTime, 1);
 const calendar = computed({
   get: () => ({ start: draftStart.value, end: draftEnd.value }),
   set: (range: { start?: DateValue | undefined; end?: DateValue | undefined }) => {
@@ -144,6 +173,8 @@ watch(open, (isOpen) => {
   draftEnd.value = toDate(model.value?.end);
   draftPreset.value = preset.value;
   draftCompare.value = compare.value;
+  draftStartTime.value = validTime(model.value?.startTime, DAY_START);
+  draftEndTime.value = validTime(model.value?.endTime, DAY_END);
   placeholderMonth.value = draftEnd.value ?? todayInZone();
 });
 
@@ -152,21 +183,40 @@ function pickPreset(key: DatePresetKey): void {
   draftStart.value = toDate(range.start_date);
   draftEnd.value = toDate(range.end_date);
   draftPreset.value = key;
+  draftStartTime.value = DAY_START; // a preset covers whole days
+  draftEndTime.value = DAY_END;
   if (draftEnd.value) placeholderMonth.value = draftEnd.value;
 }
 
-const canApply = computed(() => !!draftStart.value && !!draftEnd.value);
+/** With times on one day, the end must not come before the start. */
+const timeProblem = computed(() =>
+  props.withTime &&
+  draftStart.value &&
+  draftEnd.value &&
+  draftStart.value.compare(draftEnd.value) === 0 &&
+  draftEndTime.value < draftStartTime.value
+    ? 'On one day, the end time must not be before the start time.'
+    : '',
+);
+const canApply = computed(() => !!draftStart.value && !!draftEnd.value && !timeProblem.value);
 function apply(): void {
-  if (!draftStart.value || !draftEnd.value) return;
-  model.value = { start: draftStart.value.toString(), end: draftEnd.value.toString() };
+  if (!draftStart.value || !draftEnd.value || timeProblem.value) return;
+  const dates = { start: draftStart.value.toString(), end: draftEnd.value.toString() };
+  model.value = props.withTime ? { ...dates, startTime: draftStartTime.value, endTime: draftEndTime.value } : dates;
   preset.value = draftPreset.value;
   compare.value = draftCompare.value;
   open.value = false;
 }
 
 const presetLabel = (key: DatePresetKey | null): string | undefined => DATE_PRESETS.find((p) => p.key === key)?.label;
-const rangeText = (r: { start: string; end: string }): string =>
-  r.start === r.end ? formatDisplayDate(r.start) : `${formatDisplayDate(r.start)} – ${formatDisplayDate(r.end)}`;
+const rangeText = (r: DateRangeValue): string => {
+  if (props.withTime) {
+    const from = `${formatDisplayDate(r.start)} ${validTime(r.startTime, DAY_START)}`;
+    const to = `${formatDisplayDate(r.end)} ${validTime(r.endTime, DAY_END)}`;
+    return `${from} – ${to}`;
+  }
+  return r.start === r.end ? formatDisplayDate(r.start) : `${formatDisplayDate(r.start)} – ${formatDisplayDate(r.end)}`;
+};
 const summary = computed(() => {
   if (!model.value) return props.placeholder;
   const dates = rangeText(model.value);
@@ -262,7 +312,12 @@ function focusOnOpen(event: Event): void {
               <span class="ui-drp__selected-label">Selected</span>
               <span class="ui-drp__draft" aria-live="polite">{{
                 draftStart && draftEnd
-                  ? rangeText({ start: draftStart.toString(), end: draftEnd.toString() })
+                  ? rangeText({
+                      start: draftStart.toString(),
+                      end: draftEnd.toString(),
+                      startTime: draftStartTime,
+                      endTime: draftEndTime,
+                    })
                   : 'Pick a start and an end date'
               }}</span>
               <span v-if="draftDays" class="ui-drp__days">{{ draftDays === 1 ? '1 day' : `${draftDays} days` }}</span>
@@ -312,6 +367,21 @@ function focusOnOpen(event: Event): void {
                 </RangeCalendarGrid>
               </div>
             </RangeCalendarRoot>
+            <div v-if="withTime" class="ui-drp__times">
+              <div class="ui-drp__time" role="group" aria-label="Start time">
+                <span class="ui-drp__time-label" aria-hidden="true">Start time</span>
+                <UiSelect v-model="startHour" :options="HOURS" size="sm" label="Start hour" />
+                <span aria-hidden="true">:</span>
+                <UiSelect v-model="startMinute" :options="MINUTES" size="sm" label="Start minute" />
+              </div>
+              <div class="ui-drp__time" role="group" aria-label="End time">
+                <span class="ui-drp__time-label" aria-hidden="true">End time</span>
+                <UiSelect v-model="endHour" :options="HOURS" size="sm" label="End hour" />
+                <span aria-hidden="true">:</span>
+                <UiSelect v-model="endMinute" :options="MINUTES" size="sm" label="End minute" />
+              </div>
+              <p v-if="timeProblem" class="ui-drp__time-error" role="alert">{{ timeProblem }}</p>
+            </div>
             <fieldset v-if="allowCompare" class="ui-drp__compare">
               <legend>Compare to</legend>
               <label
