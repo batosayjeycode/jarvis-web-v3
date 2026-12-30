@@ -10,6 +10,7 @@ import { sinclairFootfallView } from '@/features/sinclair-footfall';
 import { socoDashboardView } from '@/features/soco-dashboard';
 import { searchReportView } from '@/features/search-report';
 import { rolePermissionMenuView } from '@/features/role-permission-menu';
+import { permissionView } from '@/features/permission';
 import { googleServiceView } from '@/features/google-service';
 import table from './route-table.generated.json';
 
@@ -40,6 +41,7 @@ const REBUILT: Readonly<Record<string, () => Promise<RouteComponent>>> = {
   SocoDashboard: socoDashboardView,
   AllSociollaSearchReport: searchReportView,
   GcUserRolePermissionMenu: rolePermissionMenuView,
+  GcPermission: permissionView,
   GoogleService: googleServiceView,
 };
 
