@@ -12,6 +12,7 @@ import { searchReportView } from '@/features/search-report';
 import { rolePermissionMenuView } from '@/features/role-permission-menu';
 import { permissionView } from '@/features/permission';
 import { googleServiceView } from '@/features/google-service';
+import { b2cSalesView } from '@/features/b2c-sales';
 import table from './route-table.generated.json';
 
 export interface Breadcrumb {
@@ -43,6 +44,7 @@ const REBUILT: Readonly<Record<string, () => Promise<RouteComponent>>> = {
   GcUserRolePermissionMenu: rolePermissionMenuView,
   GcPermission: permissionView,
   GoogleService: googleServiceView,
+  B2CSociollaSalesNew: b2cSalesView,
 };
 
 interface TableRoute {
