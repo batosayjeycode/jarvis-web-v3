@@ -184,6 +184,26 @@ describe('buildOption (ECharts)', () => {
     expect(at(stacked, 'series.1.itemStyle.borderRadius')).toBe(0);
   });
 
+  it('horizontal bars: categories down the left in order (first on top), cut at a third of the width', () => {
+    const ranked: ChartSpec = {
+      kind: 'bar',
+      horizontal: true,
+      categories: ['all-sociolla/sales[Section:summary]', 'home'],
+      series: [{ name: 'Visits', values: [9, 3] }],
+    };
+    const o = opt(ranked, { width: 600 });
+    expect(at(o, 'yAxis.type')).toBe('category');
+    expect(at(o, 'yAxis.inverse')).toBe(true);
+    expect(at(o, 'yAxis.data')).toEqual(ranked.categories);
+    expect(at(o, 'yAxis.axisLabel.width')).toBe(200);
+    expect(at(o, 'yAxis.axisLabel.overflow')).toBe('truncate');
+    expect(at(o, 'xAxis.type')).toBe('value');
+    expect(at(o, 'series.0.itemStyle.borderRadius')).toEqual([0, 4, 4, 0]);
+    expect(at(opt({ ...ranked, stacked: true }), 'series.0.itemStyle.borderRadius')).toBe(0);
+    // Unknown width: a readable minimum.
+    expect(at(opt(ranked), 'yAxis.axisLabel.width')).toBe(120);
+  });
+
   it('pie: a ring with surface gaps between slices', () => {
     const o = opt(pie);
     expect(at(o, 'series.0.type')).toBe('pie');

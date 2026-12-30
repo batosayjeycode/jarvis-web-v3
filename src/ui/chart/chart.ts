@@ -23,6 +23,11 @@ export interface ChartSpec {
   series: readonly ChartSeries[];
   /** Bar charts: stack the series. */
   stacked?: boolean;
+  /**
+   * Bar charts: bars run sideways, categories down the left in the given order (first on top). For rankings
+   * with long labels (page paths): the labels are cut with an ellipsis at a third of the width, never rotated.
+   */
+  horizontal?: boolean;
 }
 
 /** Colours and type from the theme tokens (`--jv-chart-*`, text and surface colours). */
@@ -211,10 +216,28 @@ export function buildOption(spec: ChartSpec, theme: ChartTheme, settings: Option
   }
 
   const stacked = spec.kind === 'bar' && Boolean(spec.stacked);
+  const horizontal = spec.kind === 'bar' && Boolean(spec.horizontal);
   // Lines run edge to edge, so a label centred on the last points hangs past the plot by up to half its width
   // (ECharts may skip labels, so it is not always the last category): keep that much room on the right.
   const rightRoom =
     spec.kind === 'bar' ? 16 : Math.max(16, Math.ceil((edgeLabelWidth(spec.categories, theme.fontSize) + 4) / 2));
+  const categoryAxis = {
+    type: 'category',
+    data: [...spec.categories],
+    boundaryGap: spec.kind === 'bar',
+    axisLine: { lineStyle: { color: theme.axis } },
+    axisTick: { show: false },
+    axisLabel: {
+      ...text,
+      color: theme.muted,
+      hideOverlap: true,
+    },
+  };
+  const valueAxis = {
+    type: 'value',
+    axisLabel: { ...text, color: theme.muted, formatter: formatValue, hideOverlap: true },
+    splitLine: { lineStyle: { color: theme.grid } },
+  };
   return {
     ...common,
     // Axis labels stay inside the plot box (first/last category labels and long store names included).
@@ -226,23 +249,22 @@ export function buildOption(spec: ChartSpec, theme: ChartTheme, settings: Option
       outerBoundsMode: 'same',
       outerBoundsContain: 'axisLabel',
     },
-    xAxis: {
-      type: 'category',
-      data: [...spec.categories],
-      boundaryGap: spec.kind === 'bar',
-      axisLine: { lineStyle: { color: theme.axis } },
-      axisTick: { show: false },
-      axisLabel: {
-        ...text,
-        color: theme.muted,
-        hideOverlap: true,
-      },
-    },
-    yAxis: {
-      type: 'value',
-      axisLabel: { ...text, color: theme.muted, formatter: formatValue },
-      splitLine: { lineStyle: { color: theme.grid } },
-    },
+    ...(horizontal
+      ? {
+          // Category labels at most a third of the chart (the full text is in the tooltip and the table).
+          yAxis: {
+            ...categoryAxis,
+            inverse: true,
+            axisLabel: {
+              ...categoryAxis.axisLabel,
+              hideOverlap: false,
+              width: Math.max(80, Math.round((settings.width ?? 360) / 3)),
+              overflow: 'truncate',
+            },
+          },
+          xAxis: valueAxis,
+        }
+      : { xAxis: categoryAxis, yAxis: valueAxis }),
     series: spec.series.map((s) =>
       spec.kind === 'line'
         ? {
@@ -263,7 +285,11 @@ export function buildOption(spec: ChartSpec, theme: ChartTheme, settings: Option
             barMaxWidth: 32,
             ...(stacked ? { stack: 'total' } : {}),
             // 2px surface gap between neighbouring fills; rounded data ends (not inside a stack).
-            itemStyle: { borderColor: theme.surface, borderWidth: 1, borderRadius: stacked ? 0 : [4, 4, 0, 0] },
+            itemStyle: {
+              borderColor: theme.surface,
+              borderWidth: 1,
+              borderRadius: stacked ? 0 : horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0],
+            },
             emphasis: { focus: 'series' },
           },
     ),

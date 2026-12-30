@@ -10,7 +10,7 @@ defineOptions({ inheritAttrs: false });
 const model = defineModel<string>({ default: '' });
 const props = withDefaults(
   defineProps<{
-    type?: 'text' | 'email' | 'password' | 'number' | 'search' | 'url' | 'tel' | 'date';
+    type?: 'text' | 'email' | 'password' | 'number' | 'search' | 'url' | 'tel' | 'date' | 'datetime-local';
     revealable?: boolean;
     invalid?: boolean;
     required?: boolean;
