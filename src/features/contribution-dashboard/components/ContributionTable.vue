@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // The contribution table: fixed store columns, colour bands with a legend and spoken descriptions,
 // client-side sort with the Grand Total row kept last (in the table footer).
-import { computed } from 'vue';
+// Phones get narrower store columns (Store Name wraps) so the contribution values stay in view.
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { UiDataTable, type DataColumn, type DataSort } from '@/ui/primitives';
 import type { ContributionColumn, ContributionRow } from '../model/table';
 import { toneLabel, TONES } from '../model/tones';
@@ -15,9 +16,20 @@ const props = defineProps<{
 }>();
 
 const STICKY_WIDTHS: Record<string, number> = { store_name: 320, store_alias: 150, store_size: 150 };
+const PHONE_WIDTHS: Record<string, number> = { store_name: 140, store_alias: 120, store_size: 96 };
+
+const TABLET_QUERY = '(min-width: 768px)'; // breakpoints.scss `tablet`
+const tabletList = typeof window.matchMedia === 'function' ? window.matchMedia(TABLET_QUERY) : null;
+const isTablet = ref(tabletList?.matches ?? true);
+const onTabletChange = (e: MediaQueryListEvent): void => {
+  isTablet.value = e.matches;
+};
+tabletList?.addEventListener('change', onTabletChange);
+onBeforeUnmount(() => tabletList?.removeEventListener('change', onTabletChange));
+
 const dataColumns = computed<DataColumn[]>(() =>
   props.columns.map((c) => {
-    const width = STICKY_WIDTHS[c.key];
+    const width = (isTablet.value ? STICKY_WIDTHS : PHONE_WIDTHS)[c.key];
     return {
       key: c.key,
       label: c.label,
@@ -41,7 +53,7 @@ const cellClass = (row: ContributionRow, column: DataColumn): string | undefined
 </script>
 
 <template>
-  <div class="contribution-table">
+  <div class="contribution-table" :class="{ 'contribution-table--phone': !isTablet }">
     <details class="contribution-table__legend">
       <summary>Colour key: each store compared with the Grand Total</summary>
       <ul>
@@ -94,6 +106,13 @@ const cellClass = (row: ContributionRow, column: DataColumn): string | undefined
     gap: var(--jv-space-1);
     align-items: center;
   }
+}
+
+// Phones: long store names wrap inside the narrow Store Name column (the only column pinned on phones).
+.contribution-table--phone :deep(.ui-table__cell--sticky-first) {
+  box-shadow: inset -1px 0 0 var(--jv-color-border); // the edge the other columns scroll under
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .contribution-swatch {
