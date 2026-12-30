@@ -4,8 +4,10 @@
 //   page / page size  → the rows come from memory; a page beyond the loaded range loads the chunk(s) it
 //                       covers, once. Page counts always use the server's total.
 //   sort, all loaded  → in memory, no request.
-//   sort, not all     → the server sorts (if the endpoint can, over every record) into a new dataset;
-//                       otherwise the remaining chunks load first. Never a sort of the loaded part only.
+//   sort, not all     → the server sorts (if the endpoint can, over every record) into a new dataset: one
+//                       chunk-sized request. A column the endpoint cannot sort is not sortable until every
+//                       record is loaded (`canSort`); a sort never loads the rest of the records by itself,
+//                       and never sorts only the loaded part.
 //   filter            → needs every record: the remaining chunks load first, then it runs in memory.
 //
 // Every dataset of the current search is kept by sort, so going back to an order costs no request. A new
@@ -56,7 +58,13 @@ export interface ProgressiveTable<T> {
   error: Readonly<Ref<unknown>>;
   setPage: (page: number) => void;
   setPageSize: (size: number) => void;
+  /** Sorts; a sort that `canSort` refuses is ignored (no request, the order stays). */
   setSort: (sort: ClientSort | null) => void;
+  /**
+   * Whether a column can be sorted now: everything is loaded (in memory) or the endpoint sorts it (one
+   * request). Pages mark other columns not sortable, so a sort never downloads the whole result.
+   */
+  canSort: (key: string) => boolean;
   /** Back to the initial view: the default rows per page and page 1 (a page's Reset). */
   resetView: () => void;
   /** Repeats the failed load. */
@@ -259,11 +267,16 @@ export function useProgressiveTable<T>(
       return;
     }
     if (sameSort(next, d.sort)) return;
-    if (next === null || byOrder.has(sortKey(next)) || d.canSortOnServer(next)) {
-      void reorder(next);
-      return;
-    }
-    void loadAll(); // the endpoint cannot sort this column: everything first, then in memory
+    void reorder(next); // allowed() guarantees a kept order, the default order or a server sort
+  }
+
+  /** A sort that needs no download of the remaining records. */
+  function allowed(next: ClientSort | null): boolean {
+    dependOnChunks();
+    const d = current.value;
+    if (!d || next === null) return true;
+    if ([...byOrder.values()].some((x) => x.complete)) return true;
+    return byOrder.has(sortKey(next)) || d.canSortOnServer(next);
   }
 
   watch(filterFn, (keep) => {
@@ -305,10 +318,12 @@ export function useProgressiveTable<T>(
       ensurePage();
     },
     setSort: (next) => {
+      if (!allowed(next)) return;
       sort.value = next;
       page.value = 1;
       applySort(next);
     },
+    canSort: (key) => allowed({ key, direction: 'asc' }) && allowed({ key, direction: 'desc' }),
     resetView: () => {
       pageSize.value = initialPageSize;
       page.value = 1;

@@ -292,14 +292,32 @@ describe('useProgressiveTable', () => {
     expect(must(t.visibleRows.value[0]).name).toBe('n0');
   });
 
-  it('sort an endpoint cannot do: the rest loads first, then the sort runs in memory over every record', async () => {
+  it('sort an endpoint cannot do, before all is loaded: not sortable, ignored, nothing requested', async () => {
     const { api, t } = await table(25, { chunk: 10 });
+    expect(t.canSort('name')).toBe(false);
     t.setSort({ key: 'name', direction: 'desc' });
-    expect(t.visibleRows.value).toEqual([]); // never a sort of the loaded part
+    await flushPromises();
+    expect(t.sort.value).toBeNull();
+    expect(ranges(api.calls)).toEqual(['0+10']); // never the rest of the result just to sort it
+    expect(ids(t)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  });
+
+  it('a column the endpoint sorts is sortable before all is loaded, at the cost of one chunk', async () => {
+    const { api, t } = await table(25, { chunk: 10, serverSort: true });
+    expect(t.canSort('name')).toBe(true);
+    t.setSort({ key: 'name', direction: 'desc' });
+    await flushPromises();
+    expect(ranges(api.calls)).toEqual(['0+10', '0+10 name:desc']);
+  });
+
+  it('once every record is loaded (e.g. by an export), every column sorts in memory', async () => {
+    const { api, t } = await table(25, { chunk: 10 });
+    await t.allRows();
+    expect(t.canSort('name')).toBe(true);
+    t.setSort({ key: 'name', direction: 'desc' });
     await flushPromises();
     expect(ranges(api.calls)).toEqual(['0+10', '10+10', '20+10']);
     expect(must(t.visibleRows.value[0]).name).toBe('n12'); // natural order: n12 after n9
-    expect(t.total.value).toBe(25);
   });
 
   it('a filter needs every record: the rest loads, then the count is the filtered one', async () => {
@@ -326,7 +344,7 @@ describe('useProgressiveTable', () => {
 
   it('Cancel stops loading the rest and keeps the loaded order', async () => {
     const { api, t } = await table(25, { chunk: 10, manual: true });
-    t.setSort({ key: 'name', direction: 'asc' });
+    void t.allRows().catch(() => undefined); // an export starts loading the rest
     await flushPromises();
     expect(t.progress.value).toEqual({ loaded: 10, total: 25 });
     t.cancel();

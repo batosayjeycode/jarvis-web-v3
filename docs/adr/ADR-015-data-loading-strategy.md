@@ -39,13 +39,13 @@
 - `ensureAll()` loads whatever is missing, one chunk after another, with progress (exports, in-memory sorts and filters).
 - Every chunk is checked against the search. If the total changed, a chunk has the wrong length, or a row arrives twice, a `DatasetChangedError` is raised: "The data changed on the server while the results were being loaded (…). Search again." Retry then runs a new Search. Partial or mixed data is never shown.
 
-**`useProgressiveTable`** (`src/platform/data/progressive-table.ts`) is the page side: `sort`, `page`, `pageSize`, `total` (always the server's total, or the filtered count), `pageCount`, `loadedRecords`, `complete`, `visibleRows`, `loading`, `progress`, `error`, `retry`, `cancel` and `allRows()`.
+**`useProgressiveTable`** (`src/platform/data/progressive-table.ts`) is the page side: `sort`, `page`, `pageSize`, `total` (always the server's total, or the filtered count), `pageCount`, `loadedRecords`, `complete`, `visibleRows`, `loading`, `progress`, `error`, `retry`, `cancel`, `canSort(key)` and `allRows()`.
 
 - **Paging and page size** read from memory. A page outside the loaded range shows the table's loading state while its chunk loads. A page-size change never requests what is loaded.
-- **Sorting is always over every matching record:**
-  - all loaded → in memory (`sortClientRows`), no request;
-  - not all loaded, and the endpoint sorts that column itself over every record with a unique tie-breaker (`canSortOnServer`) → a **new dataset in that server order** (chunk 0 of it). The old order's chunks are kept, so going back costs nothing;
-  - otherwise → the remaining chunks load first (progress, Cancel), then the sort runs in memory.
+- **Sorting is always over every matching record, and costs at most one chunk-sized request:**
+  - all loaded (a load-all page, or every chunk already in memory) → in memory (`sortClientRows`), no request;
+  - not all loaded, and the endpoint sorts that column itself over every record with a unique tie-breaker (`canSortOnServer`) → a **new dataset in that server order**: chunk 0 of it, one request within the configured chunk size. The old order's chunks are kept, so going back costs nothing;
+  - otherwise → the column is **not sortable yet**: `canSort(key)` is false, the page shows the header without sorting, and `setSort` ignores it. A sort never downloads the rest of the result to sort it in the browser (amended: earlier the remaining chunks loaded first).
 
   A sort of only the loaded part is never shown.
 
@@ -62,11 +62,12 @@
 - `canSortOnServer(sort)`: only for columns the server sorts over every record **with a unique tie-breaker**. Without one, sorted chunks could repeat or skip rows.
 - `defaultCompare`: the default order, in memory.
 
-| Page         | Server sort  | Why                                                                                                                                      |
-| ------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| SOCO Product | every column | `order_by` is whitelisted to the output columns and always followed by `id, id_product_attribute`                                        |
-| SSSG         | none         | `order_by` has no unique tie-breaker and the comp columns are computed; every window loads on Search, so sorts and filters run in memory |
-| Wishlist     | none         | load-all windows like SSSG (core cap 100); every window loads on Search, so sorts run in memory                                          |
+| Page              | Server sort  | Why                                                                                                                                      |
+| ----------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| SOCO Product      | every column | `order_by` is whitelisted to the output columns and always followed by `id, id_product_attribute`                                        |
+| SSSG              | none         | `order_by` has no unique tie-breaker and the comp columns are computed; every window loads on Search, so sorts and filters run in memory |
+| Wishlist          | none         | load-all windows like SSSG (core cap 100); every window loads on Search, so sorts run in memory                                          |
+| Permission › User | every column | `/users` takes `sort` (comma-separated, `-` descending); v3 always appends `_id` as the tie-breaker, and the default order is `_id`      |
 
 ## Load-all windows (`is_no_limit`): SSSG, Product Wishlist
 
