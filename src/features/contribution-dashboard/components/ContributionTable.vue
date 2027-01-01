@@ -73,6 +73,7 @@ const cellClass = (row: ContributionRow, column: DataColumn): string | undefined
     <UiTableSearch v-model="keyword" :matching="matchingCount" :total="allCount" label="Search stores" />
     <UiDataTable
       v-model:sort="sort"
+      :highlight="keyword"
       :columns="dataColumns"
       :rows="body"
       :foot-rows="foot"

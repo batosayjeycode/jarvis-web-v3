@@ -162,6 +162,7 @@ const onImageError = (id: string): void => {
       />
       <UiDataTable
         v-model:sort="sortModel"
+        :highlight="table.keyword.value"
         :columns="columns"
         :rows="table.visibleRows.value"
         :cell-text="text"

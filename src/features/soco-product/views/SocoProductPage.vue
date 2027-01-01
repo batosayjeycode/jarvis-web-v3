@@ -193,6 +193,7 @@ const text = (row: SocoRow, column: DataColumn): string => cellText(row, column.
         />
         <UiDataTable
           v-model:sort="sortModel"
+          :highlight="table.keyword.value"
           class="soco-product__table"
           :columns="tableColumns"
           :rows="table.visibleRows.value"

@@ -190,6 +190,7 @@ onBeforeUnmount(() => {
       <UiDataTable
         v-model:sort="sortModel"
         v-model:expanded="expanded"
+        :highlight="table.keyword.value"
         :columns="columns"
         :rows="table.visibleRows.value"
         :cell-text="text"

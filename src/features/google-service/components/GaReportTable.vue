@@ -70,6 +70,7 @@ const markOf = (key: string): string => props.marks[key] ?? '';
       @update:model-value="(v: string) => emit('update:keyword', v)"
     />
     <UiDataTable
+      :highlight="keyword ?? ''"
       :sort="sort"
       :columns="columns"
       :rows="bodyRows"

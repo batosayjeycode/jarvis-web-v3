@@ -154,6 +154,7 @@ const inUse = (role: RoleListRow): boolean => role.total_user_applied !== 0;
       />
       <UiDataTable
         v-model:sort="sortModel"
+        :highlight="table.keyword.value"
         :columns="columns"
         :rows="table.visibleRows.value"
         :cell-text="text"

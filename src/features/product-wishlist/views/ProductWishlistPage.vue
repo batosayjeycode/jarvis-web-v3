@@ -169,6 +169,7 @@ const text = (row: WishlistRow, column: DataColumn): string => cellText(row, col
         />
         <UiDataTable
           v-model:sort="sortModel"
+          :highlight="table.keyword.value"
           :columns="tableColumns"
           :rows="table.visibleRows.value"
           :cell-text="text"

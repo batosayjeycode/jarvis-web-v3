@@ -174,6 +174,7 @@ const notify = (message: string): void => {
             @update:model-value="table.setKeyword"
           />
           <UiDataTable
+            :highlight="table.keyword.value"
             class="role-perm__table"
             :columns="columns"
             :header-groups="headerGroups"

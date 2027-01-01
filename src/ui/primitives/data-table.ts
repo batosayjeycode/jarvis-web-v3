@@ -15,6 +15,8 @@ export interface DataColumn {
    * instead of a separate last column. Use it on the column whose text the details complete.
    */
   expands?: boolean;
+  /** `false`: a table search never marks this column (e.g. row numbers, which are positions, not data). */
+  marks?: boolean;
 }
 
 /** A top header cell spanning `span` leaf columns (e.g. a store over its Enter and Exit columns). */

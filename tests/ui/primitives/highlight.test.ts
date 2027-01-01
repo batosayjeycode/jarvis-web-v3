@@ -20,6 +20,11 @@ describe('highlightParts', () => {
     expect(marked('a.b*c', ['.', '*'])).toBe('a[.]b[*]c');
     expect(marked('Glow', ['  ', 'x'])).toBe('Glow');
   });
+
+  it('ignores accents both ways and keeps the original characters', () => {
+    expect(marked('Café Crème', ['cafe', 'CREME'])).toBe('[Café] [Crème]');
+    expect(marked('Cafe', 'café')).toBe('[Cafe]');
+  });
 });
 
 describe('UiHighlight', () => {

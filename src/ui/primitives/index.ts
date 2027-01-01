@@ -44,7 +44,7 @@ export { default as UiMultiSelect } from './UiMultiSelect.vue';
 export { default as UiDateRangePicker } from './UiDateRangePicker.vue';
 export type { DateRangeValue } from './date-range';
 export { default as UiHighlight } from './UiHighlight.vue';
-export { highlightParts, type HighlightPart } from './highlight';
+export { highlightParts, matchRanges, type HighlightPart } from './highlight';
 export type { MultiOption, TreeValueMode } from './multi-select';
 export { default as UiDataTable } from './UiDataTable.vue';
 export { nextSort, stickyOffsets, type DataColumn, type DataHeaderGroup, type DataSort } from './data-table';

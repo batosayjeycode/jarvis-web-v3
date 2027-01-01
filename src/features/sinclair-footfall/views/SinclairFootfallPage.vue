@@ -140,6 +140,7 @@ const format = (v: number): string => formatPrice(v);
               @update:model-value="s.table.setKeyword"
             />
             <UiDataTable
+              :highlight="s.table.keyword.value"
               :sort="sortOf(s)"
               :columns="columnsFor"
               :header-groups="groupsFor"

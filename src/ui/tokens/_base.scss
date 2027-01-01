@@ -167,6 +167,20 @@ body {
   }
 }
 
+// Table search: the browser paints the matching words (ui/primitives/composables/useTextMarks.ts); the same
+// yellow as UiHighlight, and the system's mark colours in forced-colours mode.
+::highlight(jv-search-match) {
+  background-color: var(--jv-color-highlight);
+  color: var(--jv-color-text-primary);
+}
+
+@media (forced-colors: active) {
+  ::highlight(jv-search-match) {
+    background-color: Mark;
+    color: MarkText;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -266,6 +266,7 @@ const productError = computed(() => reports.product.error.value);
                 @update:model-value="t.table.setKeyword"
               />
               <UiDataTable
+                :highlight="t.table.keyword.value"
                 class="soco-dashboard__top-table"
                 :sort="t.table.sort.value"
                 :columns="columnsOf(t)"

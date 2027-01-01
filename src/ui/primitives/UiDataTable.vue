@@ -8,6 +8,7 @@
 // sits in the column marked `expands` (before its content), or else in a narrow last column.
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useUiId } from './composables/useId';
+import { useTextMarks } from './composables/useTextMarks';
 import UiIcon from './UiIcon.vue';
 import UiSkeleton from './UiSkeleton.vue';
 import { nextSort, stickyOffsets, type DataColumn, type DataHeaderGroup, type DataSort } from './data-table';
@@ -37,8 +38,10 @@ const props = withDefaults(
      * and the header row stays at its top.
      */
     stickyHeader?: boolean;
+    /** Words to mark in the body cells (a table search's keyword); footer rows stay unmarked. */
+    highlight?: string;
   }>(),
-  { footRows: () => [], headerGroups: () => [], loading: false, skeletonRows: 5, stickyHeader: false },
+  { footRows: () => [], headerGroups: () => [], loading: false, skeletonRows: 5, stickyHeader: false, highlight: '' },
 );
 const slots = defineSlots<{
   cell?: (props: { row: R; column: DataColumn; text: string; foot: boolean }) => unknown;
@@ -92,6 +95,11 @@ watch(
 onBeforeUnmount(() => {
   resize?.disconnect();
 });
+useTextMarks(
+  scroller,
+  () => props.highlight,
+  'tbody > tr:not(.ui-table__detail) > :is(td, th):not(.ui-table__cell--no-marks)',
+);
 const detailStyle = computed(() => (viewWidth.value ? { width: `${String(viewWidth.value)}px` } : {}));
 
 const offsets = computed(() => stickyOffsets(props.columns));
@@ -109,6 +117,7 @@ const classes = (column: DataColumn, i: number) => ({
   'ui-table__cell--sticky': offsets.value.has(column.key),
   'ui-table__cell--sticky-first': offsets.value.has(column.key) && i === 0,
   'ui-table__cell--sticky-last': column.key === lastSticky.value,
+  'ui-table__cell--no-marks': column.marks === false,
 });
 const ariaSort = (column: DataColumn): 'ascending' | 'descending' | 'none' | undefined => {
   if (!column.sortable) return undefined;

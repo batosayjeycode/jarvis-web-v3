@@ -94,7 +94,7 @@ onBeforeUnmount(() => tabletList?.removeEventListener('change', onTabletChange))
 
 const byKey = computed(() => new Map(columns.value.map((c) => [c.key, c])));
 const dataColumns = computed<DataColumn[]>(() => [
-  { key: 'no', label: 'No', sticky: true, width: isTablet.value ? 112 : 64 },
+  { key: 'no', label: 'No', marks: false, sticky: true, width: isTablet.value ? 112 : 64 },
   ...columns.value.map((c) =>
     c.label_column
       ? {
@@ -191,6 +191,7 @@ const canSee = computed(() => (searched.value ? props.page.canSeeSales(searched.
       />
       <UiDataTable
         v-model:sort="sort"
+        :highlight="table.keyword.value"
         :columns="dataColumns"
         :rows="visible"
         :foot-rows="foot"

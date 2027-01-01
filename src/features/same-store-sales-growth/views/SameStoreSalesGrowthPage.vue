@@ -202,6 +202,7 @@ const text = (row: SssgRow, column: DataColumn): string => cellText(row, column.
           />
           <UiDataTable
             v-model:sort="sortModel"
+            :highlight="table.keyword.value"
             :columns="tableColumns"
             :rows="table.visibleRows.value"
             :cell-text="text"

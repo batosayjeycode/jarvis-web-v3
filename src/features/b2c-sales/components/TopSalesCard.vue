@@ -59,7 +59,7 @@ const columns = computed(() => topColumns(top.rankBy.value));
 const byKey = computed(() => new Map(columns.value.map((c) => [c.key, c])));
 // Only the first label column stays pinned on phones, so the figures keep room.
 const dataColumns = computed<DataColumn[]>(() => [
-  { key: 'no', label: 'No', sticky: true, width: isTablet.value ? 112 : 64 },
+  { key: 'no', label: 'No', marks: false, sticky: true, width: isTablet.value ? 112 : 64 },
   ...columns.value.map((c, i): DataColumn => {
     if (c.format !== 'text') return { key: c.key, label: c.label, sortable: true, align: 'end' };
     const pinned = isTablet.value || i === 0;
@@ -152,6 +152,7 @@ const empty = computed(() => loaded.value && !top.rows.value.length);
       />
       <UiDataTable
         v-model:sort="sort"
+        :highlight="top.table.keyword.value"
         :columns="dataColumns"
         :header-groups="headerGroups"
         :rows="visible"

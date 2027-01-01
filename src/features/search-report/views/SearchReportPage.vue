@@ -152,6 +152,7 @@ const hasRows = computed(() => table.rowCount.value > 0);
                 @update:model-value="table.setKeyword"
               />
               <UiDataTable
+                :highlight="table.keyword.value"
                 class="search-report__table"
                 :sort="table.sort.value"
                 :columns="KEYWORD_COLUMNS"
