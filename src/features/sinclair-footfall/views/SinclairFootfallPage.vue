@@ -132,13 +132,6 @@ const format = (v: number): string => formatPrice(v);
         <h2 :id="`footfall-${s.block.key}`" class="footfall__heading">{{ s.block.heading }}</h2>
         <div class="footfall__grid">
           <div class="footfall__table">
-            <UiTableSearch
-              :model-value="s.table.keyword.value"
-              :matching="s.table.total.value"
-              :total="s.table.rowCount.value"
-              :label="`Search ${s.block.heading}`"
-              @update:model-value="s.table.setKeyword"
-            />
             <UiDataTable
               :highlight="s.table.keyword.value"
               :sort="sortOf(s)"
@@ -149,7 +142,17 @@ const format = (v: number): string => formatPrice(v);
               :cell-text="text"
               :caption="s.block.heading"
               @update:sort="(v: DataSort | null) => s.table.setSort(v)"
-            />
+            >
+              <template #toolbar>
+                <UiTableSearch
+                  :model-value="s.table.keyword.value"
+                  :matching="s.table.total.value"
+                  :total="s.table.rowCount.value"
+                  :label="`Search ${s.block.heading}`"
+                  @update:model-value="s.table.setKeyword"
+                />
+              </template>
+            </UiDataTable>
             <UiPagination
               :page="s.table.page.value"
               :page-size="s.table.pageSize.value"

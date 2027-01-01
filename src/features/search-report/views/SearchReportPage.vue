@@ -144,13 +144,6 @@ const hasRows = computed(() => table.rowCount.value > 0);
             @retry="report.retry"
           >
             <template v-if="hasRows">
-              <UiTableSearch
-                :model-value="table.keyword.value"
-                :matching="table.total.value"
-                :total="table.rowCount.value"
-                label="Search keywords"
-                @update:model-value="table.setKeyword"
-              />
               <UiDataTable
                 :highlight="table.keyword.value"
                 class="search-report__table"
@@ -160,7 +153,17 @@ const hasRows = computed(() => table.rowCount.value > 0);
                 :cell-text="cellText"
                 caption="Top Keywords"
                 @update:sort="(v: DataSort | null) => table.setSort(v)"
-              />
+              >
+                <template #toolbar>
+                  <UiTableSearch
+                    :model-value="table.keyword.value"
+                    :matching="table.total.value"
+                    :total="table.rowCount.value"
+                    label="Search keywords"
+                    @update:model-value="table.setKeyword"
+                  />
+                </template>
+              </UiDataTable>
               <UiPagination
                 :page="table.page.value"
                 :page-size="table.pageSize.value"

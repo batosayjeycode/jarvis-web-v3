@@ -151,15 +151,6 @@ const onImageError = (id: string): void => {
       @retry="retryChunk"
     />
     <template v-else>
-      <UiTableSearch
-        :model-value="table.keyword.value"
-        :matching="table.total.value"
-        :total="table.rowCount.value"
-        label="Search users"
-        :disabled="!table.complete.value"
-        hint="Search works once every row is loaded."
-        @update:model-value="table.setKeyword"
-      />
       <UiDataTable
         v-model:sort="sortModel"
         :highlight="table.keyword.value"
@@ -169,6 +160,17 @@ const onImageError = (id: string): void => {
         :loading="search.isLoading.value || table.loading.value"
         caption="Users"
       >
+        <template #toolbar>
+          <UiTableSearch
+            :model-value="table.keyword.value"
+            :matching="table.total.value"
+            :total="table.rowCount.value"
+            label="Search users"
+            :disabled="!table.complete.value"
+            hint="Search works once every row is loaded."
+            @update:model-value="table.setKeyword"
+          />
+        </template>
         <template #cell="{ row, column, text: cell }">
           <template v-if="column.key === 'picture'">
             <img

@@ -257,14 +257,6 @@ const productError = computed(() => reports.product.error.value);
           >
             <p v-if="t.table.rowCount.value === 0" class="soco-dashboard__empty">No reviews in this period.</p>
             <template v-else>
-              <UiTableSearch
-                class="jv-no-print"
-                :model-value="t.table.keyword.value"
-                :matching="t.table.total.value"
-                :total="t.table.rowCount.value"
-                :label="`Search ${t.title}`"
-                @update:model-value="t.table.setKeyword"
-              />
               <UiDataTable
                 :highlight="t.table.keyword.value"
                 class="soco-dashboard__top-table"
@@ -274,7 +266,18 @@ const productError = computed(() => reports.product.error.value);
                 :cell-text="cellText"
                 :caption="t.title"
                 @update:sort="(v: DataSort | null) => t.table.setSort(v)"
-              />
+              >
+                <template #toolbar>
+                  <UiTableSearch
+                    class="jv-no-print"
+                    :model-value="t.table.keyword.value"
+                    :matching="t.table.total.value"
+                    :total="t.table.rowCount.value"
+                    :label="`Search ${t.title}`"
+                    @update:model-value="t.table.setKeyword"
+                  />
+                </template>
+              </UiDataTable>
               <UiPagination
                 class="jv-no-print"
                 :page="t.table.page.value"

@@ -166,13 +166,6 @@ const notify = (message: string): void => {
 
         <UiErrorState v-if="roles.status.value === 'error'" :status="errorStatus" @retry="roles.retry" />
         <template v-else>
-          <UiTableSearch
-            :model-value="table.keyword.value"
-            :matching="table.total.value"
-            :total="table.rowCount.value"
-            label="Search roles"
-            @update:model-value="table.setKeyword"
-          />
           <UiDataTable
             :highlight="table.keyword.value"
             class="role-perm__table"
@@ -186,6 +179,15 @@ const notify = (message: string): void => {
             caption="Role permissions"
             @update:sort="(v: DataSort | null) => table.setSort(v)"
           >
+            <template #toolbar>
+              <UiTableSearch
+                :model-value="table.keyword.value"
+                :matching="table.total.value"
+                :total="table.rowCount.value"
+                label="Search roles"
+                @update:model-value="table.setKeyword"
+              />
+            </template>
             <template #cell="{ row, column, text }">
               <span v-if="!permOf(column.key)" class="role-perm__text">{{ text }}</span>
               <div v-else class="role-perm__check">

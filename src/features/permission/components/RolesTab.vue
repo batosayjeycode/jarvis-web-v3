@@ -145,13 +145,6 @@ const inUse = (role: RoleListRow): boolean => role.total_user_applied !== 0;
       @clear-filters="tab.reset"
     />
     <template v-else>
-      <UiTableSearch
-        :model-value="table.keyword.value"
-        :matching="table.total.value"
-        :total="table.rowCount.value"
-        label="Search roles"
-        @update:model-value="table.setKeyword"
-      />
       <UiDataTable
         v-model:sort="sortModel"
         :highlight="table.keyword.value"
@@ -161,6 +154,15 @@ const inUse = (role: RoleListRow): boolean => role.total_user_applied !== 0;
         :loading="search.isLoading.value"
         caption="User roles"
       >
+        <template #toolbar>
+          <UiTableSearch
+            :model-value="table.keyword.value"
+            :matching="table.total.value"
+            :total="table.rowCount.value"
+            label="Search roles"
+            @update:model-value="table.setKeyword"
+          />
+        </template>
         <template #cell="{ row, column, text: cell }">
           <UiStatus
             v-if="column.key === 'is_monitored' && cell"

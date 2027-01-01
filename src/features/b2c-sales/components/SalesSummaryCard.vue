@@ -181,14 +181,6 @@ const canSee = computed(() => (searched.value ? props.page.canSeeSales(searched.
       description="Try a longer period or fewer filters."
     />
     <template v-else>
-      <UiTableSearch
-        class="jv-no-print"
-        :model-value="table.keyword.value"
-        :matching="table.total.value"
-        :total="table.rowCount.value"
-        label="Search Sales Summary"
-        @update:model-value="table.setKeyword"
-      />
       <UiDataTable
         v-model:sort="sort"
         :highlight="table.keyword.value"
@@ -202,6 +194,16 @@ const canSee = computed(() => (searched.value ? props.page.canSeeSales(searched.
         caption="Sales Summary"
         sticky-header
       >
+        <template #toolbar>
+          <UiTableSearch
+            class="jv-no-print"
+            :model-value="table.keyword.value"
+            :matching="table.total.value"
+            :total="table.rowCount.value"
+            label="Search Sales Summary"
+            @update:model-value="table.setKeyword"
+          />
+        </template>
         <template #cell="{ row, column, text }">
           <template v-if="column.key === 'offlinestore_store_alias' && row.storeName">
             <abbr :title="row.storeName" class="sod-summary__store">{{ text }}</abbr>

@@ -44,6 +44,8 @@ const props = withDefaults(
   { footRows: () => [], headerGroups: () => [], loading: false, skeletonRows: 5, stickyHeader: false, highlight: '' },
 );
 const slots = defineSlots<{
+  /** A band joined to the top of the table, in the header's colour (e.g. its search box). */
+  toolbar?: () => unknown;
   cell?: (props: { row: R; column: DataColumn; text: string; foot: boolean }) => unknown;
   empty?: () => unknown;
   detail?: (props: { row: R }) => unknown;
@@ -134,7 +136,11 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
 </script>
 
 <template>
-  <div class="ui-table" :class="{ 'ui-table--busy': loading, 'ui-table--sticky-head': stickyHeader }">
+  <div
+    class="ui-table"
+    :class="{ 'ui-table--busy': loading, 'ui-table--sticky-head': stickyHeader, 'ui-table--toolbar': !!slots.toolbar }"
+  >
+    <div v-if="slots.toolbar" class="ui-table__toolbar jv-no-print"><slot name="toolbar" /></div>
     <div v-if="loading" class="ui-table__busy" aria-hidden="true"></div>
     <div v-if="showEmpty && $slots.empty" class="ui-table__empty"><slot name="empty" /></div>
     <div v-else ref="scroller" class="ui-table__scroll" role="region" :aria-label="caption" tabindex="0">
@@ -410,6 +416,24 @@ const showEmpty = computed(() => !props.loading && props.rows.length === 0 && pr
 
 .ui-table__table thead tr:first-child > :last-child {
   border-top-right-radius: var(--jv-radius-sm);
+}
+
+// Toolbar: the top of the header band (same colour), with the rounded corners; the column labels continue it
+// below a hairline, so the search reads as part of the table.
+.ui-table__toolbar {
+  padding: var(--jv-space-2) var(--jv-space-3);
+  border-bottom: 1px solid var(--jv-color-border-row);
+  border-radius: var(--jv-radius-md) var(--jv-radius-md) 0 0;
+  background: var(--jv-color-bg-subtle);
+}
+
+.ui-table--toolbar .ui-table__table thead tr:first-child > * {
+  border-radius: 0;
+}
+
+// The loading bar runs along the top of the column labels, under the toolbar.
+.ui-table--toolbar .ui-table__busy {
+  top: auto;
 }
 
 .ui-table__cell--end {

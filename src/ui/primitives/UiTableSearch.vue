@@ -34,7 +34,10 @@ const status = computed(() => {
 </script>
 
 <template>
-  <div class="ui-table-search" :class="{ 'ui-table-search--active': searching }">
+  <div
+    class="ui-table-search"
+    :class="{ 'ui-table-search--active': searching, 'ui-table-search--none': searching && matching === 0 && !disabled }"
+  >
     <div class="ui-table-search__input">
       <UiSearchInput v-model="model" :label="label" :placeholder="placeholder" :disabled="disabled" :debounce="200" />
     </div>
@@ -43,26 +46,55 @@ const status = computed(() => {
 </template>
 
 <style scoped lang="scss">
+@use '../tokens/breakpoints' as bp;
+
 .ui-table-search {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--jv-space-1) var(--jv-space-3);
+  gap: var(--jv-space-2) var(--jv-space-3);
   align-items: center;
   min-width: 0;
 }
 
 .ui-table-search__input {
   flex: 1 1 220px;
-  max-width: 320px;
+  max-width: 340px;
+
+  // Compact in the table's toolbar: 32px tall, the table's text size.
+  :deep(.ui-search__control) {
+    min-height: 32px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: var(--jv-font-size-sm);
+  }
 }
 
+// The count: a quiet pill at the end of the band (under the box on phones).
 .ui-table-search__status {
   margin: 0;
+  padding: 2px var(--jv-space-2);
+  border-radius: 999px;
+  background: var(--jv-color-bg-surface);
   color: var(--jv-color-text-muted);
   font-size: var(--jv-font-size-sm);
+  white-space: nowrap;
+
+  @include bp.up(tablet) {
+    margin-left: auto;
+  }
 
   &:empty {
     display: none;
   }
+}
+
+.ui-table-search--active .ui-table-search__status {
+  color: var(--jv-color-text-primary);
+  font-weight: 600;
+}
+
+.ui-table-search--none .ui-table-search__status {
+  font-weight: 400;
+  white-space: normal;
 }
 </style>

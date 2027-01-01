@@ -142,14 +142,6 @@ const empty = computed(() => loaded.value && !top.rows.value.length);
       "
     />
     <template v-else>
-      <UiTableSearch
-        class="jv-no-print"
-        :model-value="top.table.keyword.value"
-        :matching="top.table.total.value"
-        :total="top.table.rowCount.value"
-        label="Search Top Sales"
-        @update:model-value="top.table.setKeyword"
-      />
       <UiDataTable
         v-model:sort="sort"
         :highlight="top.table.keyword.value"
@@ -164,6 +156,16 @@ const empty = computed(() => loaded.value && !top.rows.value.length);
         caption="Top Sales"
         sticky-header
       >
+        <template #toolbar>
+          <UiTableSearch
+            class="jv-no-print"
+            :model-value="top.table.keyword.value"
+            :matching="top.table.total.value"
+            :total="top.table.rowCount.value"
+            label="Search Top Sales"
+            @update:model-value="top.table.setKeyword"
+          />
+        </template>
         <template #cell="{ row, column, text }">
           <span
             v-if="column.key === 'product_variant' && row.variant"

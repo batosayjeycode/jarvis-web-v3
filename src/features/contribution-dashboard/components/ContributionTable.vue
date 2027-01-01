@@ -70,7 +70,6 @@ const cellClass = (row: ContributionRow, column: DataColumn): string | undefined
         </li>
       </ul>
     </details>
-    <UiTableSearch v-model="keyword" :matching="matchingCount" :total="allCount" label="Search stores" />
     <UiDataTable
       v-model:sort="sort"
       :highlight="keyword"
@@ -83,6 +82,9 @@ const cellClass = (row: ContributionRow, column: DataColumn): string | undefined
       :cell-class="cellClass"
       sticky-header
     >
+      <template #toolbar>
+        <UiTableSearch v-model="keyword" :matching="matchingCount" :total="allCount" label="Search stores" />
+      </template>
       <template #cell="{ row, column, text }">
         {{ text }}
         <span v-if="toneText(row, column)" class="jv-visually-hidden">({{ toneText(row, column) }})</span>

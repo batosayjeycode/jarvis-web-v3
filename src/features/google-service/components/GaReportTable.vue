@@ -59,16 +59,6 @@ const markOf = (key: string): string => props.marks[key] ?? '';
 
 <template>
   <div class="ga-table" :class="{ 'ga-table--wrap': wrap }">
-    <UiTableSearch
-      v-if="keyword !== undefined"
-      :model-value="keyword"
-      :matching="total"
-      :total="rowCount"
-      :label="`Search ${caption}`"
-      :disabled="!!searchHint"
-      :hint="searchHint"
-      @update:model-value="(v: string) => emit('update:keyword', v)"
-    />
     <UiDataTable
       :highlight="keyword ?? ''"
       :sort="sort"
@@ -80,6 +70,17 @@ const markOf = (key: string): string => props.marks[key] ?? '';
       :loading="loading"
       @update:sort="(v: DataSort | null) => emit('update:sort', v)"
     >
+      <template v-if="keyword !== undefined" #toolbar>
+        <UiTableSearch
+          :model-value="keyword"
+          :matching="total"
+          :total="rowCount"
+          :label="`Search ${caption}`"
+          :disabled="!!searchHint"
+          :hint="searchHint"
+          @update:model-value="(v: string) => emit('update:keyword', v)"
+        />
+      </template>
       <template #cell="slot">
         <slot name="cell" :row="slot.row.values" :column="slot.column" :text="slot.text" :foot="slot.foot">
           <UiHighlight

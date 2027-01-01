@@ -182,15 +182,6 @@ const text = (row: SocoRow, column: DataColumn): string => cellText(row, column.
         @retry="retryChunk"
       />
       <template v-else>
-        <UiTableSearch
-          :model-value="table.keyword.value"
-          :matching="table.total.value"
-          :total="table.rowCount.value"
-          label="Search products"
-          :disabled="!table.complete.value"
-          hint="Search works once every row is loaded."
-          @update:model-value="table.setKeyword"
-        />
         <UiDataTable
           v-model:sort="sortModel"
           :highlight="table.keyword.value"
@@ -201,6 +192,17 @@ const text = (row: SocoRow, column: DataColumn): string => cellText(row, column.
           :loading="search.isLoading.value || table.loading.value"
           caption="SOCO products"
         >
+          <template #toolbar>
+            <UiTableSearch
+              :model-value="table.keyword.value"
+              :matching="table.total.value"
+              :total="table.rowCount.value"
+              label="Search products"
+              :disabled="!table.complete.value"
+              hint="Search works once every row is loaded."
+              @update:model-value="table.setKeyword"
+            />
+          </template>
           <template #cell="{ column, text: cell }">
             <UiHighlight :text="cell" :query="highlightTerms(column.key, appliedFilters)" />
           </template>
