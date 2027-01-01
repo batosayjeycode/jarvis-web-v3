@@ -1,8 +1,9 @@
 <script setup lang="ts">
 // One Google Service report table: the rows of the page, optional footer rows, local paging with Display up
-// to 100 (legacy). Numbers use legacy cell formats; `marks` highlights a keyword per column.
+// to 100 (legacy). Numbers use legacy cell formats; `marks` highlights a keyword per column. With `keyword`, a
+// search box above the table filters the loaded rows (the caller's dataset does the filtering, no request).
 import { computed } from 'vue';
-import { UiDataTable, UiHighlight, UiPagination, type DataColumn, type DataSort } from '@/ui/primitives';
+import { UiDataTable, UiHighlight, UiPagination, UiTableSearch, type DataColumn, type DataSort } from '@/ui/primitives';
 import type { GaRow } from '../api/common';
 import { cellText, type GaColumn } from '../model/table';
 
@@ -20,13 +21,20 @@ const props = withDefaults(
     marks?: Readonly<Record<string, string>>;
     /** Long texts (URLs, titles) wrap instead of widening the table. */
     wrap?: boolean;
+    /** Shows the search box: the dataset's keyword. */
+    keyword?: string;
+    /** Rows before the keyword (for "n of N rows match"). */
+    rowCount?: number;
+    /** The search waits, e.g. until every row is loaded. */
+    searchHint?: string;
   }>(),
-  { footRows: () => [], loading: false, marks: () => ({}), wrap: false },
+  { footRows: () => [], loading: false, marks: () => ({}), wrap: false, rowCount: 0, searchHint: '' },
 );
 const emit = defineEmits<{
   'update:sort': [sort: DataSort | null];
   'update:page': [page: number];
   'update:pageSize': [size: number];
+  'update:keyword': [keyword: string];
   notice: [message: string];
 }>();
 defineSlots<{ cell?: (props: { row: GaRow; column: DataColumn; text: string; foot: boolean }) => unknown }>();
@@ -51,6 +59,16 @@ const markOf = (key: string): string => props.marks[key] ?? '';
 
 <template>
   <div class="ga-table" :class="{ 'ga-table--wrap': wrap }">
+    <UiTableSearch
+      v-if="keyword !== undefined"
+      :model-value="keyword"
+      :matching="total"
+      :total="rowCount"
+      :label="`Search ${caption}`"
+      :disabled="!!searchHint"
+      :hint="searchHint"
+      @update:model-value="(v: string) => emit('update:keyword', v)"
+    />
     <UiDataTable
       :sort="sort"
       :columns="columns"
@@ -88,6 +106,8 @@ const markOf = (key: string): string => props.marks[key] ?? '';
 
 <style scoped lang="scss">
 .ga-table {
+  display: grid;
+  gap: var(--jv-space-3);
   min-width: 0;
 }
 

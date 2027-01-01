@@ -14,6 +14,7 @@ import { hasAccess } from '@/platform/rbac';
 import { sameQuery } from '@/platform/url';
 import { countryTimezone } from '@/platform/country';
 import { todayIn } from '@/platform/format/date-presets';
+import { createRowSearch } from '@/platform/data';
 import type { ExportPlan } from '@/platform/export';
 import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
 import { fetchStores, storesQueryKey, type StoreOption } from '@/features/resources';
@@ -55,6 +56,11 @@ export interface ContributionDashboard {
   filtersChanged: ComputedRef<boolean>;
   table: ComputedRef<ContributionTable | null>;
   rows: ComputedRef<ContributionRow[]>;
+  /** Stores matching `keyword`, then the Grand Total row. */
+  matchingRows: ComputedRef<ContributionRow[]>;
+  storeCount: ComputedRef<number>;
+  matchingCount: ComputedRef<number>;
+  keyword: Ref<string>;
   sort: Ref<TableSort | null>;
   stores: UseQueryReturnType<StoreOption[], Error>;
   brands: UseQueryReturnType<BrandRef[], Error>;
@@ -123,6 +129,8 @@ export function useContributionDashboard(): ContributionDashboard {
   });
 
   const sort = ref<TableSort | null>(null);
+  /** Keyword search over the loaded stores (never a request); the Grand Total row always stays. */
+  const keyword = ref('');
   watch(search.applied, () => {
     sort.value = null;
   });
@@ -134,6 +142,16 @@ export function useContributionDashboard(): ContributionDashboard {
   });
   const table = computed(() => (search.data.value ? buildTable(search.data.value) : null));
   const rows = computed(() => (table.value ? sortRows(table.value.rows, sort.value) : []));
+  const rowSearch = createRowSearch<ContributionRow>((r) => Object.values(r.cells).map((c) => c.value));
+  const storeCount = computed(() => rows.value.filter((r) => !r.grandTotal).length);
+  const matchingRows = computed(() => {
+    const stores = rowSearch(
+      rows.value.filter((r) => !r.grandTotal),
+      keyword.value,
+    );
+    return [...stores, ...rows.value.filter((r) => r.grandTotal)];
+  });
+  const matchingCount = computed(() => matchingRows.value.filter((r) => !r.grandTotal).length);
 
   function baseQuery(section?: ContributionSection): Record<string, string> {
     const q: Record<string, string> = {};
@@ -204,6 +222,10 @@ export function useContributionDashboard(): ContributionDashboard {
     filtersChanged,
     table,
     rows,
+    matchingRows,
+    storeCount,
+    matchingCount,
+    keyword,
     sort,
     stores,
     brands,

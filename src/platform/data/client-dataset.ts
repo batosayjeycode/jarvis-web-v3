@@ -3,6 +3,7 @@
 // search is loaded; useClientDataset itself suits lists that are always loaded whole.
 
 import { computed, shallowRef, watch, type ComputedRef, type Ref, type ShallowRef } from 'vue';
+import { createRowSearch, type SearchText } from './table-search';
 
 export type SortDirection = 'asc' | 'desc';
 export interface ClientSort {
@@ -62,22 +63,32 @@ export interface ClientDatasetOptions<T> {
   pageSize?: number;
   /** How to read a column for sorting (default: `row[key]`). */
   valueFor?: ValueFor<T>;
+  /** What the keyword search reads of a row (default: every value but `id`). See table-search.ts. */
+  searchText?: SearchText<T>;
 }
 
 export interface ClientDataset<T> {
   sort: ShallowRef<ClientSort | null>;
   page: Readonly<Ref<number>>;
   pageSize: Readonly<Ref<number>>;
+  /** Rows matching the keyword (every row without one). */
   total: ComputedRef<number>;
+  /** Every row, whatever the keyword. */
+  rowCount: ComputedRef<number>;
   pageCount: ComputedRef<number>;
-  /** Every row in the current sort (for exports). */
+  /** Every row in the current sort, whatever the keyword (for exports). */
   sortedRows: ComputedRef<T[]>;
+  /** Rows matching the keyword, in the current sort. */
+  matchingRows: ComputedRef<T[]>;
+  /** Keyword search over the loaded rows; it never asks the server. */
+  keyword: Readonly<Ref<string>>;
+  setKeyword: (keyword: string) => void;
   /** The rows of the current page. */
   visibleRows: ComputedRef<T[]>;
   setPage: (page: number) => void;
   setPageSize: (size: number) => void;
   setSort: (sort: ClientSort | null) => void;
-  /** Back to the initial view: no sort, the initial page size, page 1 (Reset). */
+  /** Back to the initial view: no sort, no keyword, the initial page size, page 1 (Reset). */
   resetView: () => void;
 }
 
@@ -94,10 +105,15 @@ export function useClientDataset<T>(
   const pageSize = shallowRef(options.pageSize ?? DEFAULT_PAGE_SIZE);
   const valueFor = options.valueFor ?? defaultValue;
 
+  const keyword = shallowRef('');
+  const search = createRowSearch(options.searchText);
+
   const sortedRows = computed(() => sortClientRows(rows.value ?? [], sort.value, valueFor));
-  const total = computed(() => rows.value?.length ?? 0);
+  const matchingRows = computed(() => [...search(sortedRows.value, keyword.value)]);
+  const total = computed(() => matchingRows.value.length);
+  const rowCount = computed(() => rows.value?.length ?? 0);
   const pageCount = computed(() => pageCountOf(total.value, pageSize.value));
-  const visibleRows = computed(() => pageSlice(sortedRows.value, page.value, pageSize.value));
+  const visibleRows = computed(() => pageSlice(matchingRows.value, page.value, pageSize.value));
 
   watch(rows, () => {
     page.value = 1;
@@ -108,9 +124,17 @@ export function useClientDataset<T>(
     page,
     pageSize,
     total,
+    rowCount,
     pageCount,
     sortedRows,
+    matchingRows,
     visibleRows,
+    keyword,
+    setKeyword: (next) => {
+      if (next === keyword.value) return;
+      keyword.value = next;
+      page.value = 1;
+    },
     setPage: (next) => {
       page.value = Math.min(Math.max(1, Math.trunc(next)), pageCount.value);
     },
@@ -125,6 +149,7 @@ export function useClientDataset<T>(
     },
     resetView: () => {
       sort.value = null;
+      keyword.value = '';
       pageSize.value = options.pageSize ?? DEFAULT_PAGE_SIZE;
       page.value = 1;
     },

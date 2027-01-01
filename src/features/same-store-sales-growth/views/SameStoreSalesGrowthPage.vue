@@ -18,6 +18,7 @@ import {
   UiIcon,
   UiResultBar,
   UiStaleNotice,
+  UiTableSearch,
 } from '@/ui/primitives';
 import SssgFilters from '../components/SssgFilters.vue';
 import SssgRefine from '../components/SssgRefine.vue';
@@ -158,12 +159,12 @@ const text = (row: SssgRow, column: DataColumn): string => cellText(row, column.
           v-if="search.status.value === 'success'"
           v-model="refineModel"
           :years="page.years.value"
-          :result-count="table.total.value"
+          :result-count="table.rowCount.value"
         />
         <UiResultBar class="sssg-page__bar" :updated-at="resultsAt" :stale="stale">
           <p class="sssg-page__count" aria-live="polite">
             <template v-if="search.status.value === 'success'">
-              <template v-if="page.refined.value">{{ fmt(table.total.value) }} of </template
+              <template v-if="page.refined.value">{{ fmt(table.rowCount.value) }} of </template
               >{{ fmt(loadedCount) }} stores<template v-if="!table.complete.value">
                 · {{ fmt(table.loadedRecords.value) }} loaded</template
               >
@@ -189,24 +190,34 @@ const text = (row: SssgRow, column: DataColumn): string => cellText(row, column.
           v-bind="chunkErrorStatus ? {} : { description: chunkErrorText }"
           @retry="retryChunk"
         />
-        <UiDataTable
-          v-else
-          v-model:sort="sortModel"
-          :columns="tableColumns"
-          :rows="table.visibleRows.value"
-          :cell-text="text"
-          :loading="search.isLoading.value || table.loading.value"
-          caption="SSSG rules by store"
-        >
-          <template #empty>
-            <UiEmptyState
-              variant="no-match"
-              title="No stores match these column filters"
-              description="Change or clear the filters above."
-              @clear-filters="page.clearRefine"
-            />
-          </template>
-        </UiDataTable>
+        <template v-else>
+          <UiTableSearch
+            :model-value="table.keyword.value"
+            :matching="table.total.value"
+            :total="table.rowCount.value"
+            label="Search stores"
+            :disabled="!table.complete.value"
+            hint="Search works once every row is loaded."
+            @update:model-value="table.setKeyword"
+          />
+          <UiDataTable
+            v-model:sort="sortModel"
+            :columns="tableColumns"
+            :rows="table.visibleRows.value"
+            :cell-text="text"
+            :loading="search.isLoading.value || table.loading.value"
+            caption="SSSG rules by store"
+          >
+            <template #empty>
+              <UiEmptyState
+                variant="no-match"
+                title="No stores match these column filters"
+                description="Change or clear the filters above."
+                @clear-filters="page.clearRefine"
+              />
+            </template>
+          </UiDataTable>
+        </template>
         <UiPagination
           v-if="table.total.value > 0"
           v-model:page="pageModel"

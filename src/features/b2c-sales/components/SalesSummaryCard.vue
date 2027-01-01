@@ -24,6 +24,7 @@ import {
   type DataColumn,
   type DataSort,
   type MultiOption,
+  UiTableSearch,
 } from '@/ui/primitives';
 import {
   groupByOptions,
@@ -180,6 +181,14 @@ const canSee = computed(() => (searched.value ? props.page.canSeeSales(searched.
       description="Try a longer period or fewer filters."
     />
     <template v-else>
+      <UiTableSearch
+        class="jv-no-print"
+        :model-value="table.keyword.value"
+        :matching="table.total.value"
+        :total="table.rowCount.value"
+        label="Search Sales Summary"
+        @update:model-value="table.setKeyword"
+      />
       <UiDataTable
         v-model:sort="sort"
         :columns="dataColumns"

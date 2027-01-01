@@ -114,8 +114,11 @@ const isEmptyResult = computed(() => page.table.value !== null && page.table.val
           <ContributionTable
             v-else
             v-model:sort="sortModel"
+            v-model:keyword="page.keyword.value"
             :columns="page.table.value?.columns ?? []"
-            :rows="page.rows.value"
+            :rows="page.matchingRows.value"
+            :matching="page.matchingCount.value"
+            :store-count="page.storeCount.value"
             :loading="search.isLoading.value"
             :caption="`${page.tab.value.label} contribution by store`"
           />

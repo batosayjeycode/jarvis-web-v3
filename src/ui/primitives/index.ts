@@ -24,6 +24,7 @@ export { default as UiPageHeader } from './UiPageHeader.vue';
 export { providePageIcon } from './page-context';
 export { default as UiPopover } from './UiPopover.vue';
 export { default as UiSearchInput } from './UiSearchInput.vue';
+export { default as UiTableSearch } from './UiTableSearch.vue';
 export { default as UiSelect } from './UiSelect.vue';
 export type { SelectOption } from './UiSelect.vue';
 export { default as UiSkeleton } from './UiSkeleton.vue';

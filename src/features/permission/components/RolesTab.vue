@@ -20,6 +20,7 @@ import {
   UiStatus,
   type DataColumn,
   type DataSort,
+  UiTableSearch,
 } from '@/ui/primitives';
 import { useRolesTab } from '../composables/useRolesTab';
 import { ROLE_COLUMNS, ROLE_FILTERS, roleCellText, type RoleListRow } from '../model/rows';
@@ -113,7 +114,7 @@ const inUse = (role: RoleListRow): boolean => role.total_user_applied !== 0;
       :primary="PRIMARY"
       :searching="search.isLoading.value"
       :can-export="tab.canExport.value"
-      :has-results="search.status.value === 'success' && total > 0"
+      :has-results="search.status.value === 'success' && table.rowCount.value > 0"
       id-prefix="roles"
       :time-zone="tab.timeZone.value"
       @search="tab.submit"
@@ -124,7 +125,7 @@ const inUse = (role: RoleListRow): boolean => role.total_user_applied !== 0;
 
     <UiResultBar :updated-at="resultsAt" :stale="stale">
       <p class="roles-tab__count" aria-live="polite">
-        <template v-if="search.status.value === 'success'">{{ fmt(total) }} roles</template>
+        <template v-if="search.status.value === 'success'">{{ fmt(table.rowCount.value) }} roles</template>
       </p>
     </UiResultBar>
     <UiStaleNotice v-if="stale" />
@@ -137,13 +138,20 @@ const inUse = (role: RoleListRow): boolean => role.total_user_applied !== 0;
     />
     <UiErrorState v-else-if="search.status.value === 'error'" :status="errorStatus" @retry="search.retry" />
     <UiEmptyState
-      v-else-if="search.status.value === 'success' && total === 0"
+      v-else-if="search.status.value === 'success' && table.rowCount.value === 0"
       variant="no-match"
       title="No roles match"
       description="Try fewer filters."
       @clear-filters="tab.reset"
     />
     <template v-else>
+      <UiTableSearch
+        :model-value="table.keyword.value"
+        :matching="table.total.value"
+        :total="table.rowCount.value"
+        label="Search roles"
+        @update:model-value="table.setKeyword"
+      />
       <UiDataTable
         v-model:sort="sortModel"
         :columns="columns"

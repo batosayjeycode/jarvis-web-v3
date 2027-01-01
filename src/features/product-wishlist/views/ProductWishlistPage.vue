@@ -18,6 +18,7 @@ import {
   UiIcon,
   UiResultBar,
   UiStaleNotice,
+  UiTableSearch,
 } from '@/ui/primitives';
 import ProductWishlistFilters from '../components/ProductWishlistFilters.vue';
 import { MENU_NAME, useProductWishlist } from '../composables/useProductWishlist';
@@ -157,6 +158,15 @@ const text = (row: WishlistRow, column: DataColumn): string => cellText(row, col
         @retry="retryChunk"
       />
       <template v-else>
+        <UiTableSearch
+          :model-value="table.keyword.value"
+          :matching="table.total.value"
+          :total="table.rowCount.value"
+          label="Search wishlist"
+          :disabled="!table.complete.value"
+          hint="Search works once every row is loaded."
+          @update:model-value="table.setKeyword"
+        />
         <UiDataTable
           v-model:sort="sortModel"
           :columns="tableColumns"

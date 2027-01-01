@@ -53,7 +53,7 @@ import {
   SAVED_COLUMNS,
   type SavedFilters,
 } from '../model/saved-query';
-import { sortValueFor, type GaColumn } from '../model/table';
+import { sortValueFor, searchTextFor, type GaColumn } from '../model/table';
 import { SAVED_QUERY_SECTION } from '../model/tabs';
 import { useGaAccess } from './useGaAccess';
 import { useGaForm } from './useGaForm';
@@ -198,6 +198,7 @@ export function useDataGenerator(): DataGenerator {
   const reportColumnsNow = computed(() => report.applied.value?.columns ?? []);
   const reportTable = useClientDataset<GaRow>(report.data, {
     valueFor: (row, key) => sortValueFor(reportColumnsNow.value)(row, key),
+    searchText: (row) => searchTextFor(reportColumnsNow.value)(row),
   });
 
   const filtersChanged = computed(() => {
@@ -295,7 +296,10 @@ export function useDataGenerator(): DataGenerator {
   const savedRows = computed(() =>
     saved.data.value?.map((q) => savedRow(q, properties.data.value ?? [], timeZone.value)),
   );
-  const savedTable = useClientDataset<GaRow>(savedRows, { valueFor: sortValueFor(SAVED_COLUMNS) });
+  const savedTable = useClientDataset<GaRow>(savedRows, {
+    valueFor: sortValueFor(SAVED_COLUMNS),
+    searchText: searchTextFor(SAVED_COLUMNS),
+  });
 
   async function searchSaved(): Promise<void> {
     if (saved.isLoading.value) return;

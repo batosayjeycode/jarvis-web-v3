@@ -127,8 +127,12 @@ const resultsAt = computed(() => (search.status.value === 'success' ? search.upd
               :page="mostVisited.page.value"
               :page-size="mostVisited.pageSize.value"
               :total="mostVisited.total.value"
+              :keyword="mostVisited.keyword.value"
+              :row-count="mostVisited.rowCount.value"
+              :search-hint="mostVisited.complete.value ? '' : 'Search works once every row is loaded.'"
               :loading="mostVisited.loading.value"
               wrap
+              @update:keyword="mostVisited.setKeyword"
               @update:sort="(v: DataSort | null) => mostVisited.setSort(v)"
               @update:page="(v: number) => mostVisited.setPage(v)"
               @update:page-size="(v: number) => mostVisited.setPageSize(v)"
@@ -154,7 +158,10 @@ const resultsAt = computed(() => (search.status.value === 'success' ? search.upd
               :page="t.table.page.value"
               :page-size="t.table.pageSize.value"
               :total="t.table.total.value"
+              :keyword="t.table.keyword.value"
+              :row-count="t.table.rowCount.value"
               wrap
+              @update:keyword="t.table.setKeyword"
               @update:sort="(v: DataSort | null) => t.table.setSort(v)"
               @update:page="(v: number) => t.table.setPage(v)"
               @update:page-size="(v: number) => t.table.setPageSize(v)"

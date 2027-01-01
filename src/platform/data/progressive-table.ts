@@ -9,6 +9,8 @@
 //                       record is loaded (`canSort`); a sort never loads the rest of the records by itself,
 //                       and never sorts only the loaded part.
 //   filter            → needs every record: the remaining chunks load first, then it runs in memory.
+//   keyword search    → in memory, never a request: it works once every record is in memory (`complete`) and
+//                       waits otherwise (table-search.ts).
 //
 // Every dataset of the current search is kept by sort, so going back to an order costs no request. A new
 // search (a new `source` value) drops them all: records of two searches are never mixed.
@@ -23,6 +25,7 @@ import {
   type ValueFor,
 } from './client-dataset';
 import type { ProgressiveDataset } from './progressive-dataset';
+import { createRowSearch, searchTerms, type SearchText } from './table-search';
 
 export interface LoadAllProgress {
   loaded: number;
@@ -35,6 +38,8 @@ export interface ProgressiveTableOptions<T> {
   valueFor?: ValueFor<T>;
   /** Rows to keep, or null for none. A filter needs every record, so the rest loads first. */
   filter?: Readonly<Ref<((rows: readonly T[]) => readonly T[]) | null>>;
+  /** What the keyword search reads of a row (default: every value but `id`). */
+  searchText?: SearchText<T>;
 }
 
 export interface ProgressiveTable<T> {
@@ -48,6 +53,11 @@ export interface ProgressiveTable<T> {
   loadedRecords: ComputedRef<number>;
   /** Every matching record is in memory. */
   complete: ComputedRef<boolean>;
+  /** Keyword search over the records in memory; applied only while `complete` (it never loads the rest). */
+  keyword: Readonly<Ref<string>>;
+  setKeyword: (keyword: string) => void;
+  /** Records before the keyword (the server's total, or the filtered count). */
+  rowCount: ComputedRef<number>;
   /** The rows of the current page; empty while they load. */
   visibleRows: ComputedRef<T[]>;
   /** A chunk, a server sort or the remaining records are loading. */
@@ -159,7 +169,22 @@ export function useProgressiveTable<T>(
     dependOnChunks();
     return current.value?.complete ?? false;
   });
-  const filterFn = computed(() => filter?.value ?? null);
+  const keyword = shallowRef('');
+  const search = createRowSearch(options.searchText);
+  const filterFn = computed<((rows: readonly T[]) => readonly T[]) | null>(() => {
+    const keep = filter?.value ?? null;
+    const word = keyword.value;
+    // Only over records already in memory: a keyword never loads the remaining chunks.
+    if (!searchTerms(word).length || !complete.value) return keep;
+    return (rows) => search(keep ? keep(rows) : rows, word);
+  });
+  const filteredCount = computed(() => {
+    const keep = filter?.value ?? null;
+    if (!keep) return current.value?.total ?? 0;
+    dependOnChunks();
+    const d = current.value;
+    return d?.complete ? keep(d.allRows()).length : 0;
+  });
 
   /** Every record in the shown order and filter; only once the current dataset is complete. */
   const localRows = computed<T[] | null>(() => {
@@ -303,6 +328,11 @@ export function useProgressiveTable<T>(
     pageCount,
     loadedRecords,
     complete,
+    keyword,
+    setKeyword: (next) => {
+      keyword.value = next;
+    },
+    rowCount: filteredCount,
     visibleRows,
     loading: computed(() => active.value > 0),
     progress,
@@ -325,6 +355,7 @@ export function useProgressiveTable<T>(
     },
     canSort: (key) => allowed({ key, direction: 'asc' }) && allowed({ key, direction: 'desc' }),
     resetView: () => {
+      keyword.value = '';
       pageSize.value = initialPageSize;
       page.value = 1;
     },

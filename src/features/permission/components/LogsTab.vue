@@ -13,6 +13,7 @@ import {
   UiStaleNotice,
   type DataColumn,
   type DataSort,
+  UiTableSearch,
 } from '@/ui/primitives';
 import { useLogsTab } from '../composables/useLogsTab';
 import {
@@ -177,6 +178,15 @@ onBeforeUnmount(() => {
       @retry="retryChunk"
     />
     <template v-else>
+      <UiTableSearch
+        :model-value="table.keyword.value"
+        :matching="table.total.value"
+        :total="table.rowCount.value"
+        label="Search logs"
+        :disabled="!table.complete.value"
+        hint="Search works once every row is loaded."
+        @update:model-value="table.setKeyword"
+      />
       <UiDataTable
         v-model:sort="sortModel"
         v-model:expanded="expanded"

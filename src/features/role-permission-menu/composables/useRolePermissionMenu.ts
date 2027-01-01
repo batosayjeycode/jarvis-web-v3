@@ -110,6 +110,7 @@ export function useRolePermissionMenu(): RolePermissionMenu {
   );
   const table = useClientDataset<RoleRow>(loaded, {
     valueFor: (row, key) => (key === 'role_desc' ? row.role_desc : row.role_name),
+    searchText: (row) => [row.role_name, row.role_desc],
   });
   const columns = computed(() => roles.applied.value?.menu.columns ?? []);
 

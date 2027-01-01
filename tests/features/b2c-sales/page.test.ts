@@ -432,4 +432,23 @@ describe('B2C Sociolla › Sales', () => {
     await flushPromises();
     expect(exportButton(readOnly)).toBe(false);
   });
+  it('searches the loaded Top Sales rows by keyword without asking the server again', async () => {
+    const app = await open(PATH);
+    await app.wrapper.find('form.sod-filters').trigger('submit');
+    await flushPromises();
+    await flushPromises();
+    const before = app.requests.length;
+    const box = app.wrapper.find('input[aria-label="Search Top Sales"]');
+    const type = async (value: string) => {
+      await box.setValue(value);
+      await new Promise((resolve) => setTimeout(resolve, 250)); // the box waits for a pause in typing
+      await flushPromises();
+    };
+    await type('zzz');
+    expect(app.wrapper.text()).not.toContain('Wardah');
+    expect(app.wrapper.text()).toContain('No rows match “zzz”.');
+    await type('internal ward');
+    expect(app.wrapper.text()).toContain('Wardah');
+    expect(app.requests.length).toBe(before);
+  });
 });

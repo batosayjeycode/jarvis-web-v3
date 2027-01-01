@@ -15,6 +15,7 @@ import {
   UiStaleNotice,
   type ResultsSummaryItem,
   type DataSort,
+  UiTableSearch,
 } from '@/ui/primitives';
 import { UiChart } from '@/ui/chart';
 import { formatDisplayDate } from '@/platform/format/date-presets';
@@ -254,8 +255,16 @@ const productError = computed(() => reports.product.error.value);
             skeleton-height="360px"
             @retry="reports.product.retry"
           >
-            <p v-if="t.table.total.value === 0" class="soco-dashboard__empty">No reviews in this period.</p>
+            <p v-if="t.table.rowCount.value === 0" class="soco-dashboard__empty">No reviews in this period.</p>
             <template v-else>
+              <UiTableSearch
+                class="jv-no-print"
+                :model-value="t.table.keyword.value"
+                :matching="t.table.total.value"
+                :total="t.table.rowCount.value"
+                :label="`Search ${t.title}`"
+                @update:model-value="t.table.setKeyword"
+              />
               <UiDataTable
                 class="soco-dashboard__top-table"
                 :sort="t.table.sort.value"

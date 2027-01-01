@@ -19,7 +19,7 @@ import {
   type GaScope,
   type GaScopeParams,
 } from '../model/filters';
-import { footerRows, sortValueFor } from '../model/table';
+import { footerRows, searchTextFor, sortValueFor } from '../model/table';
 import { useGaAccess } from './useGaAccess';
 import { useGaForm } from './useGaForm';
 import { useGaProperties } from './useGaProperties';
@@ -91,7 +91,10 @@ export function useEcommerceOverview(): EcommerceOverview {
     const list = search.data.value?.list;
     return list?.ok ? list.value : undefined;
   });
-  const table = useClientDataset<GaRow>(listRows, { valueFor: sortValueFor(PROMOTION_COLUMNS) });
+  const table = useClientDataset<GaRow>(listRows, {
+    valueFor: sortValueFor(PROMOTION_COLUMNS),
+    searchText: searchTextFor(PROMOTION_COLUMNS),
+  });
   const footRows = computed(() =>
     footerRows(PROMOTION_COLUMNS, table.visibleRows.value, listRows.value ?? [], PROMOTION_FOOTER),
   );

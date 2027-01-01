@@ -15,6 +15,7 @@ import {
   UiStaleNotice,
   type DataSort,
   type ResultsSummaryItem,
+  UiTableSearch,
 } from '@/ui/primitives';
 import { UiChart } from '@/ui/chart';
 import { formatDisplayDate } from '@/platform/format/date-presets';
@@ -64,7 +65,8 @@ const chart = computed(() => {
 });
 const format = (v: number): string => formatPrice(v);
 const cellText = (row: KeywordRow, column: { key: string }): string => keywordCellText(row, column.key);
-const hasRows = computed(() => table.total.value > 0);
+// Rows before the keyword: a search with no match keeps the table (and its search box) in place.
+const hasRows = computed(() => table.rowCount.value > 0);
 </script>
 
 <template>
@@ -142,6 +144,13 @@ const hasRows = computed(() => table.total.value > 0);
             @retry="report.retry"
           >
             <template v-if="hasRows">
+              <UiTableSearch
+                :model-value="table.keyword.value"
+                :matching="table.total.value"
+                :total="table.rowCount.value"
+                label="Search keywords"
+                @update:model-value="table.setKeyword"
+              />
               <UiDataTable
                 class="search-report__table"
                 :sort="table.sort.value"

@@ -20,6 +20,7 @@ import {
   UiIcon,
   UiResultBar,
   UiStaleNotice,
+  UiTableSearch,
 } from '@/ui/primitives';
 import SocoProductFilters from '../components/SocoProductFilters.vue';
 import { MENU_NAME, useSocoProduct } from '../composables/useSocoProduct';
@@ -181,6 +182,15 @@ const text = (row: SocoRow, column: DataColumn): string => cellText(row, column.
         @retry="retryChunk"
       />
       <template v-else>
+        <UiTableSearch
+          :model-value="table.keyword.value"
+          :matching="table.total.value"
+          :total="table.rowCount.value"
+          label="Search products"
+          :disabled="!table.complete.value"
+          hint="Search works once every row is loaded."
+          @update:model-value="table.setKeyword"
+        />
         <UiDataTable
           v-model:sort="sortModel"
           class="soco-product__table"

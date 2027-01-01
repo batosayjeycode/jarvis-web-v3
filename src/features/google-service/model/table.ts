@@ -46,6 +46,11 @@ export const sortValueFor =
     return column?.numeric ? toNumber(row[key]) : row[key];
   };
 
+/** Keyword search (useClientDataset `searchText`): the shown columns, as stored and as shown. */
+export const searchTextFor =
+  (columns: readonly GaColumn[]) =>
+  (row: GaRow): unknown[] => [...columns.map((c) => row[c.key]), ...columns.map((c) => cellText(row, c))];
+
 export interface FooterSpec {
   /** The columns the footer sums (legacy `arrIncludeKey`). */
   keys: readonly string[];

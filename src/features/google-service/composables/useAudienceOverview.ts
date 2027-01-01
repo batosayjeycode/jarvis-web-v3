@@ -33,7 +33,7 @@ import {
   type GaProperty,
   type GaScope,
 } from '../model/filters';
-import { sortValueFor, type GaColumn } from '../model/table';
+import { sortValueFor, searchTextFor, type GaColumn } from '../model/table';
 import { settle, type AppliedScope, type Section } from './useEcommerceOverview';
 import { useGaAccess } from './useGaAccess';
 import { useGaForm } from './useGaForm';
@@ -102,7 +102,10 @@ export function useAudienceOverview(): AudienceOverview {
     const s = search.data.value?.mostVisited;
     return s?.ok ? s.value : undefined;
   });
-  const mostVisited = useProgressiveTable<GaRow>(mostVisitedData, { valueFor: sortValueFor(MOST_VISITED_TABLE) });
+  const mostVisited = useProgressiveTable<GaRow>(mostVisitedData, {
+    valueFor: sortValueFor(MOST_VISITED_TABLE),
+    searchText: searchTextFor(MOST_VISITED_TABLE),
+  });
 
   const tables: AudienceTable[] = LOAD_ALL_REPORTS.map((report) => {
     const columns = reportColumns(report);
@@ -111,7 +114,12 @@ export function useAudienceOverview(): AudienceOverview {
       const s = section.value;
       return s?.ok ? s.value : undefined;
     });
-    return { report, columns, section, table: useClientDataset<GaRow>(rows, { valueFor: sortValueFor(columns) }) };
+    return {
+      report,
+      columns,
+      section,
+      table: useClientDataset<GaRow>(rows, { valueFor: sortValueFor(columns), searchText: searchTextFor(columns) }),
+    };
   });
 
   const filtersChanged = computed(() => {

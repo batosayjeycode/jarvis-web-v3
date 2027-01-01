@@ -19,6 +19,7 @@ import {
   type DataColumn,
   type DataHeaderGroup,
   type DataSort,
+  UiTableSearch,
 } from '@/ui/primitives';
 import PermissionCheck from '../components/PermissionCheck.vue';
 import RoleFiltersForm from '../components/RoleFiltersForm.vue';
@@ -128,7 +129,7 @@ const notify = (message: string): void => {
             <span class="role-perm__menu-label">Menu</span>
             <strong>{{ page.menu.value.label }}</strong>
             <span v-if="!roles.isLoading.value" class="role-perm__total"
-              >{{ total.toLocaleString('en-US') }} role(s)</span
+              >{{ table.rowCount.value.toLocaleString('en-US') }} role(s)</span
             >
           </div>
           <div class="role-perm__actions">
@@ -165,6 +166,13 @@ const notify = (message: string): void => {
 
         <UiErrorState v-if="roles.status.value === 'error'" :status="errorStatus" @retry="roles.retry" />
         <template v-else>
+          <UiTableSearch
+            :model-value="table.keyword.value"
+            :matching="table.total.value"
+            :total="table.rowCount.value"
+            label="Search roles"
+            @update:model-value="table.setKeyword"
+          />
           <UiDataTable
             class="role-perm__table"
             :columns="columns"
@@ -197,7 +205,13 @@ const notify = (message: string): void => {
               </div>
             </template>
             <template #empty>
-              <UiEmptyState title="No roles match these filters" @clear-filters="page.reset" />
+              <UiEmptyState
+                v-if="table.keyword.value.trim()"
+                variant="first-time"
+                title="No roles match the search"
+                description="Change or clear the search to see more roles."
+              />
+              <UiEmptyState v-else title="No roles match these filters" @clear-filters="page.reset" />
             </template>
           </UiDataTable>
           <UiPagination

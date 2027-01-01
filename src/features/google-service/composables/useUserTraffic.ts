@@ -10,7 +10,7 @@ import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
 import type { GaRow } from '../api/common';
 import { fetchTraffic, TRAFFIC_ENDPOINT, TRAFFIC_ROLE, type TrafficParams } from '../api/user-traffic';
 import type { GaProperty } from '../model/filters';
-import { footerRows, sortValueFor } from '../model/table';
+import { footerRows, searchTextFor, sortValueFor } from '../model/table';
 import {
   TRAFFIC_COLUMNS,
   TRAFFIC_FOOTER,
@@ -65,7 +65,10 @@ export function useUserTraffic(): UserTraffic {
     scope: () => [access.country.value],
   });
 
-  const table = useClientDataset<GaRow>(search.data, { valueFor: sortValueFor(TRAFFIC_COLUMNS) });
+  const table = useClientDataset<GaRow>(search.data, {
+    valueFor: sortValueFor(TRAFFIC_COLUMNS),
+    searchText: searchTextFor(TRAFFIC_COLUMNS),
+  });
   const footRows = computed(() =>
     footerRows(TRAFFIC_COLUMNS, table.visibleRows.value, search.data.value ?? [], TRAFFIC_FOOTER),
   );

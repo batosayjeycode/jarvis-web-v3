@@ -3,16 +3,21 @@
 // client-side sort with the Grand Total row kept last (in the table footer).
 // Phones get narrower store columns (Store Name wraps) so the contribution values stay in view.
 import { computed, onBeforeUnmount, ref } from 'vue';
-import { UiDataTable, type DataColumn, type DataSort } from '@/ui/primitives';
+import { UiDataTable, UiTableSearch, type DataColumn, type DataSort } from '@/ui/primitives';
 import type { ContributionColumn, ContributionRow } from '../model/table';
 import { toneLabel, TONES } from '../model/tones';
 
 const sort = defineModel<DataSort | null>('sort', { default: null });
+/** Keyword search over the loaded stores (the page filters `rows`; no request). */
+const keyword = defineModel<string>('keyword', { default: '' });
 const props = defineProps<{
   columns: readonly ContributionColumn[];
   rows: readonly ContributionRow[];
   loading: boolean;
   caption: string;
+  /** Stores matching the keyword, and all stores (default: the stores in `rows`). */
+  matching?: number;
+  storeCount?: number;
 }>();
 
 const STICKY_WIDTHS: Record<string, number> = { store_name: 320, store_alias: 150, store_size: 150 };
@@ -39,6 +44,8 @@ const dataColumns = computed<DataColumn[]>(() =>
   }),
 );
 const body = computed(() => props.rows.filter((r) => !r.grandTotal));
+const matchingCount = computed(() => props.matching ?? body.value.length);
+const allCount = computed(() => props.storeCount ?? body.value.length);
 const foot = computed(() => props.rows.filter((r) => r.grandTotal));
 
 const cellText = (row: ContributionRow, column: DataColumn): string => row.cells[column.key]?.value ?? '';
@@ -63,6 +70,7 @@ const cellClass = (row: ContributionRow, column: DataColumn): string | undefined
         </li>
       </ul>
     </details>
+    <UiTableSearch v-model="keyword" :matching="matchingCount" :total="allCount" label="Search stores" />
     <UiDataTable
       v-model:sort="sort"
       :columns="dataColumns"

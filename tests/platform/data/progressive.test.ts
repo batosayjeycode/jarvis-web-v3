@@ -332,6 +332,25 @@ describe('useProgressiveTable', () => {
     expect(t.total.value).toBe(25);
   });
 
+  it('a keyword searches the records in memory and never loads the rest', async () => {
+    const { api, t } = await table(25, { chunk: 10 });
+    t.setKeyword('n0');
+    await flushPromises();
+    expect(api.calls).toHaveLength(1); // not complete: the keyword waits, nothing more is asked
+    expect(t.complete.value).toBe(false);
+    expect(t.total.value).toBe(25);
+
+    const full = await table(25);
+    full.t.setKeyword('n0');
+    await flushPromises();
+    expect(full.api.calls).toHaveLength(1);
+    expect([full.t.total.value, full.t.rowCount.value]).toEqual([2, 25]);
+    expect(ids(full.t)).toEqual([1, 14]);
+    full.t.resetView();
+    await nextTick();
+    expect(full.t.total.value).toBe(25);
+  });
+
   it('allRows (export) loads the rest and returns every record in the shown order', async () => {
     const { api, t } = await table(25, { chunk: 10, serverSort: true });
     t.setSort({ key: 'name', direction: 'asc' });

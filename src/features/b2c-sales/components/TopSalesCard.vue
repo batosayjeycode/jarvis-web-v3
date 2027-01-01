@@ -15,6 +15,7 @@ import {
   type DataColumn,
   type DataSort,
   type MultiOption,
+  UiTableSearch,
 } from '@/ui/primitives';
 import type { SalesOperation } from '../composables/useSalesOperation';
 import type { TopSales } from '../composables/useTopSales';
@@ -141,6 +142,14 @@ const empty = computed(() => loaded.value && !top.rows.value.length);
       "
     />
     <template v-else>
+      <UiTableSearch
+        class="jv-no-print"
+        :model-value="top.table.keyword.value"
+        :matching="top.table.total.value"
+        :total="top.table.rowCount.value"
+        label="Search Top Sales"
+        @update:model-value="top.table.setKeyword"
+      />
       <UiDataTable
         v-model:sort="sort"
         :columns="dataColumns"
