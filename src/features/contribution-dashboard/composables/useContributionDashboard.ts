@@ -17,8 +17,8 @@ import { todayIn } from '@/platform/format/date-presets';
 import { createRowSearch } from '@/platform/data';
 import type { ExportPlan } from '@/platform/export';
 import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
-import { fetchStores, storesQueryKey, type StoreOption } from '@/features/resources';
-import { fetchBrands, fetchContribution } from '../api/contribution';
+import { brandsQueryKey, fetchBrands, fetchStores, storesQueryKey, type StoreOption } from '@/features/resources';
+import { fetchContribution } from '../api/contribution';
 import {
   defaultFilters,
   filtersFromQuery,
@@ -122,7 +122,7 @@ export function useContributionDashboard(): ContributionDashboard {
     staleTime: Infinity,
   });
   const brands = useQuery({
-    queryKey: computed(() => ['resources', 'brands', country.value]),
+    queryKey: computed(() => brandsQueryKey(country.value)),
     queryFn: ({ signal }) => fetchBrands(session.http(), signal),
     enabled: computed(() => tab.value?.section === 'brand'),
     staleTime: Infinity,

@@ -65,31 +65,6 @@ const listOf = <T>(schema: z.ZodType<T>, value: unknown): T[] =>
     return parsed.success ? [parsed.data] : [];
   });
 
-export interface PlatformOption {
-  order_platform: string;
-  business_unit: string | null;
-}
-
-/** GET /v2/platforms: `order_platform` values (legacy `getV2PlatformsNew`). */
-export async function fetchPlatforms(http: HttpClient, signal?: AbortSignal): Promise<PlatformOption[]> {
-  const response = await http.get<{ data?: unknown }>('/v2/platforms', {
-    skipCancellation: true,
-    ...(signal ? { signal } : {}),
-  });
-  return listOf(z.object({ order_platform: z.string(), business_unit: z.string().nullish() }), response.data.data).map(
-    (p) => ({ order_platform: p.order_platform, business_unit: p.business_unit ?? null }),
-  );
-}
-
-/** GET /v2/b2c/order-types (legacy `getV2OrderTypes`). */
-export async function fetchOrderTypes(http: HttpClient, signal?: AbortSignal): Promise<string[]> {
-  const response = await http.get<{ data?: unknown }>('/v2/b2c/order-types', {
-    skipCancellation: true,
-    ...(signal ? { signal } : {}),
-  });
-  return listOf(z.object({ order_type: z.string() }), response.data.data).map((o) => o.order_type);
-}
-
 /** GET /v2/group-platform: group names (legacy `getV2GroupPlatform`). */
 export async function fetchGroupPlatforms(http: HttpClient, signal?: AbortSignal): Promise<string[]> {
   const response = await http.get<{ data?: unknown }>('/v2/group-platform', {

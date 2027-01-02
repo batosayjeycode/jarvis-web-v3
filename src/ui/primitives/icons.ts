@@ -30,6 +30,7 @@ export const ICONS = {
   ],
   refresh: ['M20 11a8 8 0 10-2.3 5.7', 'M20 5v6h-6'],
   download: ['M12 4v11', 'M7 10l5 5 5-5', 'M5 20h14'],
+  upload: ['M12 15V4', 'M7 9l5-5 5 5', 'M5 20h14'],
   calendar: ['M5 6h14v14H5z', 'M5 10h14', 'M9 3v4', 'M15 3v4'],
   filter: ['M4 5h16l-6 8v6l-4-2v-4z'],
   trash: ['M5 7h14', 'M10 7V4h4v3', 'M7 7l1 13h8l1-13'],

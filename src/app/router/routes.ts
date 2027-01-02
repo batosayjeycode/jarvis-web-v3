@@ -9,6 +9,7 @@ import { productWishlistView } from '@/features/product-wishlist';
 import { sinclairFootfallView } from '@/features/sinclair-footfall';
 import { socoDashboardView } from '@/features/soco-dashboard';
 import { searchReportView } from '@/features/search-report';
+import { exportReportView } from '@/features/export-report';
 import { rolePermissionMenuView } from '@/features/role-permission-menu';
 import { permissionView } from '@/features/permission';
 import { googleServiceView } from '@/features/google-service';
@@ -41,6 +42,7 @@ const REBUILT: Readonly<Record<string, () => Promise<RouteComponent>>> = {
   SinclairFootfall: sinclairFootfallView,
   SocoDashboard: socoDashboardView,
   AllSociollaSearchReport: searchReportView,
+  AllSociollaExportReport: exportReportView,
   GcUserRolePermissionMenu: rolePermissionMenuView,
   GcPermission: permissionView,
   GoogleService: googleServiceView,

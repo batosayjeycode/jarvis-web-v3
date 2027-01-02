@@ -21,12 +21,19 @@ import {
 } from '@/platform/country/business-units';
 import { todayIn } from '@/platform/format/date-presets';
 import { useSearchQuery, type SearchQuery } from '@/platform/query/search';
-import { fetchStores, storesQueryKey, type StoreOption } from '@/features/resources';
+import {
+  fetchOrderTypes,
+  fetchPlatforms,
+  fetchStores,
+  orderTypesQueryKey,
+  platformsQueryKey,
+  storesQueryKey,
+  type PlatformOption,
+  type StoreOption,
+} from '@/features/resources';
 import {
   DATA_VISIBILITY_KEY,
   fetchGroupPlatforms,
-  fetchOrderTypes,
-  fetchPlatforms,
   fetchFootfall,
   fetchNps,
   fetchOvd,
@@ -35,7 +42,6 @@ import {
   ROLE_KEY,
   searchFilterOptions,
   type FilterOptionGroup,
-  type PlatformOption,
   type FootfallResponse,
   type NpsResponse,
   type OvdResponse,
@@ -234,7 +240,7 @@ export function useSalesOperation(): SalesOperation {
       staleTime: Infinity,
     });
   const platforms = option(
-    () => ['resources', 'platforms', country.value],
+    () => platformsQueryKey(country.value),
     (s) => fetchPlatforms(http(), s),
   );
   const stores = option(
@@ -242,7 +248,7 @@ export function useSalesOperation(): SalesOperation {
     (s) => fetchStores(http(), s),
   );
   const orderTypes = option(
-    () => ['resources', 'b2c-order-types', country.value],
+    () => orderTypesQueryKey(country.value),
     (s) => fetchOrderTypes(http(), s),
   );
   const groupPlatforms = option(

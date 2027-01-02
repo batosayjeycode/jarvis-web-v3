@@ -14,6 +14,8 @@ const envSchema = z.object({
   VITE_API_MODE: z._default(z.enum(['real', 'mock']), 'real'),
   /** Origin of the legacy app for routes not rebuilt yet; '' = same origin (coexistence behind nginx). */
   VITE_LEGACY_APP_URL: z._default(z.union([z.literal(''), z.url()]), ''),
+  /** SOCO public API (legacy MS_SOCO_PUBLIC_API_URL): signs file uploads. '' = uploads are not offered. */
+  VITE_SOCO_PUBLIC_API_URL: z._default(z.union([z.literal(''), z.url()]), ''),
   /** Records per request (ADR-015), default 10000. DATA_LOAD_THRESHOLD is retired and reported if set. */
   [THRESHOLD_VAR]: z.optional(z.unknown()),
   [CHUNK_SIZE_VAR]: z.optional(z.unknown()),

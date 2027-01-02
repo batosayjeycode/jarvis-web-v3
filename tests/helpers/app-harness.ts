@@ -16,6 +16,7 @@ const config = {
   VITE_SSO_BROKER_URL: 'https://sso-broker.jarvis.test/attach',
   VITE_API_MODE: 'real' as const,
   VITE_LEGACY_APP_URL: 'https://legacy.jarvis.test',
+  VITE_SOCO_PUBLIC_API_URL: '',
   loadingStrategy: { chunkSize: 10_000 } as LoadingStrategy,
 };
 
